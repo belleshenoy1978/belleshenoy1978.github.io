@@ -34,6 +34,17 @@ def nice_date(d, long=False):
 def load():
     arts = json.load(open(os.path.join(DATA, "articles.json"), encoding="utf-8"))
     arts.sort(key=lambda a: a["id"], reverse=True)
+    # Refuse to build if any inline tag is left open (an unclosed <i> turns the rest of the page italic)
+    problems = []
+    for a in arts:
+        for k in ("title", "citation_as_published", "abstract", "plain_summary"):
+            vals = a.get(k) or []
+            for v in ([vals] if isinstance(vals, str) else vals):
+                for t in ("i", "b", "sup", "sub"):
+                    if v.count("<%s>" % t) != v.count("</%s>" % t):
+                        problems.append("%s %s: unbalanced <%s>" % (a["id"], k, t))
+    if problems:
+        sys.exit("Fix data/articles.json first:\n  " + "\n  ".join(problems))
     pages = {}
     for f in os.listdir(os.path.join(DATA, "pages")):
         pages[f[:-5]] = open(os.path.join(DATA, "pages", f), encoding="utf-8").read()
