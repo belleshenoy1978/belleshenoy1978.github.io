@@ -260,7 +260,7 @@ def build_home(arts, pages):
 
 <section class="section"><div class="wrap news">
   <div><h2>Stay up to date</h2><p>Get an email when new articles and journal news are published.</p></div>
-  <div class="cta-row"><a class="btn btn-primary" href="https://forms.gle/duzk6MTCKrsEjC8B8">Join the mailing list</a><a class="btn btn-ghost" href="/feed.xml">RSS feed</a></div>
+  <div class="cta-row"><a class="btn btn-primary" href="https://forms.gle/duzk6MTCKrsEjC8B8">Join the mailing list</a></div>
 </div></section>
 """
     ld = {"@context": "https://schema.org", "@type": "Periodical", "name": "MycoAsia",
