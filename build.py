@@ -188,13 +188,8 @@ def art_card(a, show_year=True, cls="card"):
 
 # ---------------------------------------------------------------- pages
 def build_home(arts, pages):
-    latest = arts[:4]
-    years = sorted({a["year"] for a in arts})
+    latest = arts[:3]
     n_auth = len({x for a in arts for x in a["authors"]})
-    feat = latest[0]
-    feat_abs = plain(feat["plain_summary"][0] if feat.get("plain_summary") else feat["abstract"][0])
-    if len(feat_abs) > 420:
-        feat_abs = feat_abs[:420].rsplit(" ", 1)[0] + "…"
     body = f"""
 <section class="hero">
   <div class="hero-bg" aria-hidden="true"><svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
@@ -202,20 +197,13 @@ def build_home(arts, pages):
   <path d="M-20 300c90 10 150-30 200-90s130-80 210-50M780 410c60-30 120-20 170 20s120 50 270 10"/><path d="M370 160c40-20 60-60 50-110M180 210c-10-50 10-100 50-130M1040 80c40 10 90 0 130-30"/>
   <path d="M500 380c-20 40-10 90 30 120M620 350c-60-10-110 20-150 70M140 400c40 20 60 60 50 100"/></g>
   <g fill="currentColor"><circle cx="300" cy="310" r="3"/><circle cx="620" cy="350" r="3"/><circle cx="920" cy="190" r="3"/><circle cx="370" cy="160" r="2.5"/><circle cx="180" cy="210" r="2.5"/><circle cx="780" cy="410" r="2.5"/><circle cx="1040" cy="80" r="2.5"/></g></svg></div>
-  <div class="wrap hero-grid">
+  <div class="wrap hero-grid hero-solo">
     <div class="hero-copy">
       <p class="eyebrow">Diamond open access · Peer reviewed · Since 2019</p>
       <h1>Fungal science from Asia, <span class="accent">open to the world.</span></h1>
       <p class="lede">MycoAsia publishes rigorous, peer-reviewed research on fungal diversity, taxonomy, phylogeny, ecology and metabolites. No fees to publish. No barriers to read. Every paper comes with a plain-language summary.</p>
       <div class="cta-row"><a class="btn btn-primary" href="{SUBMIT}">Submit a manuscript</a><a class="btn btn-ghost" href="/articles">Browse all articles</a></div>
     </div>
-    <aside class="hero-feature">
-      <p class="feature-label">Latest article</p>
-      <h2><a href="/{feat['id']}">{feat['title']}</a></h2>
-      <p class="feature-authors">{esc(', '.join(feat['authors']))}</p>
-      <p class="feature-sum">{esc(feat_abs)}</p>
-      <a class="arrow-link" href="/{feat['id']}">Read the article <span aria-hidden="true">→</span></a>
-    </aside>
   </div>
 </section>
 
@@ -228,7 +216,7 @@ def build_home(arts, pages):
 
 <section class="section"><div class="wrap">
   <div class="section-head"><h2>Latest articles</h2><a class="arrow-link" href="/articles">All {len(arts)} articles <span aria-hidden="true">→</span></a></div>
-  <div class="card-grid">{''.join(art_card(a) for a in latest[1:4])}</div>
+  <div class="card-grid">{''.join(art_card(a) for a in latest)}</div>
 </div></section>
 
 <section class="section section-tint"><div class="wrap">
