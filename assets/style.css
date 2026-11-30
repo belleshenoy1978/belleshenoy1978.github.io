@@ -1,15 +1,15 @@
 /* MycoAsia, www.mycoasia.org */
 :root{
   --paper:#fbf9f4; --paper-2:#f3efe5; --card:#ffffff; --ink:#18211d; --ink-2:#4a5650; --ink-3:#6f7a74;
-  --line:#e3ddd0; --forest:#173c2f; --forest-2:#24563f; --moss:#5f7f37; --amber:#d49a3a; --amber-deep:#a8681f;
-  --link:#1f5a43; --focus:#d49a3a; --shadow:0 1px 2px rgba(24,33,29,.05),0 6px 24px -12px rgba(24,33,29,.18);
+  --line:#e3ddd0; --forest:#0f2c52; --forest-2:#1d4f8f; --moss:#5f7f37; --amber:#d49a3a; --amber-deep:#a8681f;
+  --link:#1d4f8f; --focus:#d49a3a; --shadow:0 1px 2px rgba(24,33,29,.05),0 6px 24px -12px rgba(24,33,29,.18);
   --serif:"Source Serif 4",Georgia,serif; --display:"Fraunces",Georgia,serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --radius:14px; --wrap:1180px;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root{--paper:#101713; --paper-2:#152019; --card:#18241d; --ink:#e9ece6; --ink-2:#b8c2bb; --ink-3:#8d9a92;
-    --line:#2a3a31; --forest:#0c1f17; --forest-2:#2f6b4f; --moss:#9cbc6a; --amber:#e2ad55; --amber-deep:#c3842f; --link:#9fd3b4;
+  :root{--paper:#0f141c; --paper-2:#141b26; --card:#18212e; --ink:#e9ece6; --ink-2:#b8c2bb; --ink-3:#8d9a92;
+    --line:#2a3546; --forest:#0a1a30; --forest-2:#4f86cf; --moss:#9cbc6a; --amber:#e2ad55; --amber-deep:#c3842f; --link:#9cc0ec;
     --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px -14px rgba(0,0,0,.6); color-scheme:dark}
 }
 *{box-sizing:border-box}
@@ -27,7 +27,7 @@ h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.01em;line-h
 i,em{font-style:italic}
 
 /* top bar + header */
-.topbar{background:var(--forest);color:#d8e4dc;font-size:13px}
+.topbar{background:var(--forest);color:#d9e3f1;font-size:13px}
 .topbar .wrap{display:flex;gap:8px;align-items:center;min-height:36px;flex-wrap:wrap}
 .topbar .dot{opacity:.5}
 .top-submit{margin-left:auto;color:#fff;font-weight:600;text-decoration:none}
@@ -35,7 +35,7 @@ i,em{font-style:italic}
 .site-head{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .site-head .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
-.brand .mark{width:42px;height:42px;flex:none}
+.brand .mark{width:62px;height:62px;flex:none;border-radius:50%;background:#fff;display:block}
 .brand-text{display:flex;flex-direction:column;line-height:1.1}
 .brand-name{font-family:var(--display);font-size:25px;font-weight:600;letter-spacing:-.02em}
 .brand-sub{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-top:3px}
@@ -96,7 +96,7 @@ nav#nav button svg{width:12px;height:12px}
 .stats-grid div{padding:28px 20px;border-left:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:4px}
 .stats-grid div:first-child{border-left:0;padding-left:0}
 .stats strong{font:500 30px var(--display);letter-spacing:-.01em;color:#fff}
-.stats span{font-size:14px;color:#bcd0c3}
+.stats span{font-size:14px;color:#c3d2e6}
 
 /* sections */
 .section{padding:84px 0}
@@ -128,7 +128,7 @@ nav#nav button svg{width:12px;height:12px}
 .scope-grid p{color:var(--ink-2);font-size:17px}
 .scope-list{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
 .scope-list li{padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:15px}
-.section-dark{background:radial-gradient(1000px 400px at 90% 0%,#24563f 0%,transparent 60%),var(--forest);color:#d8e4dc}
+.section-dark{background:radial-gradient(1000px 400px at 90% 0%,#1d4f8f 0%,transparent 60%),var(--forest);color:#d9e3f1}
 .section-dark h2{color:#fff;margin:0 0 14px}
 .section-dark a:not(.btn){color:#fff}
 .section-dark .eyebrow{color:var(--amber)}
@@ -233,7 +233,7 @@ nav#nav button svg{width:12px;height:12px}
 .chip span{color:var(--ink-3);font-size:12px;margin-left:2px}
 .chip:hover{border-color:var(--forest-2)}
 .chip.on{background:var(--forest-2);border-color:var(--forest-2);color:#fff}
-.chip.on span{color:#cfe0d5}
+.chip.on span{color:#cfdcef}
 .arch-count{margin:0;font-size:14px;color:var(--ink-3);min-height:1.4em}
 .archive{padding-top:20px;padding-bottom:84px}
 .arch-year h2{font-size:34px;margin:40px 0 6px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
@@ -262,20 +262,20 @@ mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;bo
 .p-aff{margin:0;font-size:14px;color:var(--ink-2);line-height:1.5}
 
 /* footer */
-.site-foot{background:var(--forest);color:#bcd0c3;font-size:14.5px;margin-top:0}
+.site-foot{background:var(--forest);color:#c3d2e6;font-size:14.5px;margin-top:0}
 .site-foot a{color:#e6efe9;text-decoration:none}
 .site-foot a:hover{color:var(--amber)}
 .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;padding-top:60px;padding-bottom:40px}
 .site-foot h3{font:600 12.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin:6px 0 14px}
 .site-foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
 .brand-foot{color:#fff}
-.brand-foot .brand-sub{color:#9fb7a8}
+.brand-foot .brand-sub{color:#a3b6d1}
 .foot-note{margin:14px 0 0;max-width:34ch}
 .social{display:flex;gap:10px;margin-top:18px}
 .social a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.18)}
 .social a:hover{background:rgba(255,255,255,.08)}
 .social svg{width:17px;height:17px;fill:currentColor}
-.foot-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);padding-top:20px;padding-bottom:28px;font-size:13px;color:#9fb7a8}
+.foot-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);padding-top:20px;padding-bottom:28px;font-size:13px;color:#a3b6d1}
 
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:14px;z-index:99;box-shadow:var(--shadow)}
 
@@ -311,7 +311,7 @@ mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;bo
   .topbar .wrap{font-size:12px}
   .site-head .wrap{min-height:64px}
   nav#nav{inset:101px 0 0 0}
-  .brand .mark{width:36px;height:36px}
+  .brand .mark{width:44px;height:44px}
   .brand-name{font-size:21px}
   .brand-sub{font-size:10px}
   .hero-grid{padding-top:48px;padding-bottom:56px}

@@ -56,7 +56,7 @@ NAV = [
     ("Contact", "/contact-us"),
 ]
 
-LOGO_SVG = """<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--amber)"/><stop offset="1" stop-color="var(--amber-deep)"/></linearGradient></defs><path d="M6 24C6 13 14 6 24 6s18 7 18 18c0 1.7-1.3 3-3 3H9c-1.7 0-3-1.3-3-3z" fill="url(#cap)"/><circle cx="17" cy="16" r="2.4" fill="var(--paper)" opacity=".85"/><circle cx="28" cy="13" r="1.8" fill="var(--paper)" opacity=".85"/><circle cx="33" cy="20" r="1.5" fill="var(--paper)" opacity=".85"/><path d="M20 27h8l1.2 12.5c.1 1.4-1 2.5-2.4 2.5h-5.6c-1.4 0-2.5-1.1-2.4-2.5z" fill="var(--forest)"/><path d="M24 42c-3 0-7 1-11 3M24 42c3 0 7 1 11 3M24 42v4" stroke="var(--forest)" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>"""
+LOGO_SVG = '<img class="mark" src="/assets/logo-192.png" alt="" width="54" height="54">'
 
 
 def nav_html(active):
@@ -91,8 +91,11 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc[:300])}">
 <meta property="og:url" content="{canonical}">
-<meta name="theme-color" content="#173c2f">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="{BASE}/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2c52">
+<link rel="icon" href="/assets/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="MycoAsia: latest articles" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
