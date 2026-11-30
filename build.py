@@ -578,7 +578,10 @@ def main():
     open(os.path.join(OUT, "papers", "index.html"), "w", encoding="utf-8").write(
         '<!doctype html><meta charset="utf-8"><title>MycoAsia articles</title><link rel="canonical" href="%s/articles">'
         '<meta http-equiv="refresh" content="0; url=/articles#y2022"><a href="/articles#y2022">MycoAsia articles</a>' % BASE)
-    open(os.path.join(OUT, "CNAME"), "w").write("www.mycoasia.org\n")
+    # Custom domain is set only at switch-over: create a file CUSTOM_DOMAIN containing www.mycoasia.org
+    cdf = os.path.join(ROOT, "CUSTOM_DOMAIN")
+    if os.path.isfile(cdf):
+        open(os.path.join(OUT, "CNAME"), "w").write(open(cdf).read().strip() + "\n")
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
     print("built %d pages into %s" % (len(urls) + 3, OUT))
 
