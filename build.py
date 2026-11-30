@@ -119,7 +119,7 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
 <body class="{body_class}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap">
-  <span>e-ISSN {ISSN}</span><span class="dot">·</span><span>Diamond open access</span><span class="dot hide-s">·</span><span class="hide-s">No fees to publish or read</span>
+  <span>e-ISSN {ISSN}</span><span class="dot hide-s">·</span><span class="hide-s">Diamond open access</span><span class="dot hide-s">·</span><span class="hide-s">No fees to publish or read</span>
   <a class="top-submit" href="{SUBMIT}">Submit a manuscript <span aria-hidden="true">→</span></a>
 </div></div>
 <header class="site-head"><div class="wrap">

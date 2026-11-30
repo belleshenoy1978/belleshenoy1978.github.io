@@ -295,7 +295,10 @@ mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;bo
 }
 @media (max-width:860px){
   .menu-btn{display:flex}
-  nav#nav{position:fixed;inset:109px 0 0 0;background:var(--paper);flex-direction:column;align-items:stretch;padding:16px 20px 40px;overflow:auto;display:none;margin:0}
+  .site-head{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--paper)}
+  nav#nav{position:fixed;top:var(--nav-top,100px);left:0;right:0;bottom:0;z-index:60;background:var(--paper);flex-direction:column;align-items:stretch;padding:12px 20px 40px;overflow-y:auto;overscroll-behavior:contain;display:none;margin:0;border-top:1px solid var(--line)}
+  nav#nav>ul>li{border-bottom:1px solid var(--line)}
+  .nav-search{margin-top:16px}
   body.nav-open nav#nav{display:flex}
   body.nav-open{overflow:hidden}
   nav#nav>ul{flex-direction:column}
@@ -313,7 +316,6 @@ mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;bo
   .hide-s{display:none}
   .topbar .wrap{font-size:12px}
   .site-head .wrap{min-height:64px}
-  nav#nav{inset:101px 0 0 0}
   .brand .mark{width:44px;height:44px}
   .brand-name{font-size:21px}
   .brand-sub{font-size:10px}

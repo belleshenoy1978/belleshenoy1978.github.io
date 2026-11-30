@@ -11,11 +11,19 @@
   }
 
   // mobile menu
-  var mb = $(".menu-btn");
-  if (mb) mb.addEventListener("click", function () {
-    var open = document.body.classList.toggle("nav-open");
-    mb.setAttribute("aria-expanded", open ? "true" : "false");
-  });
+  var mb = $(".menu-btn"), head = $(".site-head");
+  function placeNav() {  // the menu panel starts right under the header, wherever the header is now
+    if (head) document.documentElement.style.setProperty("--nav-top", Math.max(0, head.getBoundingClientRect().bottom) + "px");
+  }
+  function setNav(open) {
+    if (open) placeNav();
+    document.body.classList.toggle("nav-open", open);
+    if (mb) mb.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  if (mb) mb.addEventListener("click", function () { setNav(!document.body.classList.contains("nav-open")); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 860) setNav(false); else placeNav(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setNav(false); });
+  $$("#nav a").forEach(function (a) { a.addEventListener("click", function () { setNav(false); }); });
   $$(".has-sub > button").forEach(function (b) {
     b.addEventListener("click", function () {
       var li = b.parentNode, open = li.classList.toggle("open");
