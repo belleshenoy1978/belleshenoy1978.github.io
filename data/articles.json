@@ -1,0 +1,1223 @@
+[
+ {
+  "id": "202604",
+  "year": 2026,
+  "number": 4,
+  "doi": "10.59265/mycoasia.2026-04",
+  "title": "Optimisation of biosurfactant production by yeast <i>Geotrichum candidum</i> PV37 using response surface methodology employing used cooking oil as a carbon source and evaluation of bioremediation potential of immobilised PV37 cells",
+  "authors": [
+   "Nisha Alex",
+   "Yadupriya K.",
+   "K.A. Nimsi",
+   "K. Manjusha"
+  ],
+  "submitted": "2026-04-03",
+  "accepted": "2026-11-25",
+  "published": "2026-11-26",
+  "handling_editor": "Dr. Belle Damodara Shenoy",
+  "reviewers": [
+   "Dr. Poonam Mishra",
+   "Dr. Ashish Prabhu",
+   "Dr. Kandikere R. Sridhar",
+   "Dr. Varada Damare",
+   "Dr. Neelam Kungwani"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:5451c4ba-a0fc-4ff7-a2f4-e48c53d03c06",
+  "abstract": [
+   "Biosurfactants (BS) are bioactive molecules produced by microorganisms. They are biodegradable, non-toxic, sustainable, and eco-friendly alternatives to synthetic surfactants, with extensive application in multiple areas, right from pharmaceuticals to environmental bioremediation. Biosurfactants are produced by microorganisms, like bacteria, filamentous fungi, and yeasts. Mangrove yeasts have been recently recognised as a promising source of biosurfactants. This study, therefore, focused on the manglicolous yeast <i>Geotrichum candidum</i> PV37 as a potential candidate for biosurfactant synthesis employing used cooking oil as a cheap carbon source. The optimisation study was carried out using the small Face-Centred Central Composite Design (FCCCD) of Response Surface Methodology (RSM). This study highlights the significance of waste valorisation by utilising used cooking oil (UCO) as a feedstock for the production of BS. The media parameters selected for the optimisation study were sunflower oil, used cooking oil, malt extract, and yeast extract. The optimal concentrations of media ingredients suggested by the model were malt extract at 1 g/L, yeast extract at 1.4 g/L, sunflower oil at 0.90 %, and used cooking oil at a concentration of 4.77 %. The oil displacement test (OST) value and emulsification index (E24) obtained under the optimised conditions were 55 mm and 48.461 %, respectively. The biosurfactant obtained after extraction under the optimised conditions was 3.04 g/L. Chemical characterisation confirmed the glycolipid nature of BS. The bioremediation study of soil contaminated with motor oil using immobilised and free BS-producing PV37 cells clearly demonstrated their significant potential in removing the hydrocarbon from soil."
+  ],
+  "plain_summary": [
+   "Biosurfactants are natural, biodegradable soap-like compounds made by microbes. They can replace synthetic surfactants in many products and help clean up oil pollution. This study tested whether <i>Geotrichum candidum</i> PV37, a yeast isolated from mangroves, could produce biosurfactant cheaply when grown on used cooking oil, a common kitchen waste. Using a statistical design to find the best combination of nutrients, the authors obtained about 3 g of biosurfactant per litre of culture, and chemical tests showed it to be a glycolipid. They then added the yeast, either as free cells or trapped in small beads, to soil contaminated with motor oil. Over 21 days, both forms removed about two-thirds of the oil. The findings suggest that mangrove yeasts could turn waste cooking oil into a useful product while helping to clean oil-polluted soil."
+  ],
+  "citation_as_published": "Alex, N., Yadupriya, K., Nimsi, K.A., Manjusha, K. (2026). Optimisation of biosurfactant production by yeast <i>Geotrichum candidum</i> PV37 using response surface methodology employing used cooking oil as a carbon source and evaluation of bioremediation potential of immobilised PV37 cells. <i>MycoAsia, </i>2026/04. https://doi.org/10.59265/mycoasia.2026-04"
+ },
+ {
+  "id": "202603",
+  "year": 2026,
+  "number": 3,
+  "doi": "10.59265/mycoasia.2026-03",
+  "title": "Reconsidering the use of the species-to-genus ratio as a diversity metric in myxomycetes",
+  "authors": [
+   "Carlos Rojas"
+  ],
+  "submitted": "2026-02-03",
+  "accepted": "2026-11-24",
+  "published": "2026-11-24",
+  "handling_editor": "Dr. Sujata Dabolkar",
+  "reviewers": [
+   "Dr. Preeti Phate",
+   "Prof. T. N. Lakhanpal"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:0c22b757-8ac4-4bf2-92f5-f4daf834fea7",
+  "abstract": [
+   "The use of the species-to-genus ratio is widespread in ecological studies of myxomycetes. This study aimed at providing contextual elements for the interpretation of such metric with these organisms and shows that this estimator in myxomycetes follows both mathematical and probabilistic patterns already observed for other organisms. Its biological interpretation is superfluous unless it is used within the framework of experimental approaches. The artificiality of this metric has not been considered in recent literature despite obvious contradictions with other quantitative metrics of alpha diversity."
+  ],
+  "plain_summary": [
+   "Ecologists who study myxomycetes (slime moulds) often divide the number of species found in a community by the number of genera, and treat a low value as a sign of high diversity. This study tested that practice using 65 published myxomycete surveys from around the world. The ratio closely tracked the value expected by chance alone, and it rises predictably as more species are recorded, simply because larger surveys contain more species per genus. On its own, therefore, the ratio says little about biology and can even contradict standard diversity measures. The author recommends that it should not be interpreted as a diversity index unless it is compared with an appropriate chance expectation within a properly designed study."
+  ],
+  "citation_as_published": "Rojas, C. (2026). Reconsidering the use of the species-to-genus ratio as a diversity metric in myxomycetes. <i>MycoAsia</i>, 2026/03. https://doi.org/10.59265/mycoasia.2026-03"
+ },
+ {
+  "id": "202602",
+  "year": 2026,
+  "number": 2,
+  "doi": "10.59265/mycoasia.2026-02",
+  "title": "Screening Dashapushpam polyherbal extract for in vitro antifungal activity against opportunistic fungal pathogens",
+  "authors": [
+   "Priya Prasannakumar",
+   "Sruthi M.",
+   "Ameena I.",
+   "Robert Antony A."
+  ],
+  "submitted": "2026-04-27",
+  "accepted": "2026-09-29",
+  "published": "2026-11-15",
+  "handling_editor": "Dr. Chandni Sidhu",
+  "reviewers": [
+   "Dr. Rajesh Jeewon",
+   "Dr. Vineet Meshram"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:3d4ad05f-3d3a-4465-adff-14b3302fe32d",
+  "abstract": [
+   "Fungal infections are an increasing health burden, and development of new antifungals has lagged behind antibacterial agent development, leaving only a handful of effective antifungal candidates in the medical arsenal. Therefore, this study aimed to screen <i>in vitro</i> antifungal activity of methanolic and aqueous extracts of a polyherbal formulation based on Dashapushpam tradition of Kerala ethnomedicine. Phytochemicals were extracted by maceration in methanol and distilled water and evaluated against <i>Aspergillus brasiliensis </i>ATCC 16404 and<i> Candida albicans</i> ATCC 2091 using agar well diffusion, poisoned plate technique, and broth microdilution method for minimum inhibitory concentration (MIC) and minimum fungicidal concentration (MFC) determination. Preliminary phytochemical screening showed a broader range of bioactive constituents (alkaloids, tannins, phenolics, flavonoids, cardiac glycosides, and saponins) in the methanol extract compared with the aqueous extract, and FTIR analysis confirmed carboxylic acid, ester, and nitrogen-containing functional groups. In the agar well diffusion assay, the methanol extract produced a larger zone of inhibition against <i>C. albicans</i> (16.2 ± 0.22 mm) than the aqueous extract (12 ± 1.84 mm), whereas fluconazole as the control produced a measurable inhibition of both strains under the conditions used; the aqueous extract was more effective against <i>A. brasiliensis</i> (16.63±1.82 mm) than the methanol extract (14.07±0.13 mm). MIC/MFC values were 125/250 µg/mL (methanol) and 125/500 µg/mL (aqueous) for <i>C. albicans</i>, and 62.5/125 µg/mL (methanol) and 125/500 µg/mL (aqueous) for <i>A. brasiliensis</i>, with MFC/MIC ratios ≤ 4 suggesting fungicidal potential, although time-kill kinetics indicated a predominantly fungistatic effect. These findings indicate that the extract possesses antifungal activity, with MIC values indicating useful potency and the time-kill assay suggesting that repeated dosing may be required for a durable effect. The polyherbal extract may therefore serve as a source of lead compounds. These findings validate the ethnomedicinal use of the Dashapushpam polyherbal formulation and support its potential as a natural antifungal candidate against opportunistic fungal pathogens, warranting further bioactive compound isolation and <i>in vivo</i> evaluation."
+  ],
+  "plain_summary": [
+   "Fungal infections are a growing health problem, yet only a few effective antifungal medicines are available. In this study, researchers prepared methanol and water extracts of a herbal mixture based on Dashapushpam, a traditional group of medicinal plants used in Kerala, and tested them in the laboratory against two disease-causing fungi: the yeast <i>Candida albicans</i> and the mould <i>Aspergillus brasiliensis</i>. Both extracts slowed or stopped the growth of these fungi, with the methanol extract more active against <i>Candida </i>and the water extract more active against <i>Aspergillus</i>. The extracts mainly stopped the fungi from growing rather than killing them quickly, which suggests that repeated doses may be needed. The results support the traditional use of Dashapushpam and point to it as a promising source of new antifungal compounds, which now need to be isolated and tested further."
+  ],
+  "citation_as_published": "Priya Prasannakumar, Sruthi M., Ameena I., Robert Antony A. (2026). Screening Dashapushpam polyherbal extract for in vitro antifungal activity against opportunistic fungal pathogens. <i>MycoAsia</i>, 2026/02. https://doi.org/10.59265/mycoasia.2026-02"
+ },
+ {
+  "id": "202601",
+  "year": 2026,
+  "number": 1,
+  "doi": "10.59265/mycoasia.2026-01",
+  "title": "Validation of <i>Lepiota flavocarpa </i>(Agaricales, Agaricaceae), a species new to India",
+  "authors": [
+   "Jeena Rose Pious",
+   "T.K. Arun Kumar"
+  ],
+  "submitted": "2025-10-16",
+  "accepted": "2026-07-20",
+  "published": "2026-10-31",
+  "handling_editor": "Dr. Belle Damodara Shenoy",
+  "reviewers": [
+   "Dr. Samantha C. Karunarathna",
+   "Dr. Entaj Tarafder"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:9b36ad62-e1a6-45ca-883e-c038c13b1a0d",
+  "abstract": [
+   "<i>Lepiota flavocarpa</i>, characterized by its yellowish basidiomata and dark yellow to yellowish-brown pyramidal squamules on the pileus is reported for the first time from India. Morphological characteristics and molecular data were employed for taxonomic identification. A description, a maximum likelihood tree generated using ITS sequence data and photographs are presented. The binomial <i>L. flavocarpa</i> is also validated."
+  ],
+  "plain_summary": [
+   "Researchers have documented the mushroom <i>Lepiota flavocarpa</i> in India for the first time. Found growing on rich forest soil in Kerala, this medium-sized mushroom stands out for its yellowish body covered in distinctive dark yellow to yellowish-brown pyramidal scales. The scientists confirmed the find through detailed physical examinations and DNA sequencing, matching it to specimens originally discovered in Thailand. Because the mushroom’s original scientific naming in 2017 lacked a properly registered identifier number, this study formally corrects the record, providing full anatomical descriptions and validating the species name officially."
+  ],
+  "citation_as_published": "Jeena Rose Pious, T.K. Arun Kumar (2026). Validation of <i>Lepiota flavocarpa</i> (Agaricales, Agaricaceae), a species new to India. <i>MycoAsia</i>, 2026/01. https://doi.org/10.59265/mycoasia.2026-01"
+ },
+ {
+  "id": "202510",
+  "year": 2025,
+  "number": 10,
+  "doi": "10.59265/mycoasia.2025-10",
+  "title": "Diversity, Distribution and Hydrolytic Enzyme Potential of Yeasts Associated with Mangroves in Kumbalam, Kerala",
+  "authors": [
+   "Kizhakkeyveetil Abdul Saleem Nimsi",
+   "Kozhikotte Manjusha"
+  ],
+  "submitted": "2025-10-21",
+  "accepted": "2025-12-22",
+  "published": "2025-12-31",
+  "handling_editor": "Dr. Belle Damodara Shenoy",
+  "reviewers": [
+   "Prof. Kandikere Ramaiah Sridhar",
+   "Dr. Patricia Vélez Aguilar",
+   "Dr. Danfeng Bao"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:8a1379ba-979b-439e-ab6f-424059b6dcd7",
+  "abstract": [
+   "Kumbalam region represents a relatively small but ecologically important mangrove patch located in Central Kerala, yet its associated microbial communities, particularly yeasts, remain underexplored. This study presents the first comprehensive investigation of manglicolous yeasts associated with seven mangrove plant species, viz., <i>Acanthus ilicifolius, Avicennia officinalis, Derris trifoliata, Kandelia candel, Rhizophora apiculata, R. mucronata, </i>and <i>Sonneratia alba</i>, found in Kumbalam. Manglicolous yeasts were isolated from different plant tissues (roots, stems, branches, leaves, bark, flowers) and rhizosphere sediments of the seven mangrove species. A total of 72 morphologically distinct yeast strains were isolated. <i>Candida tropicalis</i> was the dominant yeast species associated with mangrove plants and mangrove plant tissues. The highest Shannon-Wiener diversity (H’) and Richness (d) were found among yeasts associated with <i>R. mucronata</i>. The yeast isolates could produce hydrolytic enzymes such as lipase (100 %), protease (31 %), amylase (25 %), urease (13 %), pectinase (8 %), cellulase (6 %), chitinase (4 %), and aryl sulphatase (1 %). This study establishes the baseline data on the diversity of yeasts associated with the mangrove vegetation of Kumbalam, as well as their hydrolytic potentials. The study also provides valuable insights into their ecological roles."
+  ],
+  "plain_summary": [
+   "Researchers investigated the diversity of yeasts living within the mangrove ecosystem of Kumbalam, Kerala. By sampling various tissues (like roots, leaves, and bark) from seven different mangrove species, they isolated 72 distinct yeast strains. The study identified <i>Candida tropicalis</i> as the most dominant species across the site. Beyond just identifying them, the team tested the yeasts’ ability to produce hydrolytic enzymes, which are essential for breaking down organic matter. Remarkably, 100% of the isolates produced lipase. These findings suggest that these yeasts play a critical ecological role in nutrient cycling and maintaining the health of the mangrove forest."
+  ],
+  "citation_as_published": "Kizhakkeyveetil Abdul Saleem Nimsi, Kozhikotte Manjusha (2025). Diversity, Distribution and Hydrolytic Enzyme Potential of Yeasts Associated with Mangroves in Kumbalam, Kerala. <i>MycoAsia</i>, 2025/10. https://doi.org/10.59265/mycoasia.2025-10"
+ },
+ {
+  "id": "202509",
+  "year": 2025,
+  "number": 9,
+  "doi": "10.59265/mycoasia.2025-09",
+  "title": "First report of the genus <i>Trogia </i>from Nepal and notes on the edibility of <i>T. infundibuliformis",
+  "authors": [
+   "Sudeep Rai",
+   "Rijan Ojha",
+   "Kedar Prasad Luitel"
+  ],
+  "submitted": "2025-05-21",
+  "accepted": "2025-11-17",
+  "published": "2025-12-22",
+  "handling_editor": "Prof. Samantha C. Karunarathna",
+  "reviewers": [
+   "Dr. Munazza Kiran",
+   "Dr. Arun Kumar T. K.",
+   "Dr. Entaj Tarafder"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:a6645bdb-8fbe-472b-a460-5a1481f4f2f8",
+  "abstract": [
+   "The genus <i>Trogia</i> and specifically the species <i>T. infundibuliformis </i>are newly reported from the mushroom flora of Nepal. The identification of species was conducted using macro- and micro-morphological, as well as molecular data. <i>T. infundibuliformis </i>is distinguished from <i>T. cantharelloides</i> by its paler, smoother, funnel-shaped cap and deeper gills, and from poisonous <i>T. venenata </i>by its funnel shape, wavy margin, and distinct pleasant odor. The phylogenetic analysis supports its placement within <i>T. infundibuliformis </i>clade and differentiates it from its closely related species. Detailed descriptions, field photos, and descriptive notes on the species are provided. For the first time, the evidence on the edibility of the species is documented here. The nutritional values of the species are also provided."
+  ],
+  "plain_summary": [
+   "Researchers have identified the mushroom genus <i>Trogia </i>in Nepal for the first time, specifically the species <i>T. infundibuliformis</i>. Found near the Raja Rani wetland, this funnel-shaped fungus was previously undocumented in the country. By combining physical descriptions with DNA sequencing, scientists confirmed its identity and distinguished it from similar-looking poisonous species. Importantly, the study provides the first authentic evidence that this mushroom is edible, a fact known locally by the Dhimal tribe. Nutritional analysis reveals it is a good source of carbohydrates and proteins."
+  ],
+  "citation_as_published": "Sudeep Rai, Rijan Ojha, Kedar Prasad Luitel (2025). First report of the genus <i>Trogia</i> from Nepal and notes on the edibility of <i>T. infundibuliformis</i>. <i>MycoAsia</i>, 2025/09. https://doi.org/10.59265/mycoasia.2025-09"
+ },
+ {
+  "id": "202508",
+  "year": 2025,
+  "number": 8,
+  "doi": "10.59265/mycoasia.2025-08",
+  "title": "First record of <i>Bartalinia kevinhydei</i> (Sporocadaceae, Ascomycota) associated with the stroma of <i>Ophiocordyceps </i>sp. in India",
+  "authors": [
+   "Chalasani Danteswari",
+   "Pullabhotla VSRN Sarma",
+   "Shivannegowda Mahadevakumar",
+   "Kalathil Thodi Mufeeda",
+   "Shambhu Kumar",
+   "Kandikere Ramaiah Sridhar",
+   "Jithu U Krishnan"
+  ],
+  "submitted": "2025-10-21",
+  "accepted": "2025-11-15",
+  "published": "2025-11-29",
+  "handling_editor": "Dr. Belle Damodara Shenoy",
+  "reviewers": [
+   "Dr. PN Singh",
+   "Dr. Rajesh Jeewon",
+   "Dr. Muhammad Binyamin Khan",
+   "Dr. Mohammad Javad Pourmoghaddam"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:191ccd72-2e0b-4cb1-a6e5-7245fb787006",
+  "abstract": [
+   "<i>Bartalinia kevinhydei</i> is reported here for the first time from India, where it was isolated from the stromata of <i>Ophiocordyceps</i> sp. and displaying a saprobic or endophytic lifestyle. This discovery expands both geographic and ecological range of the species. Initial identification relied on cultural and morphological characteristics, followed by confirmation through ITS-rDNA and nrLSU sequence data and phylogenetic analysis. Based on a combined dataset of ITS-LSU sequence data, it was revealed that the present isolate shared a common clade with reference sequences of <i>B. kevinhydei</i> previously reported from Thailand, where it was associated with teak (<i>Tectona grandis</i>) leaf spot disease. However, there are no records from India on its occurrence and association with any substrate or host. This discovery represents the first global instance of <i>B. kevinhydei</i> associated with<i> Ophiocordyceps </i>stroma, revealing new insights into the species distribution and ecological versatility."
+  ],
+  "plain_summary": [
+   "Researchers report the first discovery of the fungus <i>Bartalinia kevinhydei</i> in India, found in Kerala’s Sholeyar Forest. While previously recorded on teak leaves in Thailand, this new Indian isolate was uniquely found growing on the fruiting body of <i>Ophiocordyceps</i> sp., a fungus that parasitizes insects. The team confirmed the identification through physical examination and DNA sequencing. This discovery is scientifically significant because it expands the fungus’s known global range and proves it can survive on diverse hosts, not just plants."
+  ],
+  "citation_as_published": "Chalasani Danteswari, Pullabhotla VSRN Sarma, Shivannegowda Mahadevakumar, Kalathil Thodi Mufeeda, Shambhu Kumar, Kandikere Ramaiah Sridhar, Jithu U Krishnan (2025). First record of <i>Bartalinia kevinhydei</i> (Sporocadaceae, Ascomycota) associated with the stroma of <i>Ophiocordyceps</i> sp. in India. <i>MycoAsia</i>, 2025/08. https://doi.org/10.59265/mycoasia.2025-08"
+ },
+ {
+  "id": "202507",
+  "year": 2025,
+  "number": 7,
+  "doi": "10.59265/mycoasia.2025-07",
+  "title": "The assessment of <i>Pinus wallichiana</i> sawdust as a basic medium for the cultivation of <i>Pleurotus ostreatus</i>",
+  "authors": [
+   "Dorji",
+   "Atsushi Kumata",
+   "Karma Thinley",
+   "Tshering Choki",
+   "Chencho Dukpa"
+  ],
+  "submitted": "2024-09-16",
+  "accepted": "2025-09-08",
+  "published": "2025-10-19",
+  "handling_editor": "Dr. Belle Damodara Shenoy",
+  "reviewers": [
+   "Prof. Samantha Karunarathna",
+   "Prof. Kandikere Ramaiah Sridhar"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:ea7c2b16-8b1b-4b0c-9bb1-2ddc0a404701",
+  "abstract": [
+   "To assess the suitability of pine sawdust as a substrate for <i>Pleurotus ostreatus</i>, we prepared a control medium of paddy straw with 17 % wheat bran and test media with pine sawdust mixed at ratios of 25 %, 50 %, 75 %, and 100 %. The fruiting body yield from all pine sawdust mixtures was lower than the control yields, which were 197 g/bottle for strain A and 160 g/bottle for strain B. Yield showed a strong negative correlation with the increasing proportion of pine sawdust (R2=0.9694 and R2=0.9473, respectively). Using this correlation, we calculated that a 40 % pine sawdust mixture would produce a yield comparable to that reported for standard paddy straw media used in Bhutan. The cultivation time from inoculation to harvest was longer for all pine sawdust treatments compared to the controls (51 days for strain A and 50 days for strain B). This period showed a strong positive correlation with the proportion of pine sawdust (R2=0.9662 and R2=0.9786, respectively). The correlation equation predicted that a 40 % pine sawdust mixture would delay the harvest by 16–17 days compared to the control. No significant correlation was observed between the pileus and stipe dimensions and the proportion of pine sawdust. Furthermore, no differences in colour or morphology were observed, even in the 100 % pine sawdust treatment. Therefore, the inclusion of pine sawdust did not diminish the commercial value of the mushrooms based on their physical appearance. We conclude that a pine sawdust ratio of up to 40 % can be practically applied to supplement a substrate of paddy straw and 17 % wheat bran."
+  ],
+  "plain_summary": [
+   "The authors studied if pine sawdust can be used to grow oyster mushrooms. They compared mushrooms grown on standard paddy straw (control) to those grown on mixtures with 25% to 100% pine sawdust. Two main trade-offs were found: First, adding more pine sawdust significantly <i>decreased</i> the amount of mushrooms harvested. Second, it <i>increased</i> the time it took for the mushrooms to grow (by 16–17 days for a 40% mix). However, the mushrooms grown on pine sawdust looked normal in shape and color, so their commercial value was not affected. The authors conclude that growers can practically use a substrate containing up to 40 % pine sawdust."
+  ],
+  "citation_as_published": "Dorji, Atsushi Kumata, Karma Thinley, Tshering Choki, Chencho Dukpa (2025). The assessment of <i>Pinus wallichiana</i> sawdust as a basic medium for the cultivation of <i>Pleurotus ostreatus</i>. <i>MycoAsia</i>, 2025/07. https://doi.org/10.59265/mycoasia.2025-07"
+ },
+ {
+  "id": "202506",
+  "year": 2025,
+  "number": 6,
+  "doi": "10.59265/mycoasia.2025-06",
+  "title": "Studies of Nivicolous Myxomycetes",
+  "authors": [
+   "Steven L. Stephenson"
+  ],
+  "submitted": "2025-06-01",
+  "accepted": "2025-06-18",
+  "published": "2025-09-06",
+  "handling_editor": "Dr. Belle Damodara Shenoy",
+  "reviewers": [
+   "Prof. T.N. Lakhanpal",
+   "Prof. Kandikere Ramaiah Sridhar",
+   "Dr. Preeti Phate"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:e8d2229b-96a3-47e8-be87-975dea5588f3",
+  "abstract": [
+   "During the period from 1985 until 2006, the author had the opportunity to collect and study nivicolous (“snowbank”) myxomycetes in the northern Rocky Mountains, the Himalayan Mountains of northwestern India, the Southern Alps of New Zealand, and the mountains (including Mount Kosciuszko) of southwestern Australia. Members of this ecological group of myxomycetes are largely restricted to alpine areas of mountains, where they are found fruiting along the margins of melting snowbanks in late spring and early summer. He also notes two atypical occurrences of nivicolous myxomycetes."
+  ],
+  "plain_summary": [
+   "Over two decades, a researcher collected and studied “snowbank” slime molds (myxomycetes), a unique group of organisms found only in high-altitude environments. These slime molds appear along the edges of melting snow in late spring and early summer. The fieldwork spanned mountain ranges across the globe, including the Rocky Mountains, the Indian Himalayas, and the Southern Alps of New Zealand and Australia. In addition to observing them in their typical alpine habitats, the author also documented two unusual occurrences of these snow-loving organisms in unexpected locations, providing a comprehensive global perspective."
+  ],
+  "citation_as_published": "Steven L. Stephenson (2025). Studies of Nivicolous Myxomycetes. <i>MycoAsia</i>, 2025/06. https://doi.org/10.59265/mycoasia.2025-06"
+ },
+ {
+  "id": "202505",
+  "year": 2025,
+  "number": 5,
+  "doi": "10.59265/mycoasia.2025-05",
+  "title": "Myxomycetes within the scope of the Island Biogeography Theory",
+  "authors": [
+   "Steven L. Stephenson",
+   "Carlos Rojas"
+  ],
+  "submitted": "2025-05-19",
+  "accepted": "2025-07-25",
+  "published": "2025-09-05",
+  "handling_editor": "Dr. Belle Damodara Shenoy",
+  "reviewers": [
+   "Prof. T.N. Lakhanpal",
+   "Prof. Kandikere Ramaiah Sridhar",
+   "Dr. Preeti Phate"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:656f045e-1ce2-493a-97b5-5af640ed06b6",
+  "abstract": [
+   "Myxomycete data compiled from twelve different investigations on oceanic islands in different parts of the world were analyzed. The objective was to contextualize the potential application of some theoretical insights on the interpretation of the mechanisms responsible for the distribution of myxomycetes. Results presented herein suggest that island age could be a factor of importance in the distribution of myxomycetes, as proposed by current models of island biogeography. In general, tropical/ subtropical islands have a more similar myxobiota than islands in temperate/ subantarctic environments, which can be related to the high dispersal capability of common morphospecies and greater availability of substrate types in the tropical ecosystems. The observed species-to-genus ratios were highly overestimated by comparison with a known probabilistic model, which may support the idea of long-distance dispersal on islands as a primary mechanism of colonization."
+  ],
+  "plain_summary": [
+   "By analyzing data from twelve oceanic islands, scientists studied how slime molds (myxomycetes) are distributed across the globe. They found that the age of an island plays a role in its slime mold community. Tropical islands tend to have more similar species compared to those in colder climates, likely due to better dispersal conditions and more available habitat. The evidence strongly supports the idea that slime molds are excellent long-distance travelers, capable of crossing vast oceans to colonize isolated islands. This research helps confirm general theories about how life spreads to remote locations."
+  ],
+  "citation_as_published": "Steven L. Stephenson, Carlos Rojas (2025). Myxomycetes within the scope of the Island Biogeography Theory. <i>MycoAsia</i>, 2025/05. https://doi.org/10.59265/mycoasia.2025-05"
+ },
+ {
+  "id": "202504",
+  "year": 2025,
+  "number": 4,
+  "doi": "10.59265/mycoasia.2025-04",
+  "title": "Comparison of physiological and cultivation characteristics of wild strains <i>Nameko </i>(<i>Pholiota microspora</i>) from Bhutan and Japanese commercial spawn",
+  "authors": [
+   "Kumata A",
+   "Gurung R",
+   "Pradhan S",
+   "Thinley K",
+   "Dorji",
+   "Dukpa C",
+   "Kaneko S"
+  ],
+  "submitted": "2024-08-08",
+  "accepted": "2025-03-09",
+  "published": "2025-06-03",
+  "handling_editor": "Dr. Belle Damodara Shenoy",
+  "reviewers": [
+   "Prof. Samantha C. Karunarathna",
+   "Dr. Avneet Pal Singh"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:1f5ae912-2484-4b3a-95e5-3944eb5ced8b",
+  "abstract": [
+   "Wild fruiting bodies of <i>Pholiota microspora</i> (Berk.) Sacc., commonly known as nameko, were collected from five locations in western Bhutan at altitudes ranging from 1,769 to 3,100 m between 2018–2022. Morphological and microscopic observations of the specimens submitted to the national herbarium revealed no clear basis for subspecies differentiation. To support the development of domestic cultivation and potential overseas marketing of nameko in Bhutan, eight Bhutanese wild strains isolated from these specimens were evaluated and statistically compared with two Japanese commercial strains. The aim was to assess their industrial applicability and gather key traits for breeding strategies. The Bhutanese wild strains exhibited notable diversity in cap and stem coloration as well as in mycelial growth characteristics. Unlike the Japanese strains, none of the Bhutanese strains exhibited the formation of abnormal dedikaryotized flat sectors under incubation at 25 °C and 30 °C, a phenomenon known to negatively impact cultivation stability. All Bhutanese strains displayed bipolar mating systems and were capable of mating with Japanese strains, suggesting strong potential as breeding material to address the genetic bottleneck caused by the reliance on a single ancestral strain in Japan’s air-conditioned nameko cultivation. All tested wild strains successfully formed fruiting bodies on sawdust substrate and tended to exhibit early fruiting. Two strains that showed yields comparable to Japanese strains and significantly earlier harvest times were selected as candidates for practical cultivation in Bhutan. These findings indicate that selective breeding from wild fruiting bodies represents a highly effective and accessible strategy for developing commercially viable nameko strains suited to Bhutanese agriculture and beyond."
+  ],
+  "plain_summary": [
+   "Scientists in Bhutan explored the potential of local wild <i>nameko</i> mushrooms for commercial farming. They collected specimens from various altitudes and compared eight Bhutanese strains to two commercial Japanese strains. The local strains showed great diversity and were more stable at warmer temperatures, a key advantage for cultivation. They could also be cross-bred with Japanese strains, offering valuable genetic material. Two wild strains grew successfully on sawdust, producing yields similar to commercial varieties but in less time. This research provides a highly effective strategy for developing new, locally-adapted mushroom strains to boost Bhutan’s agricultural industry."
+  ],
+  "citation_as_published": "Kumata A, Gurung R, Pradhan S, Thinley K, Dorji, Dukpa C, Kaneko S (2025). Comparison of physiological and cultivation characteristics of wild strains Nameko (<i>Pholiota microspora</i>) from Bhutan and Japanese commercial spawn. <i>MycoAsia</i>, 2025/04. https://doi.org/10.59265/mycoasia.2025-04"
+ },
+ {
+  "id": "202503",
+  "year": 2025,
+  "number": 3,
+  "doi": "10.59265/mycoasia.2025-03",
+  "title": "The assessment of apple pomace as a basic substrate and a nutrient supplement for Oyster mushroom (<i>Pleurotus ostreatus</i>) cultivation in Bhutan",
+  "authors": [
+   "Thinley K",
+   "Kumata A",
+   "Dorji",
+   "Dukp C"
+  ],
+  "submitted": "2024-09-02",
+  "accepted": "2025-03-15",
+  "published": "2025-05-18",
+  "handling_editor": "Prof. Samantha Karunarathna",
+  "reviewers": [
+   "Dr. Jean Evans Israël Codjia",
+   "Dr. Thatsanee Luangharn"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:dced19fd-f588-4ec1-824b-5795b09ac361",
+  "abstract": [
+   "This study assessed the potential of using apple pomace waste as a substrate and nutrient for <i>Pleurotus ostreatus</i> cultivation. Paddy straw, a common substrate for <i>P. ostreatus </i>in Bhutan, was used as a control. In the case of using apple pomace as a substrate, the yield of 120 g/bottle in two strains was statistically more significant than the control (α = 0.01), achieving yield-increase ratios of 50 % and 36 % compared to the control substrate yields of 80 g/bottle and 88 g/bottle in each strain. The yield from 135 tons of apple pomace wasted by a company in a year in Bhutan was estimated to be 39 tons, using a 29 % yield conversion rate per unit weight of apple pomace. The waste from the used substrate of apple pomace was calculated at 71 tons in wet weight, and the waste-reduction ratio of apple pomace was 47 % due to <i>P. ostreatus </i>cultivation. In the case of using apple pomace as a nutrient for paddy straw substrate, 124 g/bottle and 119 g/bottle of yield in the 4 % supplementation substrate were statistically more significant than 101 g/bottle and 104 g/bottle of the control without supplementation (α = 0.05), representing yield-increase ratios of 23 % and 14 % compared to the control substrate for each strain. If 135 tons/year of apple pomace were used as a 4 % nutrient for paddy straw substrate, it is estimated that an annual harvest of 1,001 tons could be achieved using a 33 % yield conversion rate and 3,034 tons of substrate quantity. It was not observed to reduce the commercial value of fruiting bodies in both methods of using the basic substrate and nutrient for paddy straw substrate. It was concluded that both methods of utilizing apple pomace waste were practical for <i>P. ostreatus </i>cultivation and efficient in reducing waste quantity."
+  ],
+  "plain_summary": [
+   "This study found a productive new use for apple waste (pomace) in Bhutan by using it to cultivate oyster mushrooms. Researchers tested apple pomace both as a primary growing medium and as a nutrient supplement to the traditional paddy straw. Both methods significantly boosted mushroom yields—by up to 50% when used as the main substrate. This innovative approach not only increases food production but also effectively recycles agricultural waste, cutting the pomace volume by nearly half. The findings show a practical, commercially viable way to turn waste into a valuable resource."
+  ],
+  "citation_as_published": "Karma Thinley, Atsushi Kumata, Dorji, Chencho Dukpa (2025). The assessment of apple pomace as a basic substrate and a nutrient supplement for Oyster mushroom (<i>Pleurotus ostreatus</i>) cultivation in Bhutan. <i>MycoAsia</i>, 2025/03. https://doi.org/10.59265/mycoasia.2025-03"
+ },
+ {
+  "id": "202502",
+  "year": 2025,
+  "number": 2,
+  "doi": "10.59265/mycoasia.2025-02",
+  "title": "Molecular characterization and identification of marine yeasts from coastal and offshore regions in the southeastern Arabian Sea",
+  "authors": [
+   "Vijaya Bhaskar Y",
+   "Sravani M",
+   "Srinivas TNR",
+   "Anil Kumar P",
+   "Bhumika V",
+   "Shenoy BD"
+  ],
+  "submitted": "2023-11-15",
+  "accepted": "2024-12-02",
+  "published": "2025-03-25",
+  "handling_editor": "Dr. Patricia Vélez Aguilar",
+  "reviewers": [
+   "Dr. Chutima Kaewkrajay",
+   "Dr. Kozhikotte Manjusha"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:652fbdde-01bf-42e9-ba25-6d2525ea40f1",
+  "abstract": [
+   "This study investigates the diversity and distribution of marine yeasts in southeastern Arabian Sea, focusing on coastal and offshore regions. Yeast strains were identified through ITS and D1/D2 domain rRNA gene sequencing and phylogenetic analysis. Microscopic analysis was performed to examine budding patterns and cell morphology. A total of 45 yeast strains were isolated from water samples collected at various depths from locations, including Kochi, Kollam, Trivandrum, Rameswaram, and the coastal waters of the Lakshadweep Islands (Minicoy, Kalpeni, and Kavaratti). Morphologically, the yeast strains were predominantly oval to rod-shaped and clustered into six clades: Debaryomyces, Kodamaea, Meyerozyma, Starmerella (Ascomycota), Rhodotorula and Sterigmatomyces (Basidiomycota). Notably, <i>Starmerella</i> strains were the most abundant, particularly in coastal waters. Among them, <i>S. etchellsii</i> and <i>M. caribbica</i> exhibited significant dry weight and protein concentrations, ranging from 13.9% to 65.1%. This study expands the limited knowledge of marine yeast diversity in Indian waters and provides insights into their molecular identification and potential biotechnological applications."
+  ],
+  "plain_summary": [
+   "Scientists explored yeast diversity in the southeastern Arabian Sea, collecting 45 strains from coastal and offshore waters, including the Lakshadweep Islands. Using genetic sequencing, they identified six main groups. The most common yeast was <i>Starmerella</i>, especially in coastal areas. Two particular species were found to be rich in protein, indicating their potential value for biotechnology. This research expands our limited knowledge of marine yeasts in Indian waters and highlights their promise for future industrial applications, providing a valuable molecular inventory of these microscopic fungi from this understudied marine environment."
+  ],
+  "citation_as_published": "Vijaya Bhaskar Y, Sravani M, Srinivas TNR, Anil Kumar P, Bhumika V, Shenoy BD (2025). Molecular characterization and identification of marine yeasts from coastal and offshore regions in the southeastern Arabian Sea. <i>MycoAsia</i>, 2025/02. https://doi.org/10.59265/mycoasia.2025-02"
+ },
+ {
+  "id": "202501",
+  "year": 2025,
+  "number": 1,
+  "doi": "10.59265/mycoasia.2025-01",
+  "title": "A review of wild edible and medicinal mushrooms in Sri Lanka: Systematic exploration and industrial applications",
+  "authors": [
+   "Premarathne BM",
+   "Galappaththi MCA",
+   "Patabendige NM",
+   "Karunarathna SC",
+   "Wijayawardene NN",
+   "Dayasena YAPK",
+   "Kumara KLW",
+   "Wijesundara DSA",
+   "Ediriweera A",
+   "Madawala S"
+  ],
+  "submitted": "2024-05-08",
+  "accepted": "2024-10-30",
+  "published": "2025-02-26",
+  "handling_editor": "Dr. Arun Kumar Dutta",
+  "reviewers": [
+   "Dr. C. K. Pradeep",
+   "Dr. Sana Jabeen"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:3ee35eb9-fecf-4bbb-832c-0503d12b0c18",
+  "abstract": [
+   "Sri Lanka’s varied ecosystems, climate, geography, and soils support a rich fungal diversity. Despite the recording of ≈ 53 species of edible wild mushrooms, only a few are popular among the local populace. The global significance of wild mushrooms to livelihoods is well-known, yet this potential remains largely unexplored in Sri Lanka. Additionally, there is a lack of studies on the edibility and medicinal value of wild mushrooms in the region. This review compiles available literature on Sri Lanka’s edible wild mushrooms, highlighting their characteristics and potential industrial uses. The study delves into nutritional profiles, bioactive compounds, and traditional uses of these mushrooms, emphasizing their importance in local diets and traditional medicine. Furthermore, it explores the possibilities of integrating wild mushrooms into various sectors, including pharmaceuticals, nutraceuticals, and agriculture. Additionally, the review identifies several underutilized species with high nutritional value, which could be promoted as alternative food sources to enhance dietary diversity and food security in Sri Lanka. The significance of this study lies in its potential to bridge the existing knowledge gap, providing a better understanding of the untapped potential of these mushrooms and stimulating further research and industrial exploitation. The findings emphasize the need for sustainable harvesting practices and conservation efforts to protect these valuable fungal resources. Moreover, promoting the cultivation and commercialization of wild mushrooms could enhance food security, contribute to rural livelihoods, and drive economic development in Sri Lanka."
+  ],
+  "plain_summary": [
+   "Sri Lanka is home to many edible wild mushrooms, but their potential remains largely untapped. Despite a rich diversity, only a few species are popular locally, and there’s a significant lack of research into their nutritional and medicinal benefits. This review compiles existing knowledge, highlighting their traditional uses and potential for industries like pharmaceuticals. Promoting the sustainable harvesting and cultivation of these underutilized mushrooms could enhance food security, support rural livelihoods, and boost Sri Lanka’s economy. The study emphasizes the need for further research and conservation to fully realize the value of these fungal resources."
+  ],
+  "citation_as_published": "Premarathne BM, Galappaththi MCA, Patabendige NM, Karunarathna SC, Wijayawardene NN, Dayasena YAPK, Kumara KLW, Wijesundara DSA, Ediriweera A, Madawala S (2025). A review of wild edible and medicinal mushrooms in Sri Lanka: Systematic exploration and industrial applications. <i>MycoAsia</i>, 2025/01. https://doi.org/10.59265/mycoasia.2025-01"
+ },
+ {
+  "id": "202405",
+  "year": 2024,
+  "number": 5,
+  "doi": "10.59265/mycoasia.2024-05",
+  "title": "Assemblage of aquatic hyphomycetes and their colonization of leaf litter in a tropical lateritic cave stream",
+  "authors": [
+   "Nekkarekadu Ramya",
+   "Kodandoor Sharathchandra",
+   "Kandikere Ramaiah Sridhar"
+  ],
+  "submitted": "2024-06-28",
+  "accepted": "2024-10-26",
+  "published": "2024-11-12",
+  "handling_editor": "Dr. Belle Damodara Shenoy",
+  "reviewers": [
+   "Dr. Aditi Pandit",
+   "Dr. Huzefa Raja",
+   "Dr. V. Venkateswara Sarma"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:bdbcec84-d821-45cc-80d2-58c65f86890d",
+  "abstract": [
+   "Investigations on occurrence of aquatic hyphomycetes in lateritic cave streams in India are meager. This study examined the assemblage, diversity and leaf litter colonization of aquatic hyphomycetes in a cave stream in southwest India. Physicochemical features of water samples, the occurrence of conidia in water, foam, colonization of aquatic hyphomycetes in naturally submerged leaf litter and introduced sterile leaf discs (banyan and cashew) were assessed during the post-monsoon season. Naturally submerged leaves were found to possess the highest species richness compared to water, foam and introduced leaf discs. The Shannon diversity was also the highest in naturally submerged leaf litter than other samples. Among the five samples assessed, three aquatic hyphomycetes, <i>Anguillospora longissima</i>, <i>Flagellospora curvula</i> and <i>Lunulospora curvula</i> were common in the top five species. <i>Helicomyces collegatus</i>, <i>Lunulospora cymbiformis</i>, <i>Phalangispora bharathensis</i>, <i>Synnematophora constricta</i>, <i>Tetracladium marchalianum</i> and <i>Trisulcosporium acerinum</i> are new records for southwest India. This study provides valuable insights on the occurrence and capability of colonization of leaf litter by aquatic hyphomycetes in artificial cave streams."
+  ],
+  "plain_summary": [
+   "This study investigated fungi, known as aquatic hyphomycetes, in a cave stream in southwest India—an area with little previous research. Scientists analyzed water, foam, and decaying leaves to understand the fungal community. They found the greatest variety of fungal species on naturally submerged leaves. Among the many species identified, three were most common across all sample types. The research also discovered six fungal species that were previously unknown in this region. This work provides new insights into the diversity of fungi in cave streams and their vital role in breaking down leaf litter."
+  ],
+  "citation_as_published": "Nekkarekadu Ramya, Kodandoor Sharathchandra, Kandikere Ramaiah Sridhar (2024). Assemblage of aquatic hyphomycetes and their colonization of leaf litter in a tropical lateritic cave stream. <i>MycoAsia</i>, 2024/05. https://doi.org/10.59265/mycoasia.2024-05"
+ },
+ {
+  "id": "202404",
+  "year": 2024,
+  "number": 4,
+  "doi": "10.59265/mycoasia.2024-04",
+  "title": "Notes on the ecological distribution of the myxomycete <i>Arcyria globosa</i>",
+  "authors": [
+   "Steven L. Stephenson",
+   "Adam W. Rollins",
+   "Thida Win Ko Ko",
+   "Randy G. Darrah"
+  ],
+  "submitted": "2024-08-01",
+  "accepted": "2024-10-26",
+  "published": "2024-10-28",
+  "handling_editor": "Dr. Belle Damodara Shenoy",
+  "reviewers": [
+   "Dr. Preeti Phate",
+   "Dr. Thomas Edison E. dela Cruz"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:fa75cf81-5bf9-4bea-a87e-60604b1219a6",
+  "abstract": [
+   "Prior to the virtual elimination of American chestnut (<i>Castanea dentata</i>) from the forests of eastern North America by the chestnut blight fungus, <i>Arcyria globosa</i> was commonly found on old chestnut burs that had fallen to the ground. The association of this myxomycete with chestnut burs was not absolute, but occurrences on other substrates appear to have been rare. During field collecting carried out in a forest in northern Thailand, it was noticed that old fallen cupules (burs) of <i>Castanopsis indica</i> often had scattered fruiting bodies of <i>A. globosa</i> present. <i>Castanea</i> and <i>Castanopsis</i> belong to the same family (Fagaceae) and produce spiky cupules that are rather similar morphologically. As such, <i>A. globosa</i> appears to display a particular affinity for the cupules of <i>Castanopsis</i> in the same manner as it does for <i>Castanea</i>. The basis for this seemingly remarkable ecological distribution is not known."
+  ],
+  "plain_summary": [
+   "A slime mold, <i>Arcyria globosa</i>, was once common on the spiky burs of American chestnut trees before a blight wiped the trees out. Recently, researchers made a fascinating discovery in Thailand: the same slime mold thriving on the nearly identical spiky burs of a related tree species, <i>Castanopsis indica</i>. This suggests the slime mold has a very specific preference for this type of spiky, woody habitat. While the connection is clear, the exact reason for this unique ecological partnership across different continents remains a complete mystery to scientists."
+  ],
+  "citation_as_published": "Steven L. Stephenson, Adam W. Rollins, Thida Win Ko Ko, Randy G. Darrah (2024). Notes on the ecological distribution of the myxomycete <i>Arcyria globosa</i>. <i>MycoAsia</i>, 2024/04. https://doi.org/10.59265/mycoasia.2024-04"
+ },
+ {
+  "id": "202403",
+  "year": 2024,
+  "number": 3,
+  "doi": "10.59265/mycoasia.2024-03",
+  "title": "Fungal conservation through a private initiative: the Mushroom Research Centre (MRC) in Thailand",
+  "authors": [
+   "Carlos Rojas",
+   "Steven L. Stephenson"
+  ],
+  "submitted": "2024-05-10",
+  "accepted": "2024-07-10",
+  "published": "2024-07-12",
+  "handling_editor": "Dr. Belle Damodara Shenoy",
+  "reviewers": [
+   "Prof. Kandikere Ramaiah Sridhar",
+   "Prof. Samantha C. Karunarathna"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:e4c9eca2-3d3d-4473-af65-b11584a97729",
+  "abstract": [
+   "The conservation of fungi is an integral part of ecosystem conservation. The Mushroom Research Centre’s strategic approach to fungal conservation offers valuable insights. Located in northern Thailand, this institution has emerged as a research and training hub for mycologists across Asia, providing them with practical knowledge and skills. Its influence has not been limited to the region, making it a compelling case study for the potential impact of private conservation initiatives."
+  ],
+  "plain_summary": [
+   "Conserving fungi is essential for protecting entire ecosystems. The Mushroom Research Centre in northern Thailand provides a powerful example of how to do this effectively. This private institution has become a key hub for training fungus experts (mycologists) from all over Asia, equipping them with practical skills. Its influence now reaches beyond the region, showcasing how dedicated, private initiatives can play a crucial role in global conservation efforts. The Centre’s success offers valuable lessons for protecting the planet’s vital fungal biodiversity and the natural environments that depend on it."
+  ],
+  "citation_as_published": "Carlos Rojas, Steven L. Stephenson (2024). Fungal conservation through a private initiative: the Mushroom Research Centre (MRC) in Thailand. <i>MycoAsia</i>, 2024/03. https://doi.org/10.59265/mycoasia.2024-03"
+ },
+ {
+  "id": "202402",
+  "year": 2024,
+  "number": 2,
+  "doi": "10.59265/mycoasia.2024-02",
+  "title": "Myxomycetes of Subantarctic Macquarie Island",
+  "authors": [
+   "Stephenson SL"
+  ],
+  "submitted": "2024-02-25",
+  "accepted": "2024-04-17",
+  "published": "2024-04-25",
+  "handling_editor": "Dr. Belle Damodara Shenoy",
+  "reviewers": [
+   "Prof. Thomas Edison E. dela Cruz",
+   "Dr. Preethi Phate"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:b600f9d8-3403-49fb-83ca-93045e1a17ec",
+  "abstract": [
+   "An expedition to subantarctic Macquarie Island was carried out during the period of late January to early May of 1995 with the objective of documenting myxomycete biodiversity. Collecting on the island yielded 412 field collections, with another 14 collections were obtained with the use of the moist chamber culture technique. A total of twenty-six species representing 13 genera was recorded. This is the largest set of data yet available on the myxomycetes associated with any high-latitude area of the Southern Hemisphere. Prior to the expedition, only a single species was known from Macquarie Island. The purpose of this paper is to describe this expedition from the viewpoint of the author."
+  ],
+  "plain_summary": [
+   "In 1995, a scientific expedition to the remote subantarctic Macquarie Island set out to discover its slime molds (myxomycetes). Before this trip, only a single species was known from the island. The researchers were incredibly successful, making hundreds of collections and ultimately identifying 26 different species. This dramatically increased the known biodiversity for the region. This paper provides a firsthand account of that groundbreaking expedition, which created the largest-ever dataset of slime molds for any high-latitude location in the Southern Hemisphere, turning a biological blank spot on the map into a documented ecosystem."
+  ],
+  "citation_as_published": "Steven L. Stephenson (2024). Myxomycetes of Subantarctic Macquarie Island. <i>MycoAsia</i>, 2024/02. https://doi.org/10.59265/mycoasia.2024-02"
+ },
+ {
+  "id": "202401",
+  "year": 2024,
+  "number": 1,
+  "doi": "10.59265/mycoasia.2024-01",
+  "title": "Exploring fungal diversity and their ecological roles in the coastal waters of Ramakrishna Beach, Visakhapatnam, India",
+  "authors": [
+   "Mayuri Chopra",
+   "Swarnaprava Behera",
+   "Loganathan Jagadeesan",
+   "Vivek Rachuri",
+   "Belle Damodara Shenoy"
+  ],
+  "submitted": "2022-01-27",
+  "accepted": "2024-03-22",
+  "published": "2024-03-23",
+  "handling_editor": "Dr. Nalin Wijayawardene",
+  "reviewers": [
+   "Dr. Nattawut Boonyuen",
+   "Dr. Bandarupalli Devadatha"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:5930d592-97aa-46eb-9129-a252ad1063c7",
+  "abstract": [
+   "The coastal waters of Ramakrishna Beach, Visakhapatnam, India, present a unique ecosystem for exploring fungal diversity and ecological roles, yet have been underexplored in mycological studies. This study utilizes amplicon sequencing targeting the fungal ITS region from environmental DNA to fill this knowledge gap. Our findings reveal a predominant presence of Ascomycota, with <i>Candida</i> and <i>Aspergillus</i> being the most abundant genera. Notably, <i>Candida tropicalis</i> emerged as the most prevalent species, followed by <i>Candida hyderabadensis</i> and <i>Aspergillus penicillioides</i>. This study not only contributes new fungal records for the marine environments of Visakhapatnam but also offers insights into the ecological functions of these fungi, as interpreted from the FUNGuild database. By highlighting the abundance, diversity, and potential ecological impacts of fungi in the coastal waters of Ramakrishna Beach, this research provides valuable insights into coastal ecosystem dynamics and the contributions of fungal communities to marine biodiversity."
+  ],
+  "plain_summary": [
+   "This study explores the under-researched fungal diversity in the coastal waters of Visakhapatnam’s Ramakrishna Beach. Using modern DNA sequencing on water samples, researchers created a snapshot of the local fungal community. The findings show a dominance of fungi from the group Ascomycota, with the genera <i>Candida</i> and <i>Aspergillus</i> being most abundant. Specifically, <i>Candida tropicalis</i> was the most common species found. This work provides crucial new fungal records for our local marine environment and offers insights into the ecological roles these fungi play, highlighting the rich biodiversity hidden in our coastal waters."
+  ],
+  "citation_as_published": "Mayuri Chopra, Swarnaprava Behera, Loganathan Jagadeesan, Vivek Rachuri, Belle Damodara Shenoy (2024). Exploring fungal diversity and their ecological roles in the coastal waters of Ramakrishna Beach, Visakhapatnam, India. <i>MycoAsia</i>, 2024/01. https://doi.org/10.59265/mycoasia.2024-01"
+ },
+ {
+  "id": "202302",
+  "year": 2023,
+  "number": 2,
+  "doi": "10.59265/mycoasia.2023-02",
+  "title": "A new record of <i>Astraeus hygrometricus</i> (Pers.) Morgan (Boletales, Basidiomycota) from Afghanistan",
+  "authors": [
+   "Atiqullah Sultani Ahmadzai",
+   "Hamid Ejtehadi",
+   "Mohammad Farzam",
+   "Maral Bashirzadeh"
+  ],
+  "submitted": "2023-03-24",
+  "accepted": "2023-06-21",
+  "published": "2023-07-02",
+  "handling_editor": "Prof. Samantha C. Karunarathna",
+  "reviewers": [
+   "Prof. Changlin Zhao",
+   "Dr. Arun Kumar Dutta"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:c0f26f84-55ce-43f0-b986-4e91dc472c05",
+  "abstract": [
+   "The mycorrhizal fungus, <i>Astraeus hygrometricus</i>, which was found thriving beneath <i>Quercus baloot</i> and <i>Cedrus deodara</i> trees is being documented in Afghanistan for the first time. Despite previous reports confirming the presence of this fungus in other parts of Asia, Europe and America, there is no prior documentation of its presence in Afghanistan. This report includes a protologue of the specimens collected from Afghanistan, showcasing both macro- and micro-morphological characteristics. Additionally, Scanning Electron Microscope (SEM) images are provided for a detailed view of the basidiospores."
+  ],
+  "plain_summary": [
+   "For the first time, the helpful fungus <i>Astraeus hygrometricus</i> has been officially documented in Afghanistan. It was discovered living in a beneficial partnership with the roots of local oak and cedar trees. While this earthstar fungus is known in other parts of the world, this is the first confirmed record of its presence in the country. The scientific report provides a detailed description of the Afghan specimens, covering their features from the naked eye down to the microscopic level. This finding officially adds a new species to the nation’s fungal map, expanding knowledge of its biodiversity."
+  ],
+  "citation_as_published": "Atiqullah Sultani Ahmadzai, Hamid Ejtehadi, Mohammad Farzam, Maral Bashirzadeh (2023). A new record of <i>Astraeus hygrometricus</i> (Pers.) Morgan (Boletales, Basidiomycota) from Afghanistan. <i>MycoAsia</i>, 2023/02. https://doi.org/10.59265/mycoasia.2023-02"
+ },
+ {
+  "id": "202301",
+  "year": 2023,
+  "number": 1,
+  "doi": "10.59265/mycoasia.2023-01",
+  "title": "Histoplasmosis in Sri Lanka – barely recognized, yet present",
+  "authors": [
+   "Liyanage Shamithra M. Sigera",
+   "Primali I. Jayasekera",
+   "David W. Denning"
+  ],
+  "submitted": "2022-12-07",
+  "accepted": "2023-02-22",
+  "published": "2023-06-21",
+  "handling_editor": "Dr. Prasanna Honnavar",
+  "reviewers": [
+   "Dr. Dipti Sharma",
+   "Dr. Khem Raj"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:3997516a-c957-43db-9255-5d9c5c034cd4",
+  "abstract": [
+   "Histoplasmosis has been reported in Sri Lanka for decades; however, clinical recognition and diagnosis of the disease are rare. We conducted a comprehensive search of English-language medical literature from 1969 to February 2022. Our analysis found one population survey of histoplasmin skin sensitivity testing in 1969 (5.7% positive incidence) and ten cases of histoplasmosis across Sri Lanka. The highest number of cases were reported from the Central province, where the positive histoplasmin tests were observed previously. None of the patients were positive for HIV, and both diabetes and betel chewing seem linked with oral histoplasmosis. Out of the reported cases, 50% were diagnosed with disseminated histoplasmosis; asymptomatic, acute pulmonary, and chronic pulmonary histoplasmosis were not observed. The clinical presentation varied from oral lesions (the most common presentation), skin lesions, and fever of unknown origin to adrenal crisis. Fungal culture and histopathology were used for diagnosis, with no use of antigen and antibody testing. Amphotericin B and itraconazole were used as treatment options. The rising at-risk population mandates enhancing laboratory diagnostic facilities and increasing the awareness of medical professionals in Sri Lanka on histoplasmosis."
+  ],
+  "plain_summary": [
+   "Although the fungal disease histoplasmosis has existed in Sri Lanka for decades, it is rarely recognized or diagnosed. A review of medical literature spanning 50 years found only ten officially reported cases. Most of these were a severe form where the infection had spread throughout the body, often appearing as mouth sores and potentially linked to diabetes or betel chewing. Milder forms of the disease were never documented. The study highlights that doctors used outdated diagnostic methods. Authors conclude that Sri Lanka must improve medical awareness and lab testing to address this hidden threat to a growing at-risk population."
+  ],
+  "citation_as_published": "Liyanage Shamithra M. Sigera, Primali I. Jayasekera, David W. Denning (2023). Histoplasmosis in Sri Lanka – barely recognized, yet present. <i>MycoAsia</i>, 2023/01. https://doi.org/10.59265/mycoasia.2023-01"
+ },
+ {
+  "id": "202210",
+  "year": 2022,
+  "number": 10,
+  "doi": "10.59265/mycoasia.2022-10",
+  "title": "Three Noteworthy Pleosporalean Fungi on Southern Magnolia (<i>Magnolia grandiflora</i>) and Grapevine (<i>Vitis </i>sp.) from Qujing, Yunnan, P. R. China",
+  "authors": [
+   "Gui-Qing Zhang",
+   "Dong-Qin Dai",
+   "Nalin N. Wijayawardene"
+  ],
+  "submitted": "2022-10-29",
+  "accepted": "2022-12-31",
+  "published": "2022-12-31",
+  "handling_editor": "Dr. Mubashar Raza",
+  "reviewers": [
+   "Dr. Zhang Zhi-Feng",
+   "Dr. Danushka S. Tennakoon"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:ca9ab7fb-6122-4238-b855-c0f7a8aad584",
+  "abstract": [
+   "Three pleosporalean fungi were collected from Qujing, Yunnan, China. Morphological characterisation and multigene phylogenetic analyses confirmed that these fungi belong to the order <i>Pleosporales </i>but in different families. <i>Alternaria alternata sensu lato </i>(<i>Pleosporaceae</i>) is reported herein as a new geographical record from southwestern China. <i>Neocucurbitaria juglandicola </i>(<i>Cucurbitariaceae</i>) is reported from <i>Magnolia grandiflora</i> as a new host and country record. <i>Phragmocamarosporium qujingensis </i>(<i>Lentitheciaceae</i>) is reported from <i>Vitis </i>sp. for the first time. Morphological data, photographic illustrations, and descriptions are provided along with the phylogenetic trees."
+  ],
+  "plain_summary": [
+   "During a fungal survey in Yunnan, China, researchers made several first-time discoveries. They identified three different fungi, each with a new record. One species, <i>Alternaria alternata</i>, was documented in a new geographical location within southwestern China. Another, <i>Neocucurbitaria juglandicola</i>, was found for the first time in the country and on a new host plant—the magnolia tree. A third fungus, <i>Phragmocamarosporium qujingensis</i>, was reported for the first time on a grape vine. These findings help us better understand the distribution and plant associations of these fungi."
+  ],
+  "citation_as_published": "Gui-Qing Zhang, Dong-Qin Dai, Nalin N. Wijayawardene (2022). Three Noteworthy Pleosporalean Fungi on Southern Magnolia (<i>Magnolia grandiflora</i>) and Grapevine (<i>Vitis</i> sp.) from Qujing, Yunnan, P. R. China. <i>MycoAsia</i>, 2022/10. https://doi.org/10.59265/mycoasia.2022-10"
+ },
+ {
+  "id": "202209",
+  "year": 2022,
+  "number": 9,
+  "doi": "10.59265/mycoasia.2022-09",
+  "title": "The Sexual Morph of <i>Induratia coffeana</i>, a New Record from Thailand",
+  "authors": [
+   "Qi-Rui Li",
+   "Ji-Chuan Kang"
+  ],
+  "submitted": "2022-06-22",
+  "accepted": "2022-08-29",
+  "published": "2022-10-19",
+  "handling_editor": "Dr. Nalin N. Wijayawardene",
+  "reviewers": [
+   "Dr. Milan C. Samarakoon",
+   "Dr. Chada Norphanphoun"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:bc35f47c-2e09-40c8-95f9-77e67b8227eb",
+  "abstract": [
+   "An induratia-like fungus was collected in Thailand from a deadwood piece of an unidentified plant. Phylogenetic analyses based on ITS, LSU, rpb2, and β-tubulin sequence data and morphological characteristics showed that the fungus is <i>Induratia coffeana</i>. <i>Induratia coffeana</i> differs from <i>I. ziziphi, I. thailandica</i>, and <i>I. apiospora</i> by its 2-celled ascospores with equal divisions. A full description, illustrations, and a phylogenetic tree to show the placement of <i>I. coffeana</i> are provided. Induratia coffeana is reported herein as a new record for Thailand based on its sexual morph."
+  ],
+  "plain_summary": [
+   "While studying fungi in Thailand, researchers found an interesting specimen on a piece of deadwood. Using DNA analysis and examining its physical structure, they identified it as <i>Induratia coffeana</i>. This is a significant finding, as it’s the first time this species has ever been recorded in Thailand. The fungus can be distinguished from its close relatives by its unique reproductive spores, which are perfectly divided into two equal cells. This discovery adds a new species to Thailand’s known fungal diversity and provides a detailed guide for future identification."
+  ],
+  "citation_as_published": "Qi-Rui Li, Ji-Chuan Kang (2022). The Sexual Morph of <i>Induratia coffeana</i>, a New Record from Thailand. <i>MycoAsia</i>, 2022/09. https://doi.org/10.59265/mycoasia.2022-09"
+ },
+ {
+  "id": "202208",
+  "year": 2022,
+  "number": 8,
+  "doi": "10.59265/mycoasia.2022-08",
+  "title": "Two New Species and a New Record of <i>Astrocystis</i> from Southwestern China",
+  "authors": [
+   "Qi-Rui Li",
+   "You-Peng Wu",
+   "Yin-Hui Pi",
+   "Si-Han Long",
+   "Nalin N. Wijaywardene",
+   "Nakarin Suwannarach",
+   "Li-Li Liu"
+  ],
+  "submitted": "2022-08-25",
+  "accepted": "2022-08-28",
+  "published": "2022-09-28",
+  "handling_editor": "Dr. Belle Damodara Shenoy",
+  "reviewers": [
+   "Dr. Gunjan Sharma",
+   "Dr. K. C. Rajeshkumar"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:30b1e547-590d-4420-bd2b-088b308afdc1",
+  "abstract": [
+   "In this study, three species of <i>Astrocystis </i>were collected from bamboo culms in Guizhou and Yunnan Provinces in China. Morphological characteristics and phylogenetic analyses (based on ITS, rpb2, β-tubulin, and α-actin gene regions) supported the proposal of two new species, viz., <i>Astrocystis pseudomirabilis</i> sp. nov. and <i>A. tessellati</i> sp. nov., and a new record of <i>A. sublimbata</i> from China. <i>Astrocystis pseudomirabilis</i> can be distinguished from <i>A. mirabilis</i> by its larger stromata (0.64–0.83 × 0.38–0.52 mm vs. 0.4–0.6 × 0.2–0.5 mm) and larger ascospores (11–14 × 6–8 μm vs. 10–12 × 4.5–6 μm). <i>Astrocystis tessellati</i> differs from <i>A. multiloculata</i> by its smaller ascospores (16.2–19.2 × 7.2–9 μm vs. 19–25 × 7–11 μm). <i>Astrocystis pseudomirabilis</i> and <i>A. tessellati</i> form two distinct clades within <i>Astrocystis</i>."
+  ],
+  "plain_summary": [
+   "During a survey of fungi on bamboo in southern China, researchers made several new discoveries. Using both DNA analysis and physical examination, they identified two species entirely new to science, naming them <i>Astrocystis pseudomirabilis</i> and <i>A. tessellati</i>. A third species, <i>A. sublimbata</i>, was also documented for the first time in the country. The new species were distinguished from their close relatives by clear differences in the size of their spores and the fungal structures that contain them. This research adds to our understanding of the unique fungal biodiversity supported by bamboo ecosystems."
+  ],
+  "citation_as_published": "Qi-Rui Li, You-Peng Wu, Yin-Hui Pi, Si-Han Long, Nalin N. Wijayawardene, Nakarin Suwannarach, Li-Li Liu (2022). Two New Species and a New Record of <i>Astrocystis</i> from Southwestern China. <i>MycoAsia</i>, 2022/08. https://doi.org/10.59265/mycoasia.2022-08"
+ },
+ {
+  "id": "202207",
+  "year": 2022,
+  "number": 7,
+  "doi": "10.59265/mycoasia.2022-07",
+  "title": "First Successful Cultivation and Nutritional Composition of <i>Macrocybe gigantea</i> in Sri Lanka",
+  "authors": [
+   "Mahesh C.A. Galappaththi",
+   "Yuan Lu",
+   "Samantha C. Karunarathna",
+   "Nirosha Wijewardena",
+   "Anuruddha Karunarathna",
+   "Mahesh Gamage",
+   "Aseni Navoda Ediriweera"
+  ],
+  "submitted": "2022-03-21",
+  "accepted": "2022-07-26",
+  "published": "2022-08-01",
+  "handling_editor": "Dr. Nalin Wijayawardene",
+  "reviewers": [
+   "Dr. Armin Mešić",
+   "Dr. Nakarin Suwannarach"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:79d135d0-dcc5-46d0-baf3-7da42d46c829",
+  "abstract": [
+   "The wild edible mushroom <i>Macrocybe gigantea</i> is widely consumed as one of the prime seasonal delicacies in the tropical and subtropical regions of the world. In this study, <i>M. gigantea</i> was identified through morphological and phylogenetic analyses. Spawn production and cultivation parameters of <i>M. gigantea</i> were investigated for the first time in Sri Lanka. The mycelial growth was observed in potato dextrose agar medium, while paddy grains were used for spawn production. A mixture containing rubber sawdust (100 kg), rice bran (18 kg), CaCO3 (2.5 kg), gypsum (1 kg), and MgSO4 (0.35 kg) was tested as a substrate for colonization bags. In addition, gene sequence-data, proximate analysis, energy value, and mineral elements of cultivated <i>M. gigantea</i> were studied. Mycelia in mushroom growth bags were cultivated under the temperature range of 27–30 ℃ and relative humidity of 60 %. Three weeks after inoculation, the primordia appeared and it took four additional days until the occurrence of young fruit bodies. A second flush was harvested 3 weeks after the first. Proximate analysis, energy value, and mineral element analysis were recorded as 85.3 % moisture, 0.8 % ash, 1.6 % fat, 2.3 % protein, 10.0 % carbohydrate, 0.28 % potassium (K), 0.00064 % iron (Fe), 0.0024 % sodium (Na), and energy 63.6 kcal/100g. This study provides valuable information concerning the cultivation and nutritional composition of <i>M. gigantea</i> in Sri Lanka."
+  ],
+  "plain_summary": [
+   "<i>Macrocybe gigantea</i>, a large and popular wild edible mushroom, can now be farmed in Sri Lanka. Researchers have developed the first successful cultivation method for the country, using a growing mixture based on rubber sawdust. The study outlines the entire process, from preparing mushroom “seeds” to harvesting two separate crops. A nutritional analysis revealed that the cultivated mushrooms are a good source of carbohydrates and contain important minerals like potassium. This work provides a valuable guide for local farmers to cultivate this delicacy and informs consumers about its health benefits, promoting food security and a new agricultural opportunity."
+  ],
+  "citation_as_published": "Mahesh C.A. Galappaththi, Yuan Lu, Samantha C. Karunarathna, Nirosha Wijewardena, Anuruddha Karunarathna, Mahesh Gamage, Aseni Navoda Ediriweera (2022). First Successful Cultivation and Nutritional Composition of <i>Macrocybe gigantea</i> in Sri Lanka. <i>MycoAsia</i>, 2022/07. https://doi.org/10.59265/mycoasia.2022-07"
+ },
+ {
+  "id": "202206",
+  "year": 2022,
+  "number": 6,
+  "doi": "10.59265/mycoasia.2022-06",
+  "title": "Fruit Brown Rot Caused by <i>Neoscytalidium dimidiatum</i> on <i>Selenicereus monacanthus</i> in the Philippines",
+  "authors": [
+   "Mark Angelo Balendres",
+   "John Darby Taguiam",
+   "Edzel Evallo",
+   "Jaypee Estigoy",
+   "Cris Cortaga"
+  ],
+  "submitted": "2022-02-17",
+  "accepted": "2022-06-30",
+  "published": "2022-07-15",
+  "handling_editor": "Dr. Belle Damodara Shenoy",
+  "reviewers": [
+   "Dr. Tamie C. Solpot",
+   "Dr. Thomas Edison E. dela Cruz"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:7911b17e-e55c-4683-bc8c-a4e7dd6f1fdb",
+  "abstract": [
+   "Multiple fungal pathogens infect economically important fruits, thereby affecting their quality and marketability. Previous research showed that some fungal pathogens that can infect the stems might infect the fruit but show a different symptom. To determine the causal pathogen of a fruit disease of <i>Selenicereus monacanthus</i> (Dragon fruit), we used a combination of fungal pathology characterization and molecular biology techniques. This paper presents the pathogenicity of <i>Neoscytalidium dimidiatum</i> MBDF36C to S. monacanthus resulting in brown rot and canker on fruits and stem, respectively. The paper also demonstrates the <i>in vitro</i> inhibition of <i>N. dimidiatum</i> MBDF36C by chemicals, including a bio-fungicide containing <i>Bacillus subtilis</i>. At seven days post-inoculation, we observed severe browning on <i>N. dimidiatum</i> MBDF36C-inoculated fruits but not on stems. Stems exhibited canker-like symptoms. The same fungus was re-isolated from both inoculated diseased fruits and stems, thereby confirming Koch’s postulates. The pathogen was identified as <i>N. dimidiatum</i> based on its morphology, cultural characteristics, and sequences of the partial ß-tubulin gene. <i>In vitro </i>growth of <i>N. dimidiatum</i> MBDF36C was also completely inhibited by a bio-fungicide containing <i>B. subtilis</i>, isoprothiolane, and mancozeb. This study is the first report of <i>N. dimidiatum</i> causing brown fruit rot of dragon fruit in the Philippines. This information could impact the current postharvest fruit handling operations and future studies on dragon fruit disease management."
+  ],
+  "plain_summary": [
+   "Fungal diseases can ruin valuable crops. In the Philippines, a previously unknown brown rot was damaging dragon fruit. Researchers identified the culprit as the fungus <i>Neoscytalidium dimidiatum</i>. They discovered that this same fungus causes brown rot on the fruit but creates different, canker-like sores on the plant’s stem. This is the first time this pathogen has been linked to dragon fruit rot in the country. Encouragingly, lab tests showed that a bio-fungicide containing the beneficial bacterium <i>Bacillus subtilis</i> completely stopped the harmful fungus’s growth, offering a promising, eco-friendly solution for disease management after harvest."
+  ],
+  "citation_as_published": "Mark Angelo Balendres, John Darby Taguiam, Edzel Evallo, Jaypee Estigoy, Cris Cortaga (2022). Fruit Brown Rot Caused by <i>Neoscytalidium dimidiatum</i> on <i>Selenicereus monacanthus</i> in the Philippines. <i>MycoAsia</i>, 2022/06. https://doi.org/10.59265/mycoasia.2022-06"
+ },
+ {
+  "id": "202205",
+  "year": 2022,
+  "number": 5,
+  "doi": "10.59265/mycoasia.2022-05",
+  "title": "Do Fungal Spore Morphological Traits Correlate with Allergenicity?",
+  "authors": [
+   "Raphael R. Sanvictores",
+   "Michelle Charina C. Gomez",
+   "Stephen Louie R. Briones",
+   "Wan Teng M. Chang",
+   "Adrianne Marie A. Morales",
+   "Nikki Heherson A. Dagamac",
+   "Thomas Edison E. dela Cruz"
+  ],
+  "submitted": "2022-04-05",
+  "accepted": "2022-05-20",
+  "published": "2022-05-20",
+  "handling_editor": "Dr. Belle Damodara Shenoy",
+  "reviewers": [
+   "Dr. Prasanna Honnavar",
+   "Dr. Krystle Angelique Santiago"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:55c8af7b-0ac7-4323-9eff-ecb328889227",
+  "abstract": [
+   "Fungal spores, like pollen, are identified as sources of allergens, yet fungal spore morphology, unlike pollen morphology, has not been correlated with allergenicity. In this study, we listed allergenic fungi reported from published literature and gathered information about their spore morphologies including the species’ lifestyle, the ability to produce mycotoxins, and the types of hypersensitivity reactions they induced. We tested the association of these spore traits with the hypersensitivity reaction through correspondence analysis with Chi-square as the measure of distance. Our research listed a total of 158 species of allergenic fungi belonging to 82 genera and 30 taxonomic orders. Most of the species (n = 122) elicited a Type I hypersensitivity reaction while 33 species had more than one hypersensitivity type (Types I-III-IV). The most common allergenic fungi belong to the genus <i>Alternaria </i>(41 species). Two fungal taxa commonly found in spoiled food, <i>Penicillium </i>(9 species) and <i>Aspergillus </i>(8 species), were also listed as allergenic. We did not find any strong correlation between allergenic reaction with the following spore traits: shape, texture, color, size, appendages, and with the type of spores, presence of mycotoxins, and the species lifestyle. However, spore length and width were positively associated with hypersensitivity reaction. Allergenic fungi with short and/or narrow spores can likely cause multiple types of hypersensitivity reactions while fungi with large and/or wide spores can induce either Type I or Type III hypersensitivity reaction. Our research study provides interesting insights into the role of fungal spore morphologies in human allergenicity."
+  ],
+  "plain_summary": [
+   "Like pollen, fungal spores are a major source of allergens, but it’s been unclear if a spore’s physical characteristics influence the allergies they cause. This study analyzed 158 allergenic fungi to find a link. Researchers found that while traits like shape and color had no strong connection to allergic reactions, spore size did matter. Fungi with smaller, narrower spores were more likely to cause multiple types of allergic reactions. In contrast, those with larger, wider spores tended to trigger more specific allergy types. This provides new insight into how a spore’s physical size can predict its effect on humans."
+  ],
+  "citation_as_published": "Raphael R. Sanvictores, Michelle Charina C. Gomez, Stephen Louie R. Briones, Wan Teng M. Chang, Adrianne Marie A. Morales, Nikki Heherson A. Dagamac, Thomas Edison E. dela Cruz (2022). Do Fungal Spore Morphological Traits Correlate with Allergenicity? <i>MycoAsia</i>, 2022/05. https://doi.org/10.59265/mycoasia.2022-05"
+ },
+ {
+  "id": "202204",
+  "year": 2022,
+  "number": 4,
+  "doi": "10.59265/mycoasia.2022-04",
+  "title": "Recent Surge of Mucormycosis in COVID-19 Patients: Clinicians’ Perspective from Systems Genomics",
+  "authors": [
+   "Sudhir Mehta",
+   "Krishna Mohan Medicherla",
+   "Ayyagari Subramanyam",
+   "PB Kavi Kishor",
+   "Prashanth Suravajhala"
+  ],
+  "submitted": "2022-03-29",
+  "accepted": "2022-05-06",
+  "published": "2022-05-06",
+  "handling_editor": "Dr. Belle Damodara Shenoy",
+  "reviewers": [
+   "Dr. Primali Jayasekera",
+   "Dr. Prasanna Honnavara"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:c2bd60b4-c863-4a19-bd55-475d43fefe58",
+  "abstract": [
+   "Mucormycosis has been largely associated with COVID-19 patients. With the growing number of cases, there is an immediate need to understand the treatment regimen for COVID-19 which could predispose to mucormycosis infection. The authors have highlighted the points from clinicians’ perspective."
+  ],
+  "plain_summary": [
+   "Mucormycosis, a serious fungal infection, has been increasingly reported in COVID-19 patients. With cases on the rise, there is an urgent need to figure out which specific COVID-19 treatments might be making patients more vulnerable to this secondary infection. This review examines the issue from a doctor’s perspective, highlighting the potential risk factors within the treatment process. Understanding this connection is a critical step toward preventing mucormycosis and ensuring safer outcomes for patients battling COVID-19."
+  ],
+  "citation_as_published": "Sudhir Mehta, Krishna Mohan Medicherla, Ayyagari Subramanyam, PB Kavi Kishor, Prashanth Suravajhala (2022). Recent Surge of Mucormycosis in COVID-19 Patients: Clinicians’ Perspective from Systems Genomics. <i>MycoAsia</i>, 2022/04. https://doi.org/10.59265/mycoasia.2022-04"
+ },
+ {
+  "id": "202203",
+  "year": 2022,
+  "number": 3,
+  "doi": "10.59265/mycoasia.2022-03",
+  "title": "The First Updated Checklist of Novel Fungi in Pakistan (1947–2021)",
+  "authors": [
+   "Mubashar Raza",
+   "Lei Cai",
+   "Muhammad Waseem Abbasi",
+   "Rahila Hafeez",
+   "Marium Tariq",
+   "Paul M. Kirk",
+   "Muzammil Hussain",
+   "Nalin N. Wijayawardene"
+  ],
+  "submitted": "2022-01-26",
+  "accepted": "2022-03-15",
+  "published": "2022-03-16",
+  "handling_editor": "Dr. Samina Sarwar",
+  "reviewers": [
+   "Dr. Rajesh Jeewon",
+   "Dr. Samantha C. Karunarathna",
+   "one anonymous reviewer"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:e8a6d489-8a3d-4d2b-9e87-5da975b999cf",
+  "abstract": [
+   "The role of fungi in both natural and managed ecosystem processes is unequivocal, with mycotaxa being key drivers of soil, plant, and animal health. Recent advances in DNA-based species identification and classification have enforced mycologists to update national checklists for proper exploitation of fungal traits and functions. However, in some countries like Pakistan, a comprehensive checklist of fungal diversity, distribution, and their host range is still lacking. Herein, we summarize novel fungal species (including both macro- and micro-fungi) for the first time from distinct geographical locations of Pakistan. A total of 742 novel fungal species in 7 phyla have been reported in Pakistan since 1947, including 136 ambiguous species (as a result of cryptic species, taxonomy revisions, and lack of DNA sequence data) and 113 species with DNA sequence data. The compilation of the fungal name list provides an overview of the currently known fungal taxa in Pakistan and enables the assessment of the knowledge gap on the fungal biodiversity in comparison to the rest of the world. The current checklist will serve as a foundation for new fungi names to be added in the future and can be used as a reference by mycologists to retrieve fungal species from existing culture banks in Pakistan mentioned on the website<a href=\"http://www.fungiofpakistan.com/\"> www.fungiofpakistan.com</a> to exploit their functional traits in the food industry, health sectors, and for sustainable agriculture in Pakistan."
+  ],
+  "plain_summary": [
+   "Fungi are vital for healthy ecosystems, but a complete list of fungal species in Pakistan has been missing. This study addresses that gap by creating the first comprehensive checklist of new fungi discovered in the country since 1947. Researchers compiled a list of 742 species, noting that many still require modern DNA analysis for precise identification. This foundational list provides a crucial overview of Pakistan’s fungal biodiversity. It will help scientists in the future to discover new species and to find and use these fungi for practical applications in agriculture, food production, and medicine."
+  ],
+  "citation_as_published": "Mubashar Raza, Lei Cai, Muhammad Waseem Abbasi, Rahila Hafeez, Marium Tariq, Paul M. Kirk, Muzammil Hussain, Nalin N. Wijayawardene (2022). The First Updated Checklist of Novel Fungi in Pakistan (1947–2021). <i>MycoAsia</i>, 2022/03. https://doi.org/10.59265/mycoasia.2022-03"
+ },
+ {
+  "id": "202202",
+  "year": 2022,
+  "number": 2,
+  "doi": "10.59265/mycoasia.2022-02",
+  "title": "<i>Resupinatus poriaeformis </i>(<i>Agaricomycetes</i>), a New Record from India",
+  "authors": [
+   "Suhaib Firdous Yatoo",
+   "Shoeib Mujeeb Sheikh"
+  ],
+  "submitted": "2021-09-24",
+  "accepted": "2022-01-31",
+  "published": "2022-01-31",
+  "handling_editor": "Dr. Belle Damodara Shenoy",
+  "reviewers": [
+   "Dr. Samantha C. Karunarathna",
+   "Dr. Md. Iqbal Hosen"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:e511167d-6df8-41fa-8d60-8cf81cd09c1e",
+  "abstract": [
+   "The Himalayas are remarkably diverse and unique in terms of flora and fauna. Most of the Himalayan regions of India are either unexplored or poorly explored. <i>Resupinatus poriaeformis</i> is reported here as a new record from India. A morphological description is presented along with the taxonomic and ecological notes."
+  ],
+  "plain_summary": [
+   "The Indian Himalayas are a hotspot for unique plants and animals, yet many areas remain largely unexplored. During a survey in this region, scientists discovered a fungus, <i>Resupinatus~poriaeformis</i>, that has never been documented in India before. This new record highlights the hidden biodiversity of the mountains. The study provides the first detailed description of the Indian specimen’s appearance and its role in the local ecosystem. Such finds underscore the importance of exploring these remote areas to fully understand and conserve the rich life they hold."
+  ],
+  "citation_as_published": "Suhaib Firdous Yatoo, Shoeib Mujeeb Sheikh (2022). <i>Resupinatus poriaeformis</i> (Agaricomycetes), a New Record from India. <i>MycoAsia</i>, 2022/02. https://doi.org/10.59265/mycoasia.2022-02"
+ },
+ {
+  "id": "202201",
+  "year": 2022,
+  "number": 1,
+  "doi": "10.59265/mycoasia.2022-01",
+  "title": "Resolving the Phylogenetic Placement of <i>Gangliostilbe</i> in the Family <i>Xenospadicoidaceae </i>(<i>Xenospadicoidales</i>)",
+  "authors": [
+   "Sneha Lad",
+   "Kunhiraman C. Rajeshkumar",
+   "Paraparath O. Sruthi",
+   "Nikhil Ashtekar",
+   "Abdulsalim P. Ansil",
+   "Rajnish K. Verma",
+   "Nalin N. Wijayawardene"
+  ],
+  "submitted": "2021-12-16",
+  "accepted": "2022-01-30",
+  "published": "2022-01-30",
+  "handling_editor": "Dr. Belle Damodara Shenoy",
+  "reviewers": [
+   "Dr. Rajesh Jeewon",
+   "Dr. Mubashar Raza",
+   "Dr. Gunjan Sharma"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:5294bf18-4877-4634-b76f-f30df598b833",
+  "abstract": [
+   "This study resolves the phylogenetic position of an anamorphic synnematous genus, <i>Gangliostilbe </i>(typified by <i>G. indica</i>), collected from the Northern Western Ghats of India. <i>Gangliostilbe </i>can be distinguished based on its erect synnemata, simple, dark-coloured, well-defined stalk, a subglobose to clavate head, and solitary, acrogenous, brown, phragmoconidia having three or more septa that secede through gangliar conidiogenesis. Phylogenetic analysis based on ITS and LSU sequence data supported the placement of <i>Gangliostilbe </i>in <i>Xenospadicoidaceae </i>(<i>Xenospadicoidales</i>). <i>Gangliostilbe </i>is the only genus in <i>Xenospadicoidaceae </i>having synnematous conidiomata and gangliar conidiogenesis."
+  ],
+  "plain_summary": [
+   "This study clarifies the evolutionary relationships of a unique fungus, <i>Gangliostilbe~indica</i>, found in India’s Northern Western Ghats. This fungus is distinguished by its upright, dark stalks with a club-shaped head that produces dark, multi-celled spores. By analyzing its DNA, scientists confirmed its position in the fungal family tree, placing it within the <i>Xenospadicoidaceae</i> family. This is a significant finding because <i>Gangliostilbe</i> is the only known member of this family to possess these distinct stalk-like structures and a specific method of spore formation, highlighting the unique fungal biodiversity of the region."
+  ],
+  "citation_as_published": "Sneha Lad, Kunhiraman C. Rajeshkumar, Paraparath O. Sruthi, Nikhil Ashtekar, Abdulsalim P. Ansil, Rajnish K. Verma, Nalin N. Wijayawardene (2022). Resolving the Phylogenetic Placement of <i>Gangliostilbe</i> in the Family Xenospadicoidaceae (Xenospadicoidales). <i>MycoAsia</i>, 2022/01. https://doi.org/10.59265/mycoasia.2022-01"
+ },
+ {
+  "id": "202103",
+  "year": 2021,
+  "number": 3,
+  "doi": "10.59265/mycoasia.2021-03",
+  "title": "Two Fungal Species Associated with Canker Disease of Jujube Tree in China",
+  "authors": [
+   "Meng Pan",
+   "Chengming Tian",
+   "Xinlei Fan"
+  ],
+  "submitted": "2021-01-28",
+  "accepted": "2021-10-09",
+  "published": "2021-10-09",
+  "handling_editor": "Dr. Ajay Kumar Gautam",
+  "reviewers": [
+   "Dr. Rashmi Dubey",
+   "Dr. R. K. Verma",
+   "Dr. Belle Damodara Shenoy"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:2041852e-e0d0-4d75-bdf5-67d9ef2af0c5",
+  "abstract": [
+   "Chinese Jujube (<i>Ziziphus jujuba</i>) is a widely cultivated fruit tree with significant economic and ecological importance. However, Jujube trees face the threat of canker diseases caused by various pathogens during cultivation. In this study, we investigated destructive canker diseases affecting <i>Z. jujuba</i> in Beijing, China. Through morphological comparison and DNA sequence analysis, we identified the causal organisms of these diseases as <i>Dothiorella acericola</i> and <i>Nothophoma spiraeae</i>. This study represents the first report of <i>D. acericola</i> and <i>N. spiraeae</i> on <i>Z. jujuba</i>, contributing to our understanding of the fungal species associated with canker or dieback diseases on this important tree species. The findings also provide valuable insights for the development of effective disease management strategies for <i>Z. jujuba</i> in China."
+  ],
+  "plain_summary": [
+   "The Chinese Jujube is an economically important fruit tree that can be seriously damaged by canker diseases, which cause sores on its bark and branches. Researchers in Beijing, China, studied these diseases to find the cause. By examining the physical traits and DNA of the fungi present, they identified two species, <i>Dothiorella acericola</i> and <i>Nothophoma spiraeae</i>, as the culprits. This is the first time these particular fungi have been reported to cause disease on jujube trees. This finding is crucial for understanding the threats to this crop and for developing effective strategies to manage the disease."
+  ],
+  "citation_as_published": "Meng Pan, Chengming Tian, Xinlei Fan (2021). Two Fungal Species Associated with Canker Disease of Jujube Tree in China. <i>MycoAsia</i>, 2021/03. https://doi.org/10.59265/mycoasia.2021-03"
+ },
+ {
+  "id": "202102",
+  "year": 2021,
+  "number": 2,
+  "doi": "10.59265/mycoasia.2021-02",
+  "title": "<i>Didymocrea leucaenae</i>: A New Record in Indian Mycoflora",
+  "authors": [
+   "Rashmi Dubey"
+  ],
+  "submitted": "2021-03-02",
+  "accepted": "2021-07-02",
+  "published": "2021-07-02",
+  "handling_editor": "Dr. Ajay Kumar Gautam",
+  "reviewers": [
+   "Dr. Prem Lal Kashyap",
+   "Dr. Rajnish Kumar Verma"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:70ed97cc-cc8e-4470-825d-08fa27f47077",
+  "abstract": [
+   "During a field survey conducted in the Sindhudurg district of Maharashtra, India, as part of a study on the diversity of litter fungi in the Northern Western Ghats, a species of <i>Didymocrea </i>was discovered. Through morphological and molecular analysis, the species was identified as <i>Didymocrea leucaenae</i>. This finding represents a new record in the Indian mycoflora, as confirmed through consultation of relevant literature."
+  ],
+  "plain_summary": [
+   "During a field study of fungi that grow on dead plant material in the Sindhudurg district of Maharashtra, India, researcher discovered an interesting species. After carefully examining its physical features and analyzing its DNA, they identified it as <i>Didymocrea leucaenae</i>. A review of scientific literature confirmed that this particular fungus had never been officially reported in India before. This discovery represents a new addition to the known fungal diversity of the country, highlighting the rich biodiversity of the Western Ghats."
+  ],
+  "citation_as_published": "Rashmi Dubey (2021). <i>Didymocrea leucaenae</i>: A New Record in Indian Mycoflora. <i>MycoAsia</i>, 2021/02. https://doi.org/10.59265/mycoasia.2021-02"
+ },
+ {
+  "id": "202101",
+  "year": 2021,
+  "number": 1,
+  "doi": "10.59265/mycoasia.2021-01",
+  "title": "Smut Fungi: A Compendium of Their Diversity and Distribution in India",
+  "authors": [
+   "Ajay Kumar Gautam",
+   "Rajnish Kumar Verma",
+   "Shubhi Avasthi",
+   "Sushma",
+   "Bandarupalli Devadatha",
+   "Shivani Thakur",
+   "Prem Lal Kashyap",
+   "Indu Bhushan Prasher",
+   "Rekha Bhadauria",
+   "Mekala Niranjan",
+   "Kiran Ramchandra Ranadive"
+  ],
+  "submitted": "2020-11-01",
+  "accepted": "2021-03-14",
+  "published": "2021-03-14",
+  "handling_editor": "Dr. Samantha C. Karunarathna",
+  "reviewers": [
+   "Dr. Biao Xu",
+   "Dr. Gunjan Sharma",
+   "Dr. Belle Damodara Shenoy"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:559af830-eceb-4711-bc61-07ed23168b06",
+  "abstract": [
+   "A compendium of Indian smut fungi with respect to their diversity and distribution is provided in this paper. After compiling all the information available in online and offline resources, it was revealed that Indian smut fungi comprise 18 genera and 159 species belonging to five families. About 189 host plant species belonging to eight families are reportedly infected by smut fungi, with <i>Poaceae</i> being the most infected. The genus <i>Ustilago </i>was reported with the highest number of species (48) from India, accounting for 30.38% of the total number of species. <i>Ustilago</i> was followed by <i>Sporisorium </i>and <i>Anthracocystis</i>. Other genera recorded from India include <i>Ahmadiago</i>, <i>Bambusiomyces</i>, <i>Cintractia</i>, <i>Clinoconidium</i>, <i>Eriocaulago</i>, <i>Farysia</i>, <i>Franzpetrakia</i>, <i>Macalpinomyces</i>, <i>Melanopsichium</i>, <i>Melanotaenium</i>, <i>Moesziomyces</i>, <i>Pericladium</i>, <i>Stollia</i>, <i>Tolyposporium</i>, and <i>Tranzscheliella</i>. The dispersed literature of Indian smut fungi, caused by the inaccessibility of literature on online platforms and the ceased publications of many journals, poses difficulties for researchers, especially young and emerging mycologists working on or starting taxonomic work on smut fungi. This paper provides a complete account of the diversity and distribution of Indian smut fungi in a single-source document, benefiting national and international students and plant pathologists working on smut fungi."
+  ],
+  "plain_summary": [
+   "Information about smut fungi, a group of plant-disease-causing fungi in India, is currently scattered and hard to find. This creates a challenge for scientists, particularly young researchers. This paper addresses the issue by compiling all available data into a single, complete resource. The guide reveals that India has 159 species of smut fungi that infect around 189 types of plants, with the grass family being the most affected. By creating this all-in-one document, the authors provide an essential tool for students and plant disease experts in India and around the world."
+  ],
+  "citation_as_published": "Ajay Kumar Gautam, Rajnish Kumar Verma, Shubhi Avasthi, Sushma, Bandarupalli Devadatha, Shivani Thakur, Prem Lal Kashyap, Indu Bhushan Prasher, Rekha Bhadauria, Mekala Niranjan, Kiran Ramchandra Ranadive (2021). Smut Fungi: A Compendium of Their Diversity and Distribution in India. <i>MycoAsia</i>, 2021/01. https://doi.org/10.59265/mycoasia.2021-01"
+ },
+ {
+  "id": "202007",
+  "year": 2020,
+  "number": 7,
+  "doi": "10.59265/mycoasia.2020-07",
+  "title": "Ingoldian Fungi in Terrestrial Damp Woody Litter of Five Tree Species",
+  "authors": [
+   "Kodandoor Sharathchandra",
+   "Kandikere Ramaiah Sridhar"
+  ],
+  "submitted": "2020-11-17",
+  "accepted": "2020-12-19",
+  "published": "2020-12-19",
+  "handling_editor": "Dr. B. Devadatha",
+  "reviewers": [
+   "Dr. V. Venkateswara Sarma",
+   "Dr. Sudeep D. Ghate"
+  ],
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:bdbc1e46-e0e0-409e-8f4d-0e2a15fb2e9b",
+  "abstract": [
+   "Ingoldian fungi are known to occur beyond their preferred lotic habitats. While their occurrence in tree canopies (stemflow, throughfall, and tree holes) and terrestrial leaf litter has been reported, this study aimed to assess the assemblage and diversity of Ingoldian fungi in terrestrial damp woody litter of five tree species grown in scrub jungles of southwest India. Bubble (2 days) and damp chamber (14 days) incubations were conducted using segments of bark and cambium samples. Conidia released into water were trapped using Millipore filters, stained, and assessed. A total of 30 fungal species were recorded, with higher species richness observed in the bubble chamber incubation method compared to the damp chamber method (25 species vs. 18 species). The bubble chamber incubation method yielded more species from bark samples than cambium samples (19 species vs. 16 species). Furthermore, the bubble chamber incubation method showed a higher number of exclusive species in bark samples compared to cambium samples (8 species vs. 6 species). Simpson and Shannon diversities were higher in bark samples than cambium samples in the bubble chamber incubation, with low Pielou’s equitability. The frequency of occurrence of the top three species (<i>Anguillospora longissima</i>, <i>Flagellospora curvula</i>, and <i>Triscelophorus acuminatus</i>) and top two species (<i>A. longissima</i> and <i>F. curvula</i>) were the same in both bubble and damp chamber incubations, respectively. Among the tree species, the bark samples of <i>Terminalia paniculata</i> and cambium samples of <i>Ficus benghalensis</i> showed the highest number of average species in the bubble chamber incubation. <i>Acacia auriculiformis</i> bark samples and <i>F. benghalensis</i> cambium samples exhibited the highest number of average species in the damp chamber incubation, while <i>Artocarpus heterophyllus</i> cambium samples showed the highest number of average species. All tree species exhibited a higher number of average conidia in bark samples compared to cambium samples in the bubble chamber incubation, with <i>Anacardium occidentale</i> displaying the highest frequency. In the damp chamber incubation, <i>Acacia auriculiformis</i> bark and <i>F. benghalensis </i>cambium samples exhibited the highest average conidia. The bubble chamber incubation method proved to be a rapid and efficient means of assessing Ingoldian fungi in damp woody litter."
+  ],
+  "plain_summary": [
+   "Ingoldian fungi are a group of fungi that are normally found in freshwater streams. This research looked for them in an unusual habitat: damp, dead wood on the floor of forests in southwest India. Scientists used two different lab methods to find the fungi in samples from five tree species. A rapid, two-day ‘bubble chamber’ technique proved more efficient than a 14-day ‘damp chamber’ method, finding more species overall. In total, 30 species were identified, confirming these typically aquatic fungi also live on land. Bark samples tended to have a slightly greater variety of fungi than the inner wood."
+  ],
+  "citation_as_published": "Kodandoor Sharathchandra, Kandikere Ramaiah Sridhar (2020). Ingoldian Fungi in Terrestrial Damp Woody Litter of Five Tree Species. <i>MycoAsia</i>, 2020/07. https://doi.org/10.59265/mycoasia.2020-07"
+ },
+ {
+  "id": "202006",
+  "year": 2020,
+  "number": 6,
+  "doi": "10.59265/mycoasia.2020-06",
+  "title": "Antagonistic Activities of Needle-Leaf Fungal Endophytes against <i>Fusarium </i>spp.",
+  "authors": [
+   "Ronel Brandon C. De Mesa",
+   "Isabel Rafaela Espinosa",
+   "Ma. Carmella Romana R. Agcaoili",
+   "Marie Antonette T. Calderon",
+   "Ma. Victoria B. Pangilinan",
+   "Jewel C. De Padua",
+   "and Thomas Edison E. dela Cruz"
+  ],
+  "submitted": "2020-09-11",
+  "accepted": "2020-10-05",
+  "published": "2020-10-05",
+  "handling_editor": "Dr. Mahadeva Kumar",
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:d4b74015-7cf7-47c6-a62e-6db3ebfd790c",
+  "abstract": [
+   "The utilization of beneficial living microbes and their products for controlling plant pathogens offers a safer alternative to chemical treatments. This study focuses on the isolation of needle-leaf fungal endophytes (NLE) from symptom-free needle leaves of two host plants collected in Cavite and Batangas, Philippines. Seventy-three NLEs were isolated from three tree samples of the angiosperm <i>Casuarina equisetifolia</i> Engl. and the gymnosperm <i>Pinus kesiya </i>Royle ex Gordon, and they were identified as belonging to 17 morphospecies. Seven NLEs, predominantly isolated from <i>C. equisetifolia</i>, were evaluated for their antagonistic activities against three potential plant pathogens, namely <i>Fusarium oxysporum s. l. </i>Smith &amp; Swingle, <i>F. solani s. l.</i> (Mart.) Sacc., and <i>F. moniliforme s. l.</i> J. Sheld., using the dual-culture method with three strategies. The results showed that the NLEs inhibited <i>F. oxysporum</i> on contact through preventive, eradicative, and simultaneous approaches, suggesting the potential of fungal endophytes as biocontrol agents against <i>F. oxysporum s. l."
+  ],
+  "plain_summary": [
+   "Using helpful microbes to manage plant diseases offers a safer alternative to chemicals. This study explored fungi that live harmlessly inside the needles of healthy pine and casuarina trees in the Philippines. Researchers isolated 73 of these fungi and tested seven of them to see if they could fight three types of harmful, disease-causing fungi. By growing them together in a lab dish, they found that the helpful fungi successfully stopped the growth of one of the pathogens, <i>Fusarium oxysporum</i>, upon contact. This suggests these needle-leaf fungi have potential as natural biocontrol agents to protect plants."
+  ],
+  "citation_as_published": "Ronel Brandon C. De Mesa, Isabel Rafaela Espinosa, Ma. Carmella Romana R. Agcaoili, Marie Antonette T. Calderon, Ma. Victoria B. Pangilinan, Jewel C. De Padua, Thomas Edison E. dela Cruz (2020). Antagonistic Activities of Needle-Leaf Fungal Endophytes against <i>Fusarium</i> spp.. <i>MycoAsia</i>, 2020/06. https://doi.org/10.59265/mycoasia.2020-06"
+ },
+ {
+  "id": "202005",
+  "year": 2020,
+  "number": 5,
+  "doi": "10.59265/mycoasia.2020-05",
+  "title": "Species Listing and Diversity of Myxomycetes from Mt. Makulot and Napayong Island in Taal Lake, Batangas, Philippines",
+  "authors": [
+   "Margareth Del E. Isagan",
+   "Mariah Kristianne C. Carbonell",
+   "Yonnalyn A. Dalangin",
+   "Ana Joramae L. Lapira",
+   "Melissa H. Pecundo",
+   "Thomas Edison E. dela Cruz"
+  ],
+  "submitted": "2020-06-28",
+  "accepted": "2020-09-08",
+  "published": "2020-09-08",
+  "handling_editor": "Dr. Hanh Tran",
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:6a5c8612-5d4f-4cbb-b777-4e8418fc7e8c",
+  "abstract": [
+   "The rich vegetation of volcanic forests offers a unique habitat for exploring myxomycetes (slime molds). This study investigates the occurrence and diversity of myxomycetes in the forest areas of Taal Volcano Crater Rim (Mt. Makulot) and Napayong Island in Taal Lake, Batangas, Philippines. A total of 1,110 moist-chamber cultures were prepared using decayed aerial and ground leaf litter, twigs, and woody vines collected from the study areas. Thirty-five species belonging to 14 genera were identified, including <i>Arcyria</i>, <i>Ceratiomyxa</i>, <i>Clastoderma</i>, <i>Collaria</i>, <i>Comatricha</i>, <i>Cribraria</i>, <i>Diachea</i>, <i>Diderma</i>, <i>Didymium</i>, <i>Hemitrichia</i>, <i>Lamproderma</i>, <i>Perichaena</i>, <i>Physarum</i>, and <i>Stemonitis</i>. Five species were unique to Mt. Makulot, while seven species were exclusively recorded in Napayong Island. Napayong Island exhibited higher species diversity compared to Mt. Makulot, with the highest species diversity observed in ground litter collected from Napayong Island. This study provides the first species listing of myxomycetes in Napayong Island, a small island within Taal Lake, which itself is located within an island."
+  ],
+  "plain_summary": [
+   "Scientists explored the unique volcanic forests around Taal Volcano in the Philippines to discover what types of slime molds live there. They collected dead leaves and twigs from two locations: the crater rim (Mt. Makulot) and a small island within Taal Lake called Napayong Island. By growing and studying the samples in a lab, they identified 35 different species of slime molds. The study found that Napayong Island had a greater variety of these organisms. This research is the first-ever record of slime molds on this unique “island within a lake on an island,” adding important new information about biodiversity in volcanic habitats."
+  ],
+  "citation_as_published": "Margareth Del E. Isagan, Mariah Kristianne C. Carbonell, Yonnalyn A. Dalangin, Ana Joramae L. Lapira, Melissa H. Pecundo, Thomas Edison E. dela Cruz (2020). Species Listing and Diversity of Myxomycetes from Mt. Makulot and Napayong Island in Taal Lake, Batangas, Philippines. <i>MycoAsia</i>, 2020/05. https://doi.org/10.59265/mycoasia.2020-05"
+ },
+ {
+  "id": "202004",
+  "year": 2020,
+  "number": 4,
+  "doi": "10.59265/mycoasia.2020-04",
+  "title": "A Preliminary Study on L-asparaginase from Mangrove Detritus-Derived Fungi and Its Application in Plant Growth Promotion",
+  "authors": [
+   "Varada S. Damare",
+   "Kiran G. Kajawadekar"
+  ],
+  "submitted": "2019-10-04",
+  "accepted": "2020-06-22",
+  "published": "2020-06-22",
+  "handling_editor": "Dr. Sanjay K. Singh",
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:d93e9c66-5996-4781-b37e-31109d9df90f",
+  "supplement_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:e2227f85-e9be-45d4-bced-599d15347035",
+  "abstract": [
+   "L-asparaginase is an enzyme with wide applications in medicine, the food industry, and the development of biosensors. However, its potential as a plant growth promoter remains poorly studied. In this preliminary study, we investigated the plant growth-promoting characteristics of L-asparaginase derived from two filamentous fungi, <i>Peroneutypa </i>sp. GU-S and <i>Lecanicillium </i>sp. GU-G, isolated from mangrove detritus in Goa, India. The enzyme produced by these fungi was active at room temperature and 37°C and showed higher activity under aeration. The optimal pH for asparaginase activity was determined to be 8. The enzyme from <i>Peroneutypa </i>sp. GU-S exhibited greater stability at lower pH (4) and was further processed. Economical sources, such as powdered soya and grass, were used for enzyme production via solid-state fermentation. Germinating seeds of pea (<i>Pisum sativum</i>) inoculated with the crude enzyme extract displayed enhanced seedling quality compared to un-inoculated seeds. Within twenty days of incubation, the shoot and root lengths of the test plants were 1.2 and 2.2 times greater, respectively, than those of the control plants. This study demonstrates the plant growth-promoting ability of L-asparaginase and encourages further investigation on other plant species."
+  ],
+  "plain_summary": [
+   "An enzyme called L-asparaginase is commonly used in medicine and the food industry, but its potential to help plants grow is not well understood. In this preliminary study, scientists investigated L-asparaginase produced by two types of fungi isolated from mangrove forests in Goa, India. They grew these fungi on low-cost materials like powdered soya and grass to produce the enzyme. When this enzyme was applied to pea seeds, the seedlings showed significantly better growth. After twenty days, the treated plants had shoots that were 1.2 times longer and roots that were more than twice as long compared to untreated plants. This research demonstrates that L-asparaginase from these fungi shows great promise as a natural agent for promoting plant growth."
+  ],
+  "citation_as_published": "Varada S. Damare, Kiran G. Kajawadekar (2020). A Preliminary Study on L-asparaginase from Mangrove Detritus-Derived Fungi and Its Application in Plant Growth Promotion. <i>MycoAsia</i>, 2020/04. https://doi.org/10.59265/mycoasia.2020-04"
+ },
+ {
+  "id": "202003",
+  "year": 2020,
+  "number": 3,
+  "doi": "10.59265/mycoasia.2020-03",
+  "title": "The Genera of Coelomycetes: Including Genera of Lichen-Forming, Sexual Morphs, and Synasexual Morphs with Coelomycetous Morphs (Genera A–C)",
+  "authors": [
+   "Nalin N. Wijayawardene",
+   "Dong-Qin Dai",
+   "Ye Tian",
+   "Li-Zhou Tang",
+   "Patricia Oliveira Fiuza",
+   "Flavia Rodrigues Barbosa",
+   "Taimy Cantillo-Perez",
+   "Kunhiraman C. Rajeshkumar"
+  ],
+  "submitted": "2019-06-10",
+  "accepted": "2020-06-19",
+  "published": "2020-06-19",
+  "handling_editor": "Dr. Sanjay K. Singh",
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:c599af2b-ae7b-4579-b22d-7c9ddc352ae1",
+  "abstract": [
+   "The identification, classification, and nomenclature of asexual fungi, including coelomycetes, have been rapidly changing. However, the nomenclatural changes of coelomycetous fungi have not been thoroughly discussed since Sutton (1977). Therefore, it is essential to compile all scattered data and revisit the list of generic names. This study aims to compile all published generic names of coelomycetous taxa, including invalid and illegitimate names. Additionally, sexual genera that have coelomycetous asexual morphs are also provided. This paper is part of a series of papers on coelomycetous genera."
+  ],
+  "plain_summary": [
+   "The way scientists name and classify a group of fungi called coelomycetes has become complex and confusing over time. A major update on their naming rules hasn’t been done in over 40 years, leaving information scattered across many publications. This study aims to solve that problem by gathering all of this data into one place. Researchers are creating a complete list of every scientific name ever given to these fungi—including names that are now considered incorrect. This comprehensive catalog will serve as a vital, updated resource for scientists studying these important microorganisms."
+  ],
+  "citation_as_published": "Nalin N. Wijayawardene, Dong-Qin Dai, Ye Tian, Li-Zhou Tang, Patricia Oliveira Fiuza, Flavia Rodrigues Barbosa, Taimy Cantillo-Perez, Kunhiraman C. Rajeshkumar (2020). The Genera of Coelomycetes: Including Genera of Lichen-Forming, Sexual Morphs, and Synasexual Morphs with Coelomycetous Morphs (Genera A–C). <i>MycoAsia</i>, 2020/03. https://doi.org/10.59265/mycoasia.2020-03"
+ },
+ {
+  "id": "202002",
+  "year": 2020,
+  "number": 2,
+  "doi": "10.59265/mycoasia.2020-02",
+  "title": "<i>Diatrype</i>: New Records from Andaman Islands and a Checklist from India",
+  "authors": [
+   "M. Niranjan",
+   "Vemuri Venkateswara Sarma"
+  ],
+  "submitted": "2020-01-30",
+  "accepted": "2020-05-30",
+  "published": "2020-05-31",
+  "handling_editor": "Dr. B. Devadatha",
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:21087847-1566-42ef-a49e-e8bde09767de",
+  "abstract": [
+   "The fungal genus <i>Diatrype</i>, belonging to the family <i>Diatrypaceae</i>, <i>Xylariales</i>, <i>Sordariomycetes</i>, was explored during a study conducted in the Andaman Islands, India, from 2015 to 2018. Six fungi belonging to the genus <i>Diatrype </i>were identified, including <i>D. buteae </i>M.S. Patil &amp; S.D. Patil, <i>D. ilicina</i> Lar. N. Vassiljeva &amp; S.L. Stephenson, <i>D. stigma</i> (Hoffm.) Fr, <i>D. stigmaoides</i> Kauffman, <i>D. subundulata</i> Lar. N. Vassiljeva &amp; H.X. Ma, and <i>D. syzygii</i> Narendra &amp; V.G. Rao. These findings represent new records of these fungal species from the Andaman Islands, India. This paper provides detailed morphological descriptions and illustrations of these species."
+  ],
+  "plain_summary": [
+   "During a four-year survey (2015–2018) in India’s Andaman Islands, researchers studied a group of fungi known as <i>Diatrype</i>. They successfully identified six different species that had never been previously recorded in this region. This discovery is a new contribution to the known fungal diversity of the islands. To help other scientists, the research paper provides detailed descriptions and illustrations of these newly found fungi, officially documenting their presence and appearance. This work expands our understanding of the unique ecosystems found in the Andaman Islands."
+  ],
+  "citation_as_published": "M. Niranjan, Vemuri Venkateswara Sarma (2020). <i>Diatrype</i>: New Records from Andaman Islands and a Checklist from India. <i>MycoAsia</i>, 2020/02. https://doi.org/10.59265/mycoasia.2020-02"
+ },
+ {
+  "id": "202001",
+  "year": 2020,
+  "number": 1,
+  "doi": "10.59265/mycoasia.2020-01",
+  "title": "New Record of Rust Disease Caused by <i>Puccinia oxalidis</i> on <i>Oxalis latifolia </i>from India",
+  "authors": [
+   "Rajnish Kumar Verma",
+   "Ajay Kumar Gautam",
+   "Ankit Singh",
+   "Shubhi Avasthi",
+   "Indu Bhushan Prasher",
+   "Mohan Chandra Nautiyal",
+   "Harpreet Singh"
+  ],
+  "submitted": "2019-06-28",
+  "accepted": "2020-03-14",
+  "published": "2020-03-14",
+  "handling_editor": "Dr. Rajeshkumar K. C.",
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:9e9e17a5-de66-4c31-a9a8-7221d46e5e03",
+  "abstract": [
+   "A severe rust infection caused by <i>Puccinia oxalidis</i> was observed on <i>Oxalis corniculata </i>(<i>Oxalidaceae</i>) in Himachal Pradesh and Chandigarh, as well as on <i>O. latifolia</i>, known as garden pink-sorrel, in Uttarakhand, northern India. Detailed morphological examination of the diseased leaf samples confirmed the identity of the pathogen. This paper provides a taxonomic account of <i>Puccinia oxalidis</i>, describing rust symptoms on the host plants and offering a taxonomic key for the identification of <i>Puccinia </i>species reported from <i>Oxalis </i>species. Additionally, the global host range and worldwide distribution of <i>P. oxalidis</i> are discussed. This study represents the first detailed taxonomic account of <i>P. oxalidis</i> on <i>Oxalis corniculata</i> from Himachal Pradesh and Chandigarh in northern India. Furthermore, it presents a new record of <i>P. oxalidis</i> from <i>O. latifolia</i> in India."
+  ],
+  "plain_summary": [
+   "A severe rust fungus, <i>Puccinia oxalidis</i>, was found infecting two types of sorrel plants (<i>Oxalis</i>) in northern India. Researchers confirmed the fungus’s identity by studying diseased leaves from Himachal Pradesh, Chandigarh, and Uttarakhand. This study provides a detailed description of the rust and its symptoms on the plants. It also offers a guide to identify different rust species on <i>Oxalis</i> and discusses the fungus’s global distribution. This is the first detailed report of this fungus on <i>Oxalis corniculata</i> from these regions and marks the first-ever discovery of this rust on garden pink-sorrel in India."
+  ],
+  "citation_as_published": "Rajnish Kumar Verma, Ajay Kumar Gautam, Ankit Singh, Shubhi Avasthi, Indu Bhushan Prasher, Mohan Chandra Nautiyal, Harpreet Singh (2020). New Record of Rust Disease Caused by <i>Puccinia oxalidis</i> on <i>Oxalis latifolia</i> from India. <i>MycoAsia</i>, 2020/01. https://doi.org/10.59265/mycoasia.2020-01"
+ },
+ {
+  "id": "201901",
+  "year": 2019,
+  "number": 1,
+  "doi": "10.59265/mycoasia.2019-01",
+  "title": "Conidial Germination of Marine-derived Fungi under Simulated Deep-sea Conditions in the Presence of Inducers",
+  "authors": [
+   "Akhila Krishnaswamy",
+   "Samir Ravikant Damare"
+  ],
+  "submitted": "2019-05-08",
+  "accepted": "2019-11-15",
+  "published": "2019-11-16",
+  "handling_editor": "Dr. Belle Damodara Shenoy",
+  "pdf_url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:32087505-60cd-469f-b460-9c5187fe2e26",
+  "abstract": [
+   "The abilities of conidia of four deep-sea fungi, <i>Aspergillus flavus</i> NIOCC20, <i>A. sydowii</i> CH2, <i>A. terreus</i> A4636 and <i>Penicillium</i> sp. A4623 and one terrestrial fungus,<i> A. terreus</i> MTCC479 to germinate under simulated deep-sea conditions were investigated by exposing the conidia to low temperature (4 °C) and elevated hydrostatic pressures (10, 20, 30, 40, 50 and 60 MPa). The conidial germination was evaluated in presence of chemical inducers, including Thiamine, Sodium pyruvate, Hydrochloric acid, Sulphuric acid and Sucrose, in a basal medium of 1/5th strength of malt extract broth and subjected to heat treatment at 70 °C for 60 min, and incubated for 30 days under simulated deep-sea conditions. The conidia of <i>Aspergillus flavus</i>, <i>A. sydowii</i> and <i>Penicillium </i>sp. germinated and developed into mycelia under almost all the treatments with and without heat inducement. However, the number of germinated conidia of <i>A. terreus </i>A4636 and<i> A. terreus</i> MTCC479 was lower than the other three fungal species. This is the first study demonstrating in vitro germination of conidia of deep-sea fungi at low temperature with elevated hydrostatic pressures. Further studies are warranted to obtain insights into in situ conditions that are favourable for conidial germination and fungal activity in deep-sea niches."
+  ],
+  "plain_summary": [
+   "This study explored if fungal spores from the deep sea could sprout under simulated ocean-floor conditions—specifically, high pressure and low temperature (4°C). Spores from four deep-sea fungi and one land-based fungus were tested. Most deep-sea spores successfully germinated and grew, even after being heated. However, one species, <i>Aspergillus terreus</i>, showed lower germination rates. This is the first successful lab demonstration of deep-sea fungi sprouting under such extreme pressure, opening the door for more research into their survival strategies in the deep ocean."
+  ],
+  "citation_as_published": "Akhila Krishnaswamy, Samir Ravikant Damare (2019). Conidial Germination of Marine-derived Fungi under Simulated Deep-sea Conditions in the Presence of Inducers. <i>MycoAsia</i>, 2019/01. https://doi.org/10.59265/mycoasia.2019-01"
+ }
+]

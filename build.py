@@ -1,0 +1,587 @@
+"""Build the static www.mycoasia.org site into ./site
+
+Every URL that existed on the Google Site (and every DOI landing page) is
+generated at the SAME path, e.g. /202604, /articles, /about-mycoasia/author-guidelines.
+Files are written as <path>.html, which GitHub Pages / Cloudflare Pages / Netlify
+serve at the extension-less URL without any redirect.
+
+    python build.py            # build into ./site
+    python tools/serve.py      # preview at http://localhost:8000
+"""
+import html, json, os, re, shutil, sys, datetime
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(ROOT, "site")
+DATA = os.path.join(ROOT, "data")
+BASE = "https://www.mycoasia.org"
+SUBMIT = "https://www.mycoasia.in"
+ISSN = "2582-7278"
+sys.stdout.reconfigure(encoding="utf-8")
+
+esc = lambda s: html.escape(s or "", quote=True)
+plain = lambda h: html.unescape(re.sub(r"<[^>]+>", "", h or "")).strip()
+MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+MONTH = "January February March April May June July August September October November December".split()
+
+
+def nice_date(d, long=False):
+    if not d:
+        return ""
+    y, m, dd = d.split("-")
+    return "%d %s %s" % (int(dd), (MONTH if long else MON)[int(m) - 1], y)
+
+
+def load():
+    arts = json.load(open(os.path.join(DATA, "articles.json"), encoding="utf-8"))
+    arts.sort(key=lambda a: a["id"], reverse=True)
+    pages = {}
+    for f in os.listdir(os.path.join(DATA, "pages")):
+        pages[f[:-5]] = open(os.path.join(DATA, "pages", f), encoding="utf-8").read()
+    return arts, pages
+
+
+# ---------------------------------------------------------------- layout
+NAV = [
+    ("Home", "/"),
+    ("About", "/about-mycoasia/journal-information", [
+        ("Journal Information", "/about-mycoasia/journal-information"),
+        ("Editorial Processes", "/about-mycoasia/editorial-processes"),
+        ("Ethical Standards", "/about-mycoasia/ethical-standards"),
+        ("Author Guidelines", "/about-mycoasia/author-guidelines"),
+        ("Guidelines for Reviewers", "/about-mycoasia/guidelines-for-reviewers"),
+        ("Guidelines for Editors", "/about-mycoasia/guidelines-for-editors"),
+    ]),
+    ("Articles", "/articles"),
+    ("Editorial Board", "/editorial-board"),
+    ("Contact", "/contact-us"),
+]
+
+LOGO_SVG = """<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--amber)"/><stop offset="1" stop-color="var(--amber-deep)"/></linearGradient></defs><path d="M6 24C6 13 14 6 24 6s18 7 18 18c0 1.7-1.3 3-3 3H9c-1.7 0-3-1.3-3-3z" fill="url(#cap)"/><circle cx="17" cy="16" r="2.4" fill="var(--paper)" opacity=".85"/><circle cx="28" cy="13" r="1.8" fill="var(--paper)" opacity=".85"/><circle cx="33" cy="20" r="1.5" fill="var(--paper)" opacity=".85"/><path d="M20 27h8l1.2 12.5c.1 1.4-1 2.5-2.4 2.5h-5.6c-1.4 0-2.5-1.1-2.4-2.5z" fill="var(--forest)"/><path d="M24 42c-3 0-7 1-11 3M24 42c3 0 7 1 11 3M24 42v4" stroke="var(--forest)" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>"""
+
+
+def nav_html(active):
+    items = []
+    for n in NAV:
+        label, href = n[0], n[1]
+        on = (active == href) or (len(n) > 2 and any(active == c[1] for c in n[2]))
+        cls = ' class="on"' if on else ""
+        if len(n) > 2:
+            sub = "".join('<li><a href="%s"%s>%s</a></li>' % (h, ' aria-current="page"' if h == active else "", l)
+                          for l, h in n[2])
+            items.append('<li class="has-sub"><button type="button"%s aria-expanded="false">%s<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><ul class="sub">%s</ul></li>' % (cls, label, sub))
+        else:
+            items.append('<li><a href="%s"%s%s>%s</a></li>' % (href, cls, ' aria-current="page"' if on else "", label))
+    return "".join(items)
+
+
+def page(path, title, body, active=None, desc="", head_extra="", canonical=None, body_class=""):
+    canonical = canonical or (BASE + (path if path != "/" else "/"))
+    full_title = title + (" | MycoAsia" if title != "MycoAsia" else " · Journal of Modern Mycology")
+    desc = desc or "MycoAsia is a diamond open-access, peer-reviewed journal of modern mycology, with a focus on the fungi of Asia."
+    year = datetime.date.today().year
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(full_title)}</title>
+<meta name="description" content="{esc(desc[:300])}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:site_name" content="MycoAsia">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc[:300])}">
+<meta property="og:url" content="{canonical}">
+<meta name="theme-color" content="#173c2f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="MycoAsia: latest articles" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+{head_extra}
+</head>
+<body class="{body_class}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap">
+  <span>e-ISSN {ISSN}</span><span class="dot">·</span><span>Diamond open access</span><span class="dot hide-s">·</span><span class="hide-s">No fees to publish or read</span>
+  <a class="top-submit" href="{SUBMIT}">Submit a manuscript <span aria-hidden="true">→</span></a>
+</div></div>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="/" aria-label="MycoAsia home">{LOGO_SVG}<span class="brand-text"><span class="brand-name">MycoAsia</span><span class="brand-sub">Journal of Modern Mycology</span></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span><span class="sr">Menu</span></button>
+  <nav id="nav" aria-label="Main"><ul>{nav_html(active)}</ul>
+    <form class="nav-search" action="/articles" role="search"><input name="q" type="search" placeholder="Search articles" aria-label="Search articles"></form>
+  </nav>
+</div></header>
+<main id="main">
+{body}
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand brand-foot" href="/">{LOGO_SVG}<span class="brand-text"><span class="brand-name">MycoAsia</span><span class="brand-sub">Journal of Modern Mycology</span></span></a>
+      <p class="foot-note">A diamond open-access journal of mycology. Led from India, rooted in Asia, connected globally.</p>
+      <p class="foot-note">e-ISSN {ISSN} · DOI prefix 10.59265</p>
+    </div>
+    <div><h3>Journal</h3><ul>
+      <li><a href="/about-mycoasia/journal-information">Journal information</a></li>
+      <li><a href="/editorial-board">Editorial board</a></li>
+      <li><a href="/about-mycoasia/editorial-processes">Editorial processes</a></li>
+      <li><a href="/about-mycoasia/ethical-standards">Ethical standards</a></li></ul></div>
+    <div><h3>For authors</h3><ul>
+      <li><a href="/about-mycoasia/author-guidelines">Author guidelines</a></li>
+      <li><a href="{SUBMIT}">Submit a manuscript</a></li>
+      <li><a href="/about-mycoasia/guidelines-for-reviewers">For reviewers</a></li>
+      <li><a href="/about-mycoasia/guidelines-for-editors">For editors</a></li></ul></div>
+    <div><h3>Connect</h3><ul>
+      <li><a href="/contact-us">Contact the editorial office</a></li>
+      <li><a href="https://forms.gle/duzk6MTCKrsEjC8B8">Join the mailing list</a></li>
+      <li><a href="/feed.xml">RSS feed</a></li>
+      <li><a href="http://www.fungusguru.com">FungusGuru, a MycoAsia initiative</a></li></ul>
+      <div class="social">
+        <a href="https://www.facebook.com/mycoasia/" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a>
+        <a href="https://www.instagram.com/mycoasiajournal/" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.5A4.5 4.5 0 1 0 12 16.5 4.5 4.5 0 0 0 12 7.5zm0 7.4a2.9 2.9 0 1 1 0-5.8 2.9 2.9 0 0 1 0 5.8zM17 6a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM16 3H8a5 5 0 0 0-5 5v8a5 5 0 0 0 5 5h8a5 5 0 0 0 5-5V8a5 5 0 0 0-5-5zm3.4 13A3.4 3.4 0 0 1 16 19.4H8A3.4 3.4 0 0 1 4.6 16V8A3.4 3.4 0 0 1 8 4.6h8A3.4 3.4 0 0 1 19.4 8z"/></svg></a>
+        <a href="https://www.linkedin.com/company/mycoasia-journal/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4 9h3.5v11H4zM5.8 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.5c.5-.9 1.7-1.8 3.4-1.8 3.6 0 4.3 2.3 4.3 5.4V20h-3.5v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H10z"/></svg></a>
+        <a href="https://x.com/mycoasia" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+        <a href="https://www.youtube.com/@mycoasia/featured" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15V9l5.2 3z"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>© {year} MycoAsia. Articles are published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span>
+    <span>Indexed in DOAJ · ROAD · Google Scholar · OpenAlex · SUDOC · DOIs via Crossref</span>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
+"""
+
+
+# ---------------------------------------------------------------- components
+def authors_short(a, n=4):
+    au = a["authors"]
+    return ", ".join(au) if len(au) <= n else ", ".join(au[:n]) + " <span class=\"etal\">+%d more</span>" % (len(au) - n)
+
+
+def art_card(a, show_year=True, cls="card"):
+    return f"""<article class="{cls}">
+  <div class="card-meta"><span class="tag">MycoAsia {a['year']}/{a['number']:02d}</span><time datetime="{a.get('published','')}">{nice_date(a.get('published'))}</time></div>
+  <h3><a href="/{a['id']}">{a['title']}</a></h3>
+  <p class="card-authors">{esc(', '.join(a['authors'])) if len(a['authors'])<=4 else esc(', '.join(a['authors'][:4]))+' <span class="etal">+%d more</span>'%(len(a['authors'])-4)}</p>
+  <div class="card-links"><a href="https://doi.org/{a['doi']}" class="doi">doi.org/{a['doi']}</a><a href="{esc(a['pdf_url'])}" class="pdf-link" rel="noopener">PDF</a></div>
+</article>"""
+
+
+# ---------------------------------------------------------------- pages
+def build_home(arts, pages):
+    latest = arts[:6]
+    years = sorted({a["year"] for a in arts})
+    n_auth = len({x for a in arts for x in a["authors"]})
+    feat = latest[0]
+    feat_abs = plain(feat["plain_summary"][0] if feat.get("plain_summary") else feat["abstract"][0])
+    if len(feat_abs) > 420:
+        feat_abs = feat_abs[:420].rsplit(" ", 1)[0] + "…"
+    body = f"""
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"><svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+  <path d="M-20 420C120 380 180 300 300 310s200 90 320 40 160-170 300-160 210 90 300 60"/><path d="M300 310c-20-60 10-120 70-150M620 350c30 50 100 70 170 60M920 190c10-60 60-100 120-110"/>
+  <path d="M-20 300c90 10 150-30 200-90s130-80 210-50M780 410c60-30 120-20 170 20s120 50 270 10"/><path d="M370 160c40-20 60-60 50-110M180 210c-10-50 10-100 50-130M1040 80c40 10 90 0 130-30"/>
+  <path d="M500 380c-20 40-10 90 30 120M620 350c-60-10-110 20-150 70M140 400c40 20 60 60 50 100"/></g>
+  <g fill="currentColor"><circle cx="300" cy="310" r="3"/><circle cx="620" cy="350" r="3"/><circle cx="920" cy="190" r="3"/><circle cx="370" cy="160" r="2.5"/><circle cx="180" cy="210" r="2.5"/><circle cx="780" cy="410" r="2.5"/><circle cx="1040" cy="80" r="2.5"/></g></svg></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Diamond open access · Peer reviewed · Since 2019</p>
+      <h1>Fungal science from Asia, <em>open to the world.</em></h1>
+      <p class="lede">MycoAsia publishes rigorous, peer-reviewed research on fungal diversity, taxonomy, phylogeny, ecology and metabolites. No fees to publish. No barriers to read. Every paper comes with a plain-language summary.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="{SUBMIT}">Submit a manuscript</a><a class="btn btn-ghost" href="/articles">Browse all articles</a></div>
+    </div>
+    <aside class="hero-feature">
+      <p class="feature-label">Latest article</p>
+      <h2><a href="/{feat['id']}">{feat['title']}</a></h2>
+      <p class="feature-authors">{esc(', '.join(feat['authors']))}</p>
+      <p class="feature-sum">{esc(feat_abs)}</p>
+      <a class="arrow-link" href="/{feat['id']}">Read the article <span aria-hidden="true">→</span></a>
+    </aside>
+  </div>
+</section>
+
+<section class="stats"><div class="wrap stats-grid">
+  <div><strong>{len(arts)}</strong><span>articles published</span></div>
+  <div><strong>{n_auth}+</strong><span>authors worldwide</span></div>
+  <div><strong>₹0 / $0</strong><span>to publish or to read</span></div>
+  <div><strong>CC BY 4.0</strong><span>authors keep copyright</span></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2>Latest articles</h2><a class="arrow-link" href="/articles">All {len(arts)} articles <span aria-hidden="true">→</span></a></div>
+  <div class="card-grid">{''.join(art_card(a) for a in latest[1:7])}</div>
+</div></section>
+
+<section class="section section-tint"><div class="wrap">
+  <div class="section-head"><h2>Why publish with MycoAsia</h2></div>
+  <div class="why-grid">
+    <div class="why"><span class="why-ico">◇</span><h3>Diamond open access</h3><p>No article processing charges and no subscriptions. Every article is free to publish and free to read.</p></div>
+    <div class="why"><span class="why-ico">©</span><h3>You keep your rights</h3><p>Authors keep full copyright. Articles are published under CC BY 4.0 and can be shared and reused freely.</p></div>
+    <div class="why"><span class="why-ico">✓</span><h3>Rigorous peer review</h3><p>Single-blind review by at least two independent experts, overseen by an international editorial board.</p></div>
+    <div class="why"><span class="why-ico">↯</span><h3>Continuous publication</h3><p>Papers go online the moment they are ready, with a Crossref DOI, so your work is citable straight away.</p></div>
+    <div class="why"><span class="why-ico">¶</span><h3>Plain-language summaries</h3><p>Every paper carries a short summary written for students, journalists, educators and policymakers.</p></div>
+    <div class="why"><span class="why-ico">⌕</span><h3>Discoverable everywhere</h3><p>Indexed in DOAJ, ROAD, Google Scholar, OpenAlex and SUDOC, and linked into the scholarly record through Crossref.</p></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap scope-grid">
+  <div>
+    <p class="eyebrow">Aims &amp; scope</p>
+    <h2 class="h-big">Modern mycology, with Asia's fungal diversity at its heart.</h2>
+    <p>We publish research articles, short communications, checklists and monographs, and letters and opinions. Review articles are by invitation. Preference is given to work from the under-explored terrestrial, aquatic and atmospheric habitats of Asia.</p>
+    <a class="arrow-link" href="/about-mycoasia/journal-information">Journal information <span aria-hidden="true">→</span></a>
+  </div>
+  <ul class="scope-list">
+    <li>Fungal diversity, taxonomy &amp; phylogeny</li><li>Discovery, cultivation &amp; characterisation</li>
+    <li>Fungal ecology &amp; metabolites</li><li>Nomenclature</li><li>Lichens &amp; lichenicolous fungi</li>
+    <li>Marine, mangrove &amp; aquatic fungi</li><li>Myxomycetes</li><li>Applied &amp; medical mycology</li>
+  </ul>
+</div></section>
+
+<section class="section section-dark"><div class="wrap lead-grid">
+  <div>
+    <p class="eyebrow">Editorial leadership</p>
+    <h2>Led by working mycologists</h2>
+    <p>The journal is run by Editor-in-Chief <a href="https://scholar.google.com/citations?user=B3osF1IAAAAJ&amp;hl=en">Dr. Belle Damodara Shenoy</a> (CSIR-National Institute of Oceanography) with an international board of associate editors from more than a dozen countries.</p>
+    <a class="btn btn-light" href="/editorial-board">Meet the editorial board</a>
+  </div>
+  <div class="index-box">
+    <p class="eyebrow">Indexed &amp; registered in</p>
+    <ul class="index-list"><li>DOAJ</li><li>ROAD</li><li>Google Scholar</li><li>OpenAlex</li><li>SUDOC</li><li>Crossref</li></ul>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap news">
+  <div><h2>Stay up to date</h2><p>Get an email when new articles and journal news are published.</p></div>
+  <div class="cta-row"><a class="btn btn-primary" href="https://forms.gle/duzk6MTCKrsEjC8B8">Join the mailing list</a><a class="btn btn-ghost" href="/feed.xml">RSS feed</a></div>
+</div></section>
+"""
+    ld = {"@context": "https://schema.org", "@type": "Periodical", "name": "MycoAsia",
+          "alternateName": "MycoAsia – Journal of Modern Mycology", "issn": ISSN, "url": BASE + "/",
+          "isAccessibleForFree": True, "license": "https://creativecommons.org/licenses/by/4.0/",
+          "inLanguage": "en"}
+    head = '<script type="application/ld+json">%s</script>' % json.dumps(ld)
+    return body, head
+
+
+def build_article(a, prev, nxt, related):
+    url = "%s/%s" % (BASE, a["id"])
+    abstract = "".join("<p>%s</p>" % p for p in a["abstract"])
+    pls = "".join("<p>%s</p>" % p for p in a.get("plain_summary", []))
+    pub = a.get("published", "")
+    # Google Scholar / Highwire tags
+    meta = ['<meta name="citation_title" content="%s">' % esc(plain(a["title"]))]
+    meta += ['<meta name="citation_author" content="%s">' % esc(n) for n in a["authors"]]
+    meta += ['<meta name="citation_publication_date" content="%s">' % pub.replace("-", "/"),
+             '<meta name="citation_online_date" content="%s">' % pub.replace("-", "/"),
+             '<meta name="citation_journal_title" content="MycoAsia">',
+             '<meta name="citation_journal_abbrev" content="MycoAsia">',
+             '<meta name="citation_issn" content="%s">' % ISSN,
+             '<meta name="citation_publisher" content="MycoAsia">',
+             '<meta name="citation_doi" content="%s">' % a["doi"],
+             '<meta name="citation_firstpage" content="%s/%02d">' % (a["year"], a["number"]),
+             '<meta name="citation_abstract_html_url" content="%s">' % url,
+             '<meta name="citation_pdf_url" content="%s">' % esc(a["pdf_url"]),
+             '<meta name="citation_language" content="en">',
+             '<meta name="dc.identifier" content="doi:%s">' % a["doi"],
+             '<meta property="og:type" content="article">']
+    ld = {"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": plain(a["title"])[:250],
+          "name": plain(a["title"]), "author": [{"@type": "Person", "name": n} for n in a["authors"]],
+          "datePublished": pub, "identifier": "https://doi.org/" + a["doi"], "sameAs": "https://doi.org/" + a["doi"],
+          "url": url, "isAccessibleForFree": True, "license": "https://creativecommons.org/licenses/by/4.0/",
+          "abstract": plain(" ".join(a["abstract"])),
+          "isPartOf": {"@type": "Periodical", "name": "MycoAsia", "issn": ISSN}, "publisher": {"@type": "Organization", "name": "MycoAsia"}}
+    head = "\n".join(meta) + '\n<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False)
+
+    cite_data = {"title": plain(a["title"]), "authors": a["authors"], "year": a["year"],
+                 "number": "%d/%02d" % (a["year"], a["number"]), "doi": a["doi"], "url": url, "date": pub, "id": a["id"]}
+    timeline = "".join('<li><span>%s</span><time datetime="%s">%s</time></li>' % (lbl, a[k], nice_date(a[k], True))
+                       for lbl, k in (("Submitted", "submitted"), ("Accepted", "accepted"), ("Published", "published")) if a.get(k))
+    peer = ""
+    if a.get("handling_editor"):
+        peer += '<dt>Handling editor</dt><dd>%s</dd>' % esc(a["handling_editor"])
+    if a.get("reviewers"):
+        peer += '<dt>Reviewers</dt><dd>%s</dd>' % "<br>".join(esc(r) for r in a["reviewers"])
+    supp = ('<a class="btn btn-ghost btn-block" href="%s" rel="noopener">Supplementary material</a>' % esc(a["supplement_url"])) if a.get("supplement_url") else ""
+    rel = "".join('<li><a href="/%s">%s</a><span>%s · %s</span></li>' % (r["id"], r["title"], esc(r["authors"][0] + (" et al." if len(r["authors"]) > 1 else "")), r["year"]) for r in related)
+    pn = ""
+    if prev or nxt:
+        pn = '<nav class="prevnext" aria-label="More articles">'
+        pn += ('<a class="pn-prev" href="/%s"><span>← Newer</span>%s</a>' % (prev["id"], prev["title"])) if prev else "<span></span>"
+        pn += ('<a class="pn-next" href="/%s"><span>Older →</span>%s</a>' % (nxt["id"], nxt["title"])) if nxt else "<span></span>"
+        pn += "</nav>"
+    authors_html = "".join('<li>%s</li>' % esc(n) for n in a["authors"])
+    body = f"""
+<div class="article-top"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/articles">Articles</a><span>/</span><a href="/articles#y{a['year']}">{a['year']}</a></nav>
+  <div class="art-kicker"><span class="tag tag-oa"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a4 4 0 0 0-4 4V7h1.5V5.5a2.5 2.5 0 0 1 5 0V7H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-.5V5.5h0" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Open access</span><span>MycoAsia {a['year']}/{a['number']:02d}</span><span class="dot">·</span><span>Published {nice_date(pub, True)}</span></div>
+  <h1 class="art-title">{a['title']}</h1>
+  <ul class="art-authors">{authors_html}</ul>
+  <p class="art-doi"><a href="https://doi.org/{a['doi']}">https://doi.org/{a['doi']}</a><button class="copy" type="button" data-copy="https://doi.org/{a['doi']}">Copy DOI</button></p>
+  <div class="art-actions">
+    <a class="btn btn-primary" href="{esc(a['pdf_url'])}" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Download PDF</a>
+    <a class="btn btn-ghost" href="#cite">Cite</a>
+    <button class="btn btn-ghost share" type="button" data-title="{esc(plain(a['title']))}" data-url="{url}">Share</button>
+  </div>
+</div></div>
+<div class="wrap article-grid">
+  <article class="art-body">
+    <section id="abstract"><h2>Abstract</h2>{abstract}</section>
+    {'<section id="summary" class="pls"><h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12v9H8l-4 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Plain language summary</h2>' + pls + '</section>' if pls else ''}
+    <section id="cite"><h2>How to cite</h2>
+      <div class="cite-box"><p id="cite-text">{a['citation_as_published']}</p>
+      <div class="cite-tools"><button class="copy" type="button" data-copy-el="cite-text">Copy citation</button><button type="button" class="dl" data-fmt="bib">BibTeX</button><button type="button" class="dl" data-fmt="ris">RIS (EndNote, Zotero, Mendeley)</button></div></div>
+    </section>
+    <section id="licence"><h2>Licence</h2>
+      <p class="licence"><a href="https://creativecommons.org/licenses/by/4.0/" class="cc" aria-label="CC BY 4.0"><svg viewBox="0 0 88 31" aria-hidden="true"><rect width="88" height="31" rx="3" fill="currentColor"/><text x="44" y="21" font-size="13" font-family="Inter,Arial" font-weight="600" text-anchor="middle" fill="var(--paper)">CC BY 4.0</text></svg></a>© The Author(s) {a['year']}. This is an open-access article distributed under the terms of the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International Licence (CC BY 4.0)</a>, which permits unrestricted use, distribution and reproduction in any medium, provided the original work is properly cited.</p>
+    </section>
+    {pn}
+  </article>
+  <aside class="art-side">
+    <div class="side-card side-actions">
+      <a class="btn btn-primary btn-block" href="{esc(a['pdf_url'])}" rel="noopener">Download PDF</a>{supp}
+    </div>
+    <div class="side-card"><h3>Article history</h3><ol class="timeline">{timeline}</ol></div>
+    {'<div class="side-card"><h3>Peer review</h3><dl class="peer">' + peer + '</dl><p class="small">MycoAsia names handling editors and reviewers to recognise their work. <a href="/about-mycoasia/editorial-processes">How review works</a></p></div>' if peer else ''}
+    <div class="side-card"><h3>On this page</h3><ul class="toc"><li><a href="#abstract">Abstract</a></li>{'<li><a href="#summary">Plain language summary</a></li>' if pls else ''}<li><a href="#cite">How to cite</a></li><li><a href="#licence">Licence</a></li></ul></div>
+    {'<div class="side-card"><h3>More from MycoAsia</h3><ul class="related">' + rel + '</ul></div>' if rel else ''}
+  </aside>
+</div>
+<script type="application/json" id="cite-data">{json.dumps(cite_data, ensure_ascii=False)}</script>
+"""
+    desc = plain(" ".join(a["abstract"]))[:290]
+    return body, head, desc
+
+
+def build_archive(arts):
+    years = sorted({a["year"] for a in arts}, reverse=True)
+    chips = '<button type="button" class="chip on" data-year="">All years</button>' + "".join(
+        '<button type="button" class="chip" data-year="%d">%d <span>%d</span></button>' % (y, y, sum(1 for a in arts if a["year"] == y)) for y in years)
+    groups = []
+    for y in years:
+        items = []
+        for a in [x for x in arts if x["year"] == y]:
+            hay = (plain(a["title"]) + " " + " ".join(a["authors"]) + " " + a["doi"] + " " + plain(" ".join(a["abstract"]))).lower()
+            items.append(f"""<li class="arch-item" data-year="{y}" data-hay="{esc(hay)}">
+  <div class="arch-no">{a['year']}/{a['number']:02d}</div>
+  <div class="arch-main"><h3><a href="/{a['id']}">{a['title']}</a></h3>
+  <p class="card-authors">{esc(', '.join(a['authors']))}</p>
+  <p class="arch-links"><time datetime="{a.get('published','')}">Published {nice_date(a.get('published'))}</time><a href="https://doi.org/{a['doi']}">doi.org/{a['doi']}</a><a href="{esc(a['pdf_url'])}" rel="noopener">PDF</a></p></div></li>""")
+        groups.append('<section class="arch-year" id="y%d" data-year="%d"><h2>%d</h2><ol class="arch-list">%s</ol></section>' % (y, y, y, "".join(items)))
+    body = f"""
+<div class="page-head"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Articles</span></nav>
+  <h1>Articles</h1>
+  <p class="lede">All {len(arts)} articles published in MycoAsia since {years[-1]}. Every article is free to read and has a Crossref DOI.</p>
+  <div class="arch-tools">
+    <label class="search-big"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="arch-q" type="search" placeholder="Search by title, author, species, keyword or DOI" aria-label="Search articles"></label>
+    <div class="chips" role="group" aria-label="Filter by year">{chips}</div>
+    <p class="arch-count" aria-live="polite"></p>
+  </div>
+</div></div>
+<div class="wrap archive">{''.join(groups)}<p class="arch-empty" hidden>No articles match your search.</p></div>
+"""
+    return body
+
+
+def build_board(frag):
+    """Turn the Google Sites board (h2 headings, name/affiliation paragraphs) into cards."""
+    parts = re.split(r"(<h[23]>.*?</h[23]>)", frag)
+    sections = []  # (group, subgroup, [ (namehtml, aff) ])
+    group = sub = None
+    for p in parts:
+        m = re.match(r"<h[23]>(.*?)</h[23]>", p)
+        if m:
+            bits = [plain(x) for x in m.group(1).split("<br>") if plain(x)]
+            if len(bits) == 2:
+                group, sub = bits
+            elif bits:
+                if bits[0] in ("Editor-in-Chief", "Managing Editor (Academic)", "Associate Editors") or bits[0].startswith("Managing") or "Editor" in bits[0] or "Board" in bits[0]:
+                    group, sub = bits[0], None
+                else:
+                    sub = bits[0]
+            sections.append([group, sub, []])
+            continue
+        paras = re.findall(r"<p>(.*?)</p>", p, re.S)
+        i = 0
+        while i < len(paras):
+            name = paras[i]
+            aff = plain(paras[i + 1]) if i + 1 < len(paras) and "<a " not in paras[i + 1] else ""
+            if not sections:
+                sections.append([None, None, []])
+            if "<a " in name or aff:
+                sections[-1][2].append((name, aff))
+                i += 2 if aff else 1
+            else:
+                sections[-1][2].append((name, ""))
+                i += 1
+    out = []
+    last_group = None
+    for g, s, people in sections:
+        if not people:
+            continue
+        if g != last_group:
+            if last_group is not None:
+                out.append("</div>")
+            out.append('<div class="board-group"><h2>%s</h2>' % esc(g or ""))
+            last_group = g
+        if s:
+            out.append('<h3 class="board-sub">%s</h3>' % esc(s))
+        cards = []
+        for name, aff in people:
+            m = re.search(r'href="([^"]+)"', name)
+            nm = plain(name)
+            ws = [w for w in re.sub(r"^(Dr|Prof|Mr|Ms|Mrs)\.?\s+", "", nm).replace("(", "").split() if w[:1].isalpha()]
+            initials = (ws[0][0] + (ws[-1][0] if len(ws) > 1 else "")).upper() if ws else ""
+            link = ('<a href="%s" rel="noopener">%s</a>' % (m.group(1), esc(nm))) if m else esc(nm)
+            cards.append('<li class="person"><span class="avatar" aria-hidden="true">%s</span><div><p class="p-name">%s</p><p class="p-aff">%s</p></div></li>' % (initials, link, esc(aff)))
+        lead = ' lead' if g and (g.startswith("Editor-in-Chief") or g.startswith("Managing")) else ""
+        out.append('<ul class="people%s">%s</ul>' % (lead, "".join(cards)))
+    out.append("</div>")
+    return "".join(out)
+
+
+def prose_page(path, title, frag, active, lede=""):
+    frag = re.sub(r"^\s*<h2>%s</h2>" % re.escape(title), "", frag)
+    # headings get ids for a contents list
+    toc = []
+
+    def hid(m):
+        t = plain(m.group(2))
+        i = re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")[:60]
+        if m.group(1) == "2":
+            toc.append((i, t))
+        return '<h%s id="%s">%s</h%s>' % (m.group(1), i, m.group(2), m.group(1))
+    frag = re.sub(r"<h([23])>(.*?)</h\1>", hid, frag)
+    # Bold-label paragraphs like "<b>X</b>: text" become definition-style items
+    frag = re.sub(r"<p><b>([^<]{2,60})</b>\s*:?\s*", r'<p class="lbl"><b>\1</b> ', frag)
+    tocs = ""
+    if len(toc) > 2:
+        tocs = '<aside class="prose-toc"><div class="side-card"><h3>On this page</h3><ul class="toc">%s</ul></div></aside>' % "".join('<li><a href="#%s">%s</a></li>' % (i, esc(t)) for i, t in toc)
+    about_nav = ""
+    if path.startswith("/about-mycoasia"):
+        about_nav = '<nav class="subnav" aria-label="About the journal">' + "".join(
+            '<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == path else "", l) for l, h in NAV[1][2]) + "</nav>"
+    return f"""
+<div class="page-head"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>{'<a href="/about-mycoasia/journal-information">About</a><span>/</span>' if path.startswith('/about-mycoasia') else ''}<span>{esc(title)}</span></nav>
+  <h1>{esc(title)}</h1>{('<p class="lede">%s</p>' % lede) if lede else ''}
+  {about_nav}
+</div></div>
+<div class="wrap prose-grid{' has-toc' if tocs else ''}"><div class="prose">{frag}</div>{tocs}</div>
+"""
+
+
+def write(path, content):
+    """path like '/202604' -> site/202604.html ; '/' -> site/index.html"""
+    if path == "/":
+        fn = os.path.join(OUT, "index.html")
+    else:
+        fn = os.path.join(OUT, *path.strip("/").split("/")) + ".html"
+    os.makedirs(os.path.dirname(fn), exist_ok=True)
+    open(fn, "w", encoding="utf-8", newline="\n").write(content)
+    return path
+
+
+def main():
+    arts, pages = load()
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    os.makedirs(OUT)
+    shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"),
+                    ignore=shutil.ignore_patterns("*-src.*"))
+    urls = []
+
+    body, head = build_home(arts, pages)
+    urls.append(write("/", page("/", "MycoAsia", body, "/", head_extra=head, body_class="home")))
+    # Google Sites also served the home page at /home: keep it, canonical to /
+    write("/home", page("/home", "MycoAsia", body, "/", head_extra=head, canonical=BASE + "/", body_class="home"))
+
+    for i, a in enumerate(arts):
+        prev = arts[i - 1] if i > 0 else None
+        nxt = arts[i + 1] if i + 1 < len(arts) else None
+        related = [x for x in arts if x["id"] != a["id"]]
+        # crude relatedness: shared words in titles
+        words = set(re.findall(r"[a-z]{5,}", plain(a["title"]).lower()))
+        related.sort(key=lambda x: -len(words & set(re.findall(r"[a-z]{5,}", plain(x["title"]).lower()))))
+        body, head, desc = build_article(a, prev, nxt, related[:3])
+        urls.append(write("/" + a["id"], page("/" + a["id"], plain(a["title"]), body, "/articles", desc=desc, head_extra=head, body_class="article")))
+
+    urls.append(write("/articles", page("/articles", "Articles", build_archive(arts), "/articles",
+                                        desc="Browse and search all articles published in MycoAsia.")))
+
+    lede = {
+        "about-mycoasia/journal-information": "Vision, scope, article types and policies of MycoAsia.",
+        "about-mycoasia/editorial-processes": "How manuscripts move from submission to publication.",
+        "about-mycoasia/ethical-standards": "The publication ethics standards we hold authors, reviewers and editors to.",
+        "about-mycoasia/author-guidelines": "Everything you need to prepare and submit a manuscript.",
+        "about-mycoasia/guidelines-for-reviewers": "What we ask of the experts who review for MycoAsia.",
+        "about-mycoasia/guidelines-for-editors": "Responsibilities of MycoAsia's handling editors.",
+        "contact-us": "We welcome enquiries from authors, reviewers, readers and the wider mycology community.",
+    }
+    titles = {
+        "about-mycoasia/journal-information": "Journal Information",
+        "about-mycoasia/editorial-processes": "Editorial Processes",
+        "about-mycoasia/ethical-standards": "Ethical Standards",
+        "about-mycoasia/author-guidelines": "Author Guidelines",
+        "about-mycoasia/guidelines-for-reviewers": "Guidelines for Reviewers",
+        "about-mycoasia/guidelines-for-editors": "Guidelines for Editors",
+        "contact-us": "Contact Us",
+    }
+    for slug, title in titles.items():
+        frag = pages[slug.replace("/", "--")]
+        if slug == "contact-us":
+            frag = re.sub(r"^\s*<h2>Contact Us</h2>\s*<p>.*?</p>", "", frag, flags=re.S)
+        urls.append(write("/" + slug, page("/" + slug, title, prose_page("/" + slug, title, frag, "/" + slug, lede.get(slug, "")), "/" + slug, desc=lede.get(slug, ""))))
+
+    board = build_board(pages["editorial-board"])
+    bbody = f"""
+<div class="page-head"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Editorial Board</span></nav>
+  <h1>Editorial Board</h1><p class="lede">An international team of mycologists who handle manuscripts and guide the journal.</p>
+</div></div>
+<div class="wrap board">{board}</div>"""
+    urls.append(write("/editorial-board", page("/editorial-board", "Editorial Board", bbody, "/editorial-board",
+                                               desc="The international editorial board of MycoAsia.")))
+
+    # About landing (Google Sites had no page here; give the folder a sensible target)
+    write("/about-mycoasia/index", page("/about-mycoasia", "About MycoAsia", prose_page("/about-mycoasia/journal-information", "Journal Information", pages["about-mycoasia--journal-information"], "", lede["about-mycoasia/journal-information"]), "/about-mycoasia/journal-information", canonical=BASE + "/about-mycoasia/journal-information"))
+
+    nf = """<div class="page-head"><div class="wrap"><h1>Page not found</h1><p class="lede">This page does not exist, or it has moved.</p>
+<div class="cta-row"><a class="btn btn-primary" href="/articles">Browse all articles</a><a class="btn btn-ghost" href="/">Home</a></div></div></div>"""
+    open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(page("/404", "Page not found", nf))
+
+    today = datetime.date.today().isoformat()
+    lastmod = {"/" + a["id"]: a.get("published", today) for a in arts}
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for u in urls:
+        sm.append("<url><loc>%s%s</loc><lastmod>%s</lastmod></url>" % (BASE, u, lastmod.get(u, today)))
+    sm.append("</urlset>")
+    open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm))
+    open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % BASE)
+
+    items = []
+    for a in arts[:20]:
+        d = datetime.date.fromisoformat(a["published"])
+        items.append("<item><title>%s</title><link>%s/%s</link><guid>https://doi.org/%s</guid><pubDate>%s</pubDate><description>%s</description></item>" % (
+            esc(plain(a["title"])), BASE, a["id"], a["doi"], d.strftime("%a, %d %b %Y 00:00:00 +0000"), esc(", ".join(a["authors"]) + ". " + plain(" ".join(a["abstract"]))[:600])))
+    open(os.path.join(OUT, "feed.xml"), "w", encoding="utf-8").write(
+        '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>MycoAsia: latest articles</title><link>%s/</link><description>New articles in MycoAsia, Journal of Modern Mycology</description>%s</channel></rss>' % (BASE, "".join(items)))
+
+    # DOI 10.59265/mycoasia.2022 points at https://mycoasia.org/papers/ (already broken on Google Sites): send it to the archive
+    os.makedirs(os.path.join(OUT, "papers"), exist_ok=True)
+    open(os.path.join(OUT, "papers", "index.html"), "w", encoding="utf-8").write(
+        '<!doctype html><meta charset="utf-8"><title>MycoAsia articles</title><link rel="canonical" href="%s/articles">'
+        '<meta http-equiv="refresh" content="0; url=/articles#y2022"><a href="/articles#y2022">MycoAsia articles</a>' % BASE)
+    open(os.path.join(OUT, "CNAME"), "w").write("www.mycoasia.org\n")
+    open(os.path.join(OUT, ".nojekyll"), "w").write("")
+    print("built %d pages into %s" % (len(urls) + 3, OUT))
+
+
+if __name__ == "__main__":
+    main()

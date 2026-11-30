@@ -1,0 +1,41 @@
+# www.mycoasia.org, the new journal website
+
+This replaces the Google Site with a fast static site. **Every old URL is kept exactly**:
+
+| Old Google Sites URL | New file | Served at |
+|---|---|---|
+| `/` and `/home` | `site/index.html`, `site/home.html` | same |
+| `/202604` (DOI 10.59265/mycoasia.2026-04 lands here) | `site/202604.html` | `/202604` (no redirect) |
+| `/articles`, `/editorial-board`, `/contact-us` | `site/<name>.html` | same |
+| `/about-mycoasia/<page>` | `site/about-mycoasia/<page>.html` | same |
+| `/papers/` (DOI 10.59265/mycoasia.2022, already 404 on Google Sites) | `site/papers/index.html` | now goes to the 2022 archive |
+
+So **nothing needs to change at Crossref**: every DOI keeps resolving to the same address.
+
+## Layout
+
+- `data/articles.json`: one entry per article (title with `<i>` for species names, authors, dates, editor, reviewers, abstract, plain-language summary, PDF link). **This is the file to edit.**
+- `data/pages/*.html`: text of the About, Board and Contact pages (plain HTML paragraphs and headings).
+- `assets/`: CSS, JS, favicon.
+- `build.py`: generates `site/`. `tools/serve.py`: local preview that behaves like the real host.
+- `source/`: frozen snapshot of the Google Site (for reference; never edited).
+
+## Everyday use
+
+```
+python build.py
+python tools/serve.py        # open http://localhost:8000
+```
+
+### Adding a new article
+
+Copy the first entry in `data/articles.json`, change `id` (e.g. `202605`), `number`, `doi`
+(`10.59265/mycoasia.2026-05`), title, authors, dates, abstract, summary, `citation_as_published` and `pdf_url`,
+then build. The page appears at `/202605`, on the home page, in the archive, sitemap and RSS feed.
+Register the DOI at Crossref (manually, as now) with resource URL `https://www.mycoasia.org/202605`.
+
+## What each article page gives readers and indexers
+
+- Google Scholar `citation_*` meta tags and schema.org `ScholarlyArticle` JSON-LD (better indexing).
+- Copy DOI, copy citation, BibTeX and RIS export, share button, article history, named peer review.
+- Sitemap (`/sitemap.xml`), RSS feed (`/feed.xml`), print-friendly layout, dark mode, mobile layout.
