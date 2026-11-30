@@ -188,7 +188,7 @@ def art_card(a, show_year=True, cls="card"):
 
 # ---------------------------------------------------------------- pages
 def build_home(arts, pages):
-    latest = arts[:6]
+    latest = arts[:4]
     years = sorted({a["year"] for a in arts})
     n_auth = len({x for a in arts for x in a["authors"]})
     feat = latest[0]
@@ -228,7 +228,7 @@ def build_home(arts, pages):
 
 <section class="section"><div class="wrap">
   <div class="section-head"><h2>Latest articles</h2><a class="arrow-link" href="/articles">All {len(arts)} articles <span aria-hidden="true">→</span></a></div>
-  <div class="card-grid">{''.join(art_card(a) for a in latest[1:7])}</div>
+  <div class="card-grid">{''.join(art_card(a) for a in latest[1:4])}</div>
 </div></section>
 
 <section class="section section-tint"><div class="wrap">
