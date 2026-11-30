@@ -150,7 +150,6 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
     <div><h3>Connect</h3><ul>
       <li><a href="/contact-us">Contact the editorial office</a></li>
       <li><a href="https://forms.gle/duzk6MTCKrsEjC8B8">Join the mailing list</a></li>
-      <li><a href="/feed.xml">RSS feed</a></li>
       <li><a href="http://www.fungusguru.com">FungusGuru, a MycoAsia initiative</a></li></ul>
       <div class="social">
         <a href="https://www.facebook.com/mycoasia/" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a>
