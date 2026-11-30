@@ -136,8 +136,6 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
   <div class="wrap foot-grid">
     <div>
       <a class="brand brand-foot" href="/">{LOGO_SVG}<span class="brand-text"><span class="brand-name">MycoAsia</span><span class="brand-sub">Journal of Modern Mycology</span></span></a>
-      <p class="foot-note">A diamond open-access journal of mycology. Led from India, rooted in Asia, connected globally.</p>
-      <p class="foot-note">e-ISSN {ISSN} · DOI prefix 10.59265</p>
     </div>
     <div><h3>Journal</h3><ul>
       <li><a href="/about-mycoasia/journal-information">Journal information</a></li>
