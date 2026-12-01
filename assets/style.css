@@ -35,8 +35,8 @@ i,em{font-style:italic}
 .topbar a:hover{color:#fff}
 .tb-issn{font-weight:500;letter-spacing:.02em}
 .tb-right{display:flex;align-items:center;gap:18px}
-.top-submit{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;background:var(--amber);color:var(--forest)!important;font-weight:600;transition:background .15s}
-.top-submit:hover{background:#f0c070}
+.top-submit{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;background:#b3262e;color:#fff!important;font-weight:600;transition:background .15s}
+.top-submit:hover{background:#941d24}
 .top-submit span{transition:transform .15s}
 .top-submit:hover span{transform:translateX(2px)}
 .site-head{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
