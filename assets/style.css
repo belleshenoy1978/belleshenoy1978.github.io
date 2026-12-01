@@ -295,7 +295,7 @@ mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;bo
 .p-aff{margin:0;font-size:14px;color:var(--ink-2);line-height:1.5}
 
 /* footer */
-.site-foot{background:var(--forest);color:#c3d2e6;font-size:14.5px;margin-top:0}
+.site-foot{background:#081a33;color:#c3d2e6;font-size:14.5px;margin-top:0}
 .site-foot a{color:#e6edf6;text-decoration:none}
 .site-foot a:hover{color:#8db4e3}
 .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;padding-top:60px;padding-bottom:40px}
