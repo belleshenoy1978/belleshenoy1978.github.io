@@ -180,11 +180,11 @@ nav#nav button svg{width:12px;height:12px}
 .subnav a[aria-current]{background:var(--forest-2);border-color:var(--forest-2);color:#fff}
 .prose-grid{padding-top:48px;padding-bottom:84px}
 .prose-grid.has-toc{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:56px}
-.prose{max-width:74ch;font:18px/1.72 var(--serif);color:var(--ink)}
+.prose{max-width:74ch;font:18px/1.65 var(--serif);color:var(--ink)}
 .prose h2{font-size:28px;margin:46px 0 14px;padding-top:6px}
 .prose h2:first-child{margin-top:0}
 .prose h3{font-size:21px;margin:32px 0 10px}
-.prose p{margin:0 0 16px}
+.prose p{margin:0 0 1em}
 .prose p.lbl{padding-left:16px;border-left:3px solid color-mix(in srgb,var(--sky) 45%,transparent)}
 .prose p.lbl b{font-family:var(--sans);font-size:15.5px;font-weight:600;color:var(--forest-2);margin-right:4px}
 .prose-toc{position:relative}
@@ -204,11 +204,11 @@ nav#nav button svg{width:12px;height:12px}
 .copy.done{background:var(--forest-2);color:#fff;border-color:var(--forest-2)}
 .art-actions{display:flex;gap:10px;flex-wrap:wrap}
 .article-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:56px;padding-top:44px;padding-bottom:84px}
-.art-body{font:18.5px/1.75 var(--serif);max-width:72ch}
+.art-body{font:18.5px/1.65 var(--serif);max-width:72ch}
 .art-body section{margin-bottom:44px}
 .art-body h2{font-size:26px;margin:0 0 14px;display:flex;align-items:center;gap:10px}
 .art-body h2 svg{width:22px;height:22px;color:var(--forest-2)}
-.art-body p{margin:0 0 16px}
+.art-body p{margin:0 0 1em}
 .pls{background:color-mix(in srgb,var(--sky) 9%,var(--card));border:1px solid color-mix(in srgb,var(--sky) 35%,var(--line));border-radius:var(--radius);padding:26px 28px}
 .pls p:last-child{margin-bottom:0}
 .cite-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
@@ -371,7 +371,7 @@ mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;bo
   .index-list{grid-template-columns:1fr 1fr}
   .news{padding:26px 22px}
   .arch-item{grid-template-columns:1fr;gap:4px}
-  .art-body,.prose{font-size:17px}
+  .art-body,.prose{font-size:17px;line-height:1.6}
   .prevnext{grid-template-columns:1fr}
   .pn-next{text-align:left}
   .foot-grid{grid-template-columns:1fr}
