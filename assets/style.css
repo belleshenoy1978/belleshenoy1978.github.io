@@ -1,8 +1,8 @@
 /* MycoAsia, www.mycoasia.org */
 :root{
-  --paper:#f3f7fd; --paper-2:#e3edf9; --card:#ffffff; --ink:#14294d; --ink-2:#465672; --ink-3:#56647d;
-  --line:#cfdcef; --forest:#0f2c52; --forest-2:#1d4f8f; --sky:#2f63a3; --amber:#d49a3a; --amber-deep:#8f5516;
-  --link:#1d4f8f; --focus:#d49a3a; --crimson:#b3262e; --crimson-dk:#941d24; --accent:#b3262e; --shadow:0 1px 2px rgba(15,44,82,.05),0 6px 24px -12px rgba(15,44,82,.18);
+  --paper:#f5f7fa; --paper-2:#dfe7f1; --card:#ffffff; --ink:#14294d; --ink-2:#3b4a63; --ink-3:#4d5a72;
+  --line:#c2cfe0; --forest:#0f2c52; --forest-2:#163d70; --sky:#24538f; --amber:#d49a3a; --amber-deep:#8f5516;
+  --link:#163d70; --focus:#d49a3a; --crimson:#b3262e; --crimson-dk:#941d24; --accent:#b3262e; --shadow:0 1px 3px rgba(15,44,82,.10),0 10px 28px -12px rgba(15,44,82,.32);
   --serif:"Source Serif 4",Georgia,serif; --display:"Fraunces",Georgia,serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --radius:14px; --wrap:1180px;
   color-scheme:light;
@@ -212,6 +212,7 @@ nav#nav button svg{width:12px;height:12px}
 .cc svg{width:88px;height:31px;display:block;margin-top:3px}
 .art-side{display:flex;flex-direction:column;gap:18px}
 .side-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.card,.why,.side-card,.person{box-shadow:0 1px 2px rgba(15,44,82,.07),0 2px 8px -4px rgba(15,44,82,.10)}
 .side-card h3{font:600 12.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 14px}
 .side-actions{display:flex;flex-direction:column;gap:10px}
 .timeline{list-style:none;margin:0;padding:0;position:relative}
