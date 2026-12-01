@@ -150,7 +150,7 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
     <div><h3>Connect</h3><ul>
       <li><a href="/contact-us">Contact the editorial office</a></li>
       <li><a href="https://forms.gle/duzk6MTCKrsEjC8B8">Join the mailing list</a></li>
-      <li><a href="http://www.fungusguru.com">FungusGuru, a MycoAsia initiative</a></li></ul>
+      <li><a href="https://www.fungusguru.com">FungusGuru, a MycoAsia initiative</a></li></ul>
       <div class="social">
         <a href="https://www.facebook.com/mycoasia/" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a>
         <a href="https://www.instagram.com/mycoasiajournal/" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.5A4.5 4.5 0 1 0 12 16.5 4.5 4.5 0 0 0 12 7.5zm0 7.4a2.9 2.9 0 1 1 0-5.8 2.9 2.9 0 0 1 0 5.8zM17 6a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM16 3H8a5 5 0 0 0-5 5v8a5 5 0 0 0 5 5h8a5 5 0 0 0 5-5V8a5 5 0 0 0-5-5zm3.4 13A3.4 3.4 0 0 1 16 19.4H8A3.4 3.4 0 0 1 4.6 16V8A3.4 3.4 0 0 1 8 4.6h8A3.4 3.4 0 0 1 19.4 8z"/></svg></a>
@@ -186,6 +186,44 @@ def art_card(a, show_year=True, cls="card"):
 </article>"""
 
 
+def hero_art():
+    """Decorative 'underside of a mushroom cap': gills (lamellae and shorter lamellulae) radiating from the stipe."""
+    import math
+    cx = cy = 220
+    lines = []
+    for i in range(120):
+        a = 2 * math.pi * i / 120
+        r0 = 34 if i % 4 == 0 else (92 if i % 2 == 0 else 140)  # full gills, then two lengths of short gills
+        r1 = 196
+        lines.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"%s/>' % (
+            cx + r0 * math.cos(a), cy + r0 * math.sin(a), cx + r1 * math.cos(a), cy + r1 * math.sin(a),
+            ' stroke-opacity=".55"' if i % 4 else ""))
+    spores = "".join('<circle cx="%d" cy="%d" r="%.1f"/>' % s for s in (
+        (28, 70, 3), (60, 22, 2), (412, 52, 2.5), (432, 120, 2), (18, 300, 2.5), (410, 398, 3), (360, 436, 2),
+        (70, 420, 2), (440, 250, 1.8), (6, 190, 1.8)))
+    return f"""<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 440 440">
+  <circle cx="220" cy="220" r="214" fill="none" class="ring" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <g class="spin"><circle cx="220" cy="220" r="200" fill="var(--card)" stroke="var(--line)"/>
+  <g class="gills" stroke="currentColor" stroke-width=".9" stroke-linecap="round">{''.join(lines)}</g></g>
+  <circle cx="220" cy="220" r="30" fill="var(--paper-2)" stroke="var(--line)"/><circle cx="220" cy="220" r="12" fill="none" class="ring" stroke="currentColor" stroke-width="1.5"/>
+  <g class="spores" fill="currentColor" opacity=".6">{spores}</g></svg></div>"""
+
+
+WHY_ICONS = {  # 24x24 line icons
+    "diamond": '<path d="M6 4h12l3 5-9 11L3 9z M3 9h18 M9 4l3 16 3-16"/>',
+    "rights": '<circle cx="12" cy="12" r="9"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5"/>',
+    "review": '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    "continuous": '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+    "summary": '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+    "discover": '<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M8 11h6M11 8v6"/>',
+}
+
+
+def why_ico(k):
+    return ('<span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg></span>' % WHY_ICONS[k])
+
+
 # ---------------------------------------------------------------- pages
 def build_home(arts, pages):
     latest = arts[:3]
@@ -197,13 +235,14 @@ def build_home(arts, pages):
   <path d="M-20 300c90 10 150-30 200-90s130-80 210-50M780 410c60-30 120-20 170 20s120 50 270 10"/><path d="M370 160c40-20 60-60 50-110M180 210c-10-50 10-100 50-130M1040 80c40 10 90 0 130-30"/>
   <path d="M500 380c-20 40-10 90 30 120M620 350c-60-10-110 20-150 70M140 400c40 20 60 60 50 100"/></g>
   <g fill="currentColor"><circle cx="300" cy="310" r="3"/><circle cx="620" cy="350" r="3"/><circle cx="920" cy="190" r="3"/><circle cx="370" cy="160" r="2.5"/><circle cx="180" cy="210" r="2.5"/><circle cx="780" cy="410" r="2.5"/><circle cx="1040" cy="80" r="2.5"/></g></svg></div>
-  <div class="wrap hero-grid hero-solo">
+  <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">Diamond open access · Peer reviewed · Since 2019</p>
       <h1>Fungal science from Asia, <span class="accent">open to the world.</span></h1>
       <p class="lede">MycoAsia publishes rigorous, peer-reviewed research on fungal diversity, taxonomy, phylogeny, ecology and metabolites. No fees to publish. No barriers to read. Every paper comes with a plain-language summary.</p>
       <div class="cta-row"><a class="btn btn-primary" href="{SUBMIT}">Submit a manuscript</a><a class="btn btn-ghost" href="/articles">Browse all articles</a></div>
     </div>
+    {hero_art()}
   </div>
 </section>
 
@@ -222,12 +261,12 @@ def build_home(arts, pages):
 <section class="section section-tint"><div class="wrap">
   <div class="section-head"><h2>Why publish with MycoAsia</h2></div>
   <div class="why-grid">
-    <div class="why"><span class="why-ico">◇</span><h3>Diamond open access</h3><p>No article processing charges and no subscriptions. Every article is free to publish and free to read.</p></div>
-    <div class="why"><span class="why-ico">©</span><h3>You keep your rights</h3><p>Authors keep full copyright. Articles are published under CC BY 4.0 and can be shared and reused freely.</p></div>
-    <div class="why"><span class="why-ico">✓</span><h3>Rigorous peer review</h3><p>Single-blind review by at least two independent experts, overseen by an international editorial board.</p></div>
-    <div class="why"><span class="why-ico">↯</span><h3>Continuous publication</h3><p>Papers go online the moment they are ready, with a Crossref DOI, so your work is citable straight away.</p></div>
-    <div class="why"><span class="why-ico">¶</span><h3>Plain-language summaries</h3><p>Every paper carries a short summary written for students, journalists, educators and policymakers.</p></div>
-    <div class="why"><span class="why-ico">⌕</span><h3>Discoverable everywhere</h3><p>Indexed in DOAJ, ROAD, Google Scholar, OpenAlex and SUDOC, and linked into the scholarly record through Crossref.</p></div>
+    <div class="why">{why_ico('diamond')}<h3>Diamond open access</h3><p>No article processing charges and no subscriptions. Every article is free to publish and free to read.</p></div>
+    <div class="why">{why_ico('rights')}<h3>You keep your rights</h3><p>Authors keep full copyright. Articles are published under CC BY 4.0 and can be shared and reused freely.</p></div>
+    <div class="why">{why_ico('review')}<h3>Rigorous peer review</h3><p>Single-blind review by at least two independent experts, overseen by an international editorial board.</p></div>
+    <div class="why">{why_ico('continuous')}<h3>Continuous publication</h3><p>Papers go online the moment they are ready, with a Crossref DOI, so your work is citable straight away.</p></div>
+    <div class="why">{why_ico('summary')}<h3>Plain-language summaries</h3><p>Every paper carries a short summary written for students, journalists, educators and policymakers.</p></div>
+    <div class="why">{why_ico('discover')}<h3>Discoverable everywhere</h3><p>Indexed in DOAJ, ROAD, Google Scholar, OpenAlex and SUDOC, and linked into the scholarly record through Crossref.</p></div>
   </div>
 </div></section>
 
@@ -258,10 +297,10 @@ def build_home(arts, pages):
   </div>
 </div></section>
 
-<section class="section"><div class="wrap news">
+<section class="section"><div class="wrap"><div class="news">
   <div><h2>Stay up to date</h2><p>Get an email when new articles and journal news are published.</p></div>
   <div class="cta-row"><a class="btn btn-primary" href="https://forms.gle/duzk6MTCKrsEjC8B8">Join the mailing list</a></div>
-</div></section>
+</div></div></section>
 """
     ld = {"@context": "https://schema.org", "@type": "Periodical", "name": "MycoAsia",
           "alternateName": "MycoAsia – Journal of Modern Mycology", "issn": ISSN, "url": BASE + "/",
@@ -430,7 +469,8 @@ def build_board(frag):
         if g != last_group:
             if last_group is not None:
                 out.append("</div>")
-            out.append('<div class="board-group"><h2>%s</h2>' % esc(g or ""))
+            is_lead = bool(g) and (g.startswith("Editor-in-Chief") or g.startswith("Managing"))
+            out.append('<div class="board-group%s"><h2>%s</h2>' % (" lead-group" if is_lead else "", esc(g or "")))
             last_group = g
         if s:
             out.append('<h3 class="board-sub">%s</h3>' % esc(s))
@@ -549,7 +589,7 @@ def main():
 </div></div>
 <div class="wrap board">{board}</div>"""
     urls.append(write("/editorial-board", page("/editorial-board", "Editorial Board", bbody, "/editorial-board",
-                                               desc="The international editorial board of MycoAsia.")))
+                                               desc="Meet the Editor-in-Chief, Managing Editor and international associate editors of MycoAsia, the diamond open-access journal of modern mycology.")))
 
     # About landing (Google Sites had no page here; give the folder a sensible target)
     write("/about-mycoasia/index", page("/about-mycoasia", "About MycoAsia", prose_page("/about-mycoasia/journal-information", "Journal Information", pages["about-mycoasia--journal-information"], "", lede["about-mycoasia/journal-information"]), "/about-mycoasia/journal-information", canonical=BASE + "/about-mycoasia/journal-information"))
