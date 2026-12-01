@@ -240,7 +240,6 @@ def build_home(arts, pages):
   <g fill="currentColor"><circle cx="300" cy="310" r="3"/><circle cx="620" cy="350" r="3"/><circle cx="920" cy="190" r="3"/><circle cx="370" cy="160" r="2.5"/><circle cx="180" cy="210" r="2.5"/><circle cx="780" cy="410" r="2.5"/><circle cx="1040" cy="80" r="2.5"/></g></svg></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">Diamond open access · Peer reviewed · Since 2019</p>
       <h1>MycoAsia – Journal of Modern Mycology</h1>
       <p class="lede">MycoAsia publishes rigorous, peer-reviewed research on fungal diversity, taxonomy, phylogeny, ecology and metabolites. No fees to publish. No barriers to read. Every paper comes with a plain-language summary.</p>
       <div class="cta-row"><a class="btn btn-primary" href="{SUBMIT}">Submit a manuscript</a><a class="btn btn-ghost" href="/articles">Browse all articles</a></div>
