@@ -194,7 +194,7 @@ nav#nav button svg{width:12px;height:12px}
 .article-top{background:linear-gradient(180deg,var(--paper-2),var(--paper));border-bottom:1px solid var(--line);padding:36px 0 34px}
 .art-kicker{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 14px;font-size:14px;color:var(--ink-3)}
 .art-kicker .dot{opacity:.6}
-.art-title{font-size:clamp(28px,3.6vw,44px);line-height:1.16;margin:0 0 18px;max-width:30ch;font-weight:500;letter-spacing:-.02em}
+.art-title{font-size:clamp(24px,2.5vw,34px);line-height:1.22;margin:0 0 18px;max-width:900px;font-weight:500;letter-spacing:-.02em}
 .art-authors{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;font-size:17px;color:var(--ink)}
 .art-authors li:not(:last-child):after{content:",";margin-right:6px}
 .art-doi{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 24px;font-size:15px}
@@ -321,7 +321,7 @@ mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;bo
 }
 @media (max-width:760px){
   .hide-m{display:none!important}
-  .art-title{font-size:24px;line-height:1.22}
+  .art-title{font-size:21px;line-height:1.28}
   .art-kicker .dot{display:none}
 }
 @media (max-width:1000px){
