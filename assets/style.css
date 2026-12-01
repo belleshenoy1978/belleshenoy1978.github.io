@@ -28,10 +28,19 @@ i,em{font-style:italic}
 
 /* top bar + header */
 .topbar{background:var(--forest);color:#d9e3f1;font-size:13px}
-.topbar .wrap{display:flex;gap:8px;align-items:center;min-height:36px;flex-wrap:wrap}
-.topbar .dot{opacity:.5}
-.top-submit{margin-left:auto;color:#fff;font-weight:600;text-decoration:none}
-.top-submit:hover{color:var(--amber)}
+.topbar .wrap{display:flex;gap:0;align-items:center;min-height:40px}
+.topbar a{color:#d9e3f1;text-decoration:none}
+.topbar a,.topbar span{white-space:nowrap}
+.topbar a:hover{color:#fff}
+.tb-oa{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:#fff!important;letter-spacing:.01em}
+.tb-oa svg{width:14px;height:14px;color:var(--amber)}
+.tb-item{display:inline-flex;align-items:center}
+.tb-item:before{content:"";width:4px;height:4px;border-radius:50%;background:var(--amber);opacity:.7;margin:0 12px}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:18px}
+.top-submit{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;background:var(--amber);color:var(--forest)!important;font-weight:600;transition:background .15s}
+.top-submit:hover{background:#f0c070}
+.top-submit span{transition:transform .15s}
+.top-submit:hover span{transform:translateX(2px)}
 .site-head{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .site-head .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
@@ -300,6 +309,12 @@ mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;bo
 @media (max-width:1060px){
   .nav-search{display:none}
 }
+@media (max-width:960px){
+  .hide-l{display:none!important}
+}
+@media (max-width:760px){
+  .hide-m{display:none!important}
+}
 @media (max-width:1000px){
   .hero-grid,.scope-grid,.lead-grid{grid-template-columns:1fr;gap:36px}
   .hero-art{display:none}
@@ -331,6 +346,7 @@ mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;bo
   .wrap{padding:0 16px}
   .hide-s{display:none}
   .topbar .wrap{font-size:12px}
+  .top-submit{padding:4px 11px}
   .site-head .wrap{min-height:64px}
   .brand .mark{width:44px;height:44px}
   .brand-name{font-size:21px}
