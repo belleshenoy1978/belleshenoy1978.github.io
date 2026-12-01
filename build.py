@@ -109,6 +109,12 @@ def crumbs_ld(items):
     return '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False)
 
 
+def asset_ver(name):
+    """Short content hash, so browsers fetch a changed stylesheet/script at once instead of a cached copy."""
+    import hashlib
+    return hashlib.md5(open(os.path.join(ROOT, "assets", name), "rb").read()).hexdigest()[:8]
+
+
 def page(path, title, body, active=None, desc="", head_extra="", canonical=None, body_class="", noindex=False):
     canonical = canonical or (BASE + (path if path != "/" else "/"))
     full_title = HOME_TITLE if title == "MycoAsia" else title + " | MycoAsia"
@@ -140,7 +146,7 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
 <link rel="alternate" type="application/rss+xml" title="MycoAsia: latest articles" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={asset_ver("style.css")}">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
 {head_extra}
@@ -193,7 +199,7 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
     <span>Indexed in DOAJ · ROAD · Google Scholar · OpenAlex · SUDOC · DOIs via Crossref</span>
   </div>
 </footer>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v={asset_ver("site.js")}" defer></script>
 </body>
 </html>
 """
