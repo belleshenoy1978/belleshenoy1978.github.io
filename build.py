@@ -68,6 +68,12 @@ NAV = [
     ("Contact", "/contact-us"),
 ]
 
+# The standard open-access symbol (open padlock, PLoS design, CC0), in its usual orange
+OA_LOGO = ('<svg class="oa" viewBox="0 0 24 36" role="img" aria-label="Open access"><title>Open access</title>'
+           '<path d="M7 21V10a5 5 0 0 1 10 0v3" fill="none" stroke="#F68212" stroke-width="3.6" stroke-linecap="round"/>'
+           '<circle cx="12" cy="25.5" r="7.5" fill="none" stroke="#F68212" stroke-width="3.6"/>'
+           '<circle cx="12" cy="25.5" r="2.6" fill="#F68212"/></svg>')
+
 LOGO_SVG = '<img class="mark" src="/assets/logo-192.png" alt="" width="54" height="54">'
 
 
@@ -213,7 +219,7 @@ def authors_short(a, n=4):
 
 def art_card(a, show_year=True, cls="card"):
     return f"""<article class="{cls}">
-  <div class="card-meta"><span class="tag">MycoAsia {a['year']}/{a['number']:02d}</span><time datetime="{a.get('published','')}">{nice_date(a.get('published'))}</time></div>
+  <div class="card-meta"><span class="card-tags">{OA_LOGO}<span class="tag">MycoAsia {a['year']}/{a['number']:02d}</span></span><time datetime="{a.get('published','')}">{nice_date(a.get('published'))}</time></div>
   <h3><a href="/{a['id']}">{a['title']}</a></h3>
   <p class="card-authors">{esc(', '.join(a['authors'])) if len(a['authors'])<=4 else esc(', '.join(a['authors'][:4]))+' <span class="etal">+%d more</span>'%(len(a['authors'])-4)}</p>
   <div class="card-links"><a href="https://doi.org/{a['doi']}" class="doi">doi.org/{a['doi']}</a><a href="{esc(a['pdf_url'])}" class="pdf-link" rel="noopener">PDF</a></div>
@@ -409,7 +415,7 @@ def build_article(a, prev, nxt, related):
     body = f"""
 <div class="article-top"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/articles">Articles</a><span>/</span><a href="/articles#y{a['year']}">{a['year']}</a></nav>
-  <div class="art-kicker"><span class="tag tag-oa"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a4 4 0 0 0-4 4V7h1.5V5.5a2.5 2.5 0 0 1 5 0V7H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-.5V5.5h0" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Open access</span><span>MycoAsia {a['year']}/{a['number']:02d}</span><span class="dot">·</span><span>Published {nice_date(pub, True)}</span></div>
+  <div class="art-kicker"><span class="tag tag-oa">{OA_LOGO}Open access</span><span>MycoAsia {a['year']}/{a['number']:02d}</span><span class="dot">·</span><span>Published {nice_date(pub, True)}</span></div>
   <h1 class="art-title">{a['title']}</h1>
   <ul class="art-authors">{authors_html}</ul>
   <p class="art-doi"><a href="https://doi.org/{a['doi']}">https://doi.org/{a['doi']}</a><button class="copy" type="button" data-copy="https://doi.org/{a['doi']}">Copy DOI</button></p>
@@ -458,7 +464,7 @@ def build_archive(arts):
         for a in [x for x in arts if x["year"] == y]:
             hay = (plain(a["title"]) + " " + " ".join(a["authors"]) + " " + a["doi"] + " " + plain(" ".join(a["abstract"]))).lower()
             items.append(f"""<li class="arch-item" data-year="{y}" data-hay="{esc(hay)}">
-  <div class="arch-no">{a['year']}/{a['number']:02d}</div>
+  <div class="arch-no">{OA_LOGO}<span>{a['year']}/{a['number']:02d}</span></div>
   <div class="arch-main"><h3><a href="/{a['id']}">{a['title']}</a></h3>
   <p class="card-authors">{esc(', '.join(a['authors']))}</p>
   <p class="arch-links"><time datetime="{a.get('published','')}">Published {nice_date(a.get('published'))}</time><a href="https://doi.org/{a['doi']}">doi.org/{a['doi']}</a><a href="{esc(a['pdf_url'])}" rel="noopener">PDF</a></p></div></li>""")
