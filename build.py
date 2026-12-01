@@ -167,7 +167,6 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
   <div class="wrap foot-grid">
     <div>
       <a class="brand brand-foot" href="/">{LOGO_SVG}<span class="brand-text"><span class="brand-name">MycoAsia</span><span class="brand-sub">Journal of Modern Mycology</span></span></a>
-      <p class="foot-issn"><a href="https://portal.issn.org/resource/ISSN/{ISSN}">e-ISSN {ISSN}</a></p>
     </div>
     <div><h2>Journal</h2><ul>
       <li><a href="/about-mycoasia/journal-information">Journal information</a></li>

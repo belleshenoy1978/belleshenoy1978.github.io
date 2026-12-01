@@ -297,8 +297,6 @@ mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;bo
 .site-foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
 .brand-foot{color:#fff}
 .brand-foot .brand-sub{color:#a3b6d1}
-.foot-issn{margin:14px 0 0;font-size:14px;letter-spacing:.02em}
-.foot-issn a{color:#c9d6e8}
 .foot-note{margin:14px 0 0;max-width:34ch}
 .social{display:flex;gap:10px;margin-top:18px}
 .social a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.18)}
