@@ -86,10 +86,35 @@ def nav_html(active):
     return "".join(items)
 
 
-def page(path, title, body, active=None, desc="", head_extra="", canonical=None, body_class=""):
+HOME_TITLE = "MycoAsia – Journal of Modern Mycology | Diamond Open Access"
+HOME_DESC = ("MycoAsia (e-ISSN 2582-7278) is a peer-reviewed, diamond open-access journal of modern mycology: "
+             "fungal diversity, taxonomy, phylogeny, ecology and metabolites, with a focus on Asia. Free to publish and free to read.")
+SAME_AS = ["https://portal.issn.org/resource/ISSN/" + ISSN, "https://www.facebook.com/mycoasia/",
+           "https://www.instagram.com/mycoasiajournal/", "https://www.linkedin.com/company/mycoasia-journal/",
+           "https://x.com/mycoasia", "https://www.youtube.com/@mycoasia"]
+
+
+def snippet(text, n=200):
+    """Trim to about n characters at a word boundary, for meta descriptions."""
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= n:
+        return text
+    return text[:n].rsplit(" ", 1)[0].rstrip(",;:.–- ") + "…"
+
+
+def crumbs_ld(items):
+    """items: [(name, path), ...] -> BreadcrumbList JSON-LD script"""
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + p} for i, (n, p) in enumerate(items)]}
+    return '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False)
+
+
+def page(path, title, body, active=None, desc="", head_extra="", canonical=None, body_class="", noindex=False):
     canonical = canonical or (BASE + (path if path != "/" else "/"))
-    full_title = title + (" | MycoAsia" if title != "MycoAsia" else " · Journal of Modern Mycology")
-    desc = desc or "MycoAsia is a diamond open-access, peer-reviewed journal of modern mycology, with a focus on the fungi of Asia."
+    full_title = HOME_TITLE if title == "MycoAsia" else title + " | MycoAsia"
+    desc = snippet(desc or HOME_DESC, 300)
+    og_type = "" if "og:type" in head_extra else '<meta property="og:type" content="website">\n'
+    robots = '<meta name="robots" content="noindex">\n' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large">\n'
     year = datetime.date.today().year
     return f"""<!doctype html>
 <html lang="en">
@@ -97,14 +122,18 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full_title)}</title>
-<meta name="description" content="{esc(desc[:300])}">
-<link rel="canonical" href="{canonical}">
-<meta property="og:site_name" content="MycoAsia">
-<meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{esc(desc[:300])}">
+<meta name="description" content="{esc(desc)}">
+{robots}<link rel="canonical" href="{canonical}">
+{og_type}<meta property="og:site_name" content="MycoAsia">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="{esc(full_title if title == "MycoAsia" else title)}">
+<meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{BASE}/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MycoAsia – Journal of Modern Mycology">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@mycoasia">
 <meta name="theme-color" content="#0f2c52">
 <link rel="icon" href="/assets/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -140,17 +169,17 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
       <a class="brand brand-foot" href="/">{LOGO_SVG}<span class="brand-text"><span class="brand-name">MycoAsia</span><span class="brand-sub">Journal of Modern Mycology</span></span></a>
       <p class="foot-issn"><a href="https://portal.issn.org/resource/ISSN/{ISSN}">e-ISSN {ISSN}</a></p>
     </div>
-    <div><h3>Journal</h3><ul>
+    <div><h2>Journal</h2><ul>
       <li><a href="/about-mycoasia/journal-information">Journal information</a></li>
       <li><a href="/editorial-board">Editorial board</a></li>
       <li><a href="/about-mycoasia/editorial-processes">Editorial processes</a></li>
       <li><a href="/about-mycoasia/ethical-standards">Ethical standards</a></li></ul></div>
-    <div><h3>For authors</h3><ul>
+    <div><h2>For authors</h2><ul>
       <li><a href="/about-mycoasia/author-guidelines">Author guidelines</a></li>
       <li><a href="{SUBMIT}">Submit a manuscript</a></li>
       <li><a href="/about-mycoasia/guidelines-for-reviewers">For reviewers</a></li>
       <li><a href="/about-mycoasia/guidelines-for-editors">For editors</a></li></ul></div>
-    <div><h3>Connect</h3><ul>
+    <div><h2>Connect</h2><ul>
       <li><a href="/contact-us">Contact the editorial office</a></li>
       <li><a href="https://forms.gle/duzk6MTCKrsEjC8B8">Join the mailing list</a></li>
       <li><a href="https://www.fungusguru.com">FungusGuru, a MycoAsia initiative</a></li></ul>
@@ -304,11 +333,22 @@ def build_home(arts, pages):
   <div class="cta-row"><a class="btn btn-primary" href="https://forms.gle/duzk6MTCKrsEjC8B8">Join the mailing list</a></div>
 </div></div></section>
 """
-    ld = {"@context": "https://schema.org", "@type": "Periodical", "name": "MycoAsia",
-          "alternateName": "MycoAsia – Journal of Modern Mycology", "issn": ISSN, "url": BASE + "/",
-          "isAccessibleForFree": True, "license": "https://creativecommons.org/licenses/by/4.0/",
-          "inLanguage": "en"}
-    head = '<script type="application/ld+json">%s</script>' % json.dumps(ld)
+    org = {"@type": "Organization", "@id": BASE + "/#org", "name": "MycoAsia", "url": BASE + "/",
+           "logo": {"@type": "ImageObject", "url": BASE + "/assets/logo-512.png", "width": 512, "height": 512},
+           "contactPoint": {"@type": "ContactPoint", "contactType": "editorial office", "url": BASE + "/contact-us"},
+           "sameAs": SAME_AS}
+    site = {"@type": "WebSite", "@id": BASE + "/#website", "name": "MycoAsia", "alternateName": "MycoAsia – Journal of Modern Mycology",
+            "url": BASE + "/", "publisher": {"@id": BASE + "/#org"}, "inLanguage": "en",
+            "potentialAction": {"@type": "SearchAction", "target": BASE + "/articles?q={search_term_string}",
+                                "query-input": "required name=search_term_string"}}
+    journal = {"@type": "Periodical", "@id": BASE + "/#journal", "name": "MycoAsia",
+               "alternateName": "MycoAsia – Journal of Modern Mycology", "issn": ISSN, "url": BASE + "/",
+               "description": HOME_DESC, "startDate": "2019", "publisher": {"@id": BASE + "/#org"},
+               "isAccessibleForFree": True, "license": "https://creativecommons.org/licenses/by/4.0/", "inLanguage": "en",
+               "about": ["Mycology", "Fungal taxonomy", "Fungal phylogeny", "Fungal ecology", "Fungi of Asia"],
+               "sameAs": ["https://portal.issn.org/resource/ISSN/" + ISSN]}
+    head = '<script type="application/ld+json">%s</script>' % json.dumps(
+        {"@context": "https://schema.org", "@graph": [org, site, journal]}, ensure_ascii=False)
     return body, head
 
 
@@ -332,14 +372,19 @@ def build_article(a, prev, nxt, related):
              '<meta name="citation_pdf_url" content="%s">' % esc(a["pdf_url"]),
              '<meta name="citation_language" content="en">',
              '<meta name="dc.identifier" content="doi:%s">' % a["doi"],
-             '<meta property="og:type" content="article">']
+             '<meta property="og:type" content="article">',
+             '<meta property="article:published_time" content="%s">' % pub]
     ld = {"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": plain(a["title"])[:250],
           "name": plain(a["title"]), "author": [{"@type": "Person", "name": n} for n in a["authors"]],
           "datePublished": pub, "identifier": "https://doi.org/" + a["doi"], "sameAs": "https://doi.org/" + a["doi"],
           "url": url, "isAccessibleForFree": True, "license": "https://creativecommons.org/licenses/by/4.0/",
           "abstract": plain(" ".join(a["abstract"])),
-          "isPartOf": {"@type": "Periodical", "name": "MycoAsia", "issn": ISSN}, "publisher": {"@type": "Organization", "name": "MycoAsia"}}
+          "inLanguage": "en", "image": BASE + "/assets/og.png", "mainEntityOfPage": url,
+          "isPartOf": {"@type": "Periodical", "name": "MycoAsia", "issn": ISSN, "url": BASE + "/"},
+          "publisher": {"@type": "Organization", "name": "MycoAsia", "url": BASE + "/",
+                        "logo": {"@type": "ImageObject", "url": BASE + "/assets/logo-512.png"}}}
     head = "\n".join(meta) + '\n<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False)
+    head += "\n" + crumbs_ld([("Home", "/"), ("Articles", "/articles"), (plain(a["title"])[:110], "/" + a["id"])])
 
     cite_data = {"title": plain(a["title"]), "authors": a["authors"], "year": a["year"],
                  "number": "%d/%02d" % (a["year"], a["number"]), "doi": a["doi"], "url": url, "date": pub, "id": a["id"]}
@@ -397,7 +442,7 @@ def build_article(a, prev, nxt, related):
 </div>
 <script type="application/json" id="cite-data">{json.dumps(cite_data, ensure_ascii=False)}</script>
 """
-    desc = plain(" ".join(a["abstract"]))[:290]
+    desc = snippet(plain(" ".join(a["abstract"])), 220)
     return body, head, desc
 
 
@@ -557,7 +602,8 @@ def main():
         urls.append(write("/" + a["id"], page("/" + a["id"], plain(a["title"]), body, "/articles", desc=desc, head_extra=head, body_class="article")))
 
     urls.append(write("/articles", page("/articles", "Articles", build_archive(arts), "/articles",
-                                        desc="Browse and search all articles published in MycoAsia.")))
+                                        desc="Browse and search all %d peer-reviewed, open-access articles published in MycoAsia since 2019: fungal taxonomy, new species, phylogeny, ecology and applied mycology." % len(arts),
+                                        head_extra=crumbs_ld([("Home", "/"), ("Articles", "/articles")]))))
 
     lede = {
         "about-mycoasia/journal-information": "Vision, scope, article types and policies of MycoAsia.",
@@ -577,11 +623,22 @@ def main():
         "about-mycoasia/guidelines-for-editors": "Guidelines for Editors",
         "contact-us": "Contact Us",
     }
+    seo_desc = {
+        "about-mycoasia/journal-information": "About MycoAsia, the diamond open-access journal of modern mycology: aims and scope, article types, peer review, open-access licence, indexing and publication policies.",
+        "about-mycoasia/editorial-processes": "How MycoAsia handles manuscripts: submission, editorial screening, single-blind peer review, decisions, publication with a Crossref DOI, corrections and appeals.",
+        "about-mycoasia/ethical-standards": "MycoAsia publication ethics: COPE-aligned standards for authors, reviewers and editors, data and specimen availability, conflicts of interest, corrections and retractions.",
+        "about-mycoasia/author-guidelines": "How to prepare and submit a manuscript to MycoAsia: article types, manuscript template, taxonomy and nomenclature, data deposition, references and submission. No publication fees.",
+        "about-mycoasia/guidelines-for-reviewers": "Guidance for peer reviewers at MycoAsia: what to assess in a mycology manuscript, taxonomy and data checks, confidentiality and conflicts of interest.",
+        "about-mycoasia/guidelines-for-editors": "Responsibilities of MycoAsia handling editors: assessing manuscripts, selecting reviewers, reaching decisions and upholding publication ethics.",
+        "contact-us": "Contact the MycoAsia editorial office: email, WhatsApp and postal address for authors, reviewers and readers of the Journal of Modern Mycology.",
+    }
     for slug, title in titles.items():
         frag = pages[slug.replace("/", "--")]
         if slug == "contact-us":
             frag = re.sub(r"^\s*<h2>Contact Us</h2>\s*<p>.*?</p>", "", frag, flags=re.S)
-        urls.append(write("/" + slug, page("/" + slug, title, prose_page("/" + slug, title, frag, "/" + slug, lede.get(slug, "")), "/" + slug, desc=lede.get(slug, ""))))
+        trail = [("Home", "/")] + ([("About", "/about-mycoasia/journal-information")] if slug.startswith("about-mycoasia") and slug != "about-mycoasia/journal-information" else []) + [(title, "/" + slug)]
+        urls.append(write("/" + slug, page("/" + slug, title, prose_page("/" + slug, title, frag, "/" + slug, lede.get(slug, "")), "/" + slug,
+                                           desc=seo_desc.get(slug, lede.get(slug, "")), head_extra=crumbs_ld(trail))))
 
     board = build_board(pages["editorial-board"])
     bbody = f"""
@@ -591,14 +648,15 @@ def main():
 </div></div>
 <div class="wrap board">{board}</div>"""
     urls.append(write("/editorial-board", page("/editorial-board", "Editorial Board", bbody, "/editorial-board",
-                                               desc="Meet the Editor-in-Chief, Managing Editor and international associate editors of MycoAsia, the diamond open-access journal of modern mycology.")))
+                                               desc="Meet the Editor-in-Chief, Managing Editor and international associate editors of MycoAsia, the diamond open-access journal of modern mycology.",
+                                               head_extra=crumbs_ld([("Home", "/"), ("Editorial Board", "/editorial-board")]))))
 
     # About landing (Google Sites had no page here; give the folder a sensible target)
-    write("/about-mycoasia/index", page("/about-mycoasia", "About MycoAsia", prose_page("/about-mycoasia/journal-information", "Journal Information", pages["about-mycoasia--journal-information"], "", lede["about-mycoasia/journal-information"]), "/about-mycoasia/journal-information", canonical=BASE + "/about-mycoasia/journal-information"))
+    write("/about-mycoasia/index", page("/about-mycoasia", "About MycoAsia", prose_page("/about-mycoasia/journal-information", "Journal Information", pages["about-mycoasia--journal-information"], "", lede["about-mycoasia/journal-information"]), "/about-mycoasia/journal-information", canonical=BASE + "/about-mycoasia/journal-information", desc=HOME_DESC))
 
     nf = """<div class="page-head"><div class="wrap"><h1>Page not found</h1><p class="lede">This page does not exist, or it has moved.</p>
 <div class="cta-row"><a class="btn btn-primary" href="/articles">Browse all articles</a><a class="btn btn-ghost" href="/">Home</a></div></div></div>"""
-    open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(page("/404", "Page not found", nf))
+    open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(page("/404", "Page not found", nf, noindex=True))
 
     today = datetime.date.today().isoformat()
     lastmod = {"/" + a["id"]: a.get("published", today) for a in arts}
