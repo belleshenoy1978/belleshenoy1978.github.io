@@ -1,14 +1,14 @@
 /* MycoAsia, www.mycoasia.org */
 :root{
-  --paper:#fbf9f4; --paper-2:#f3efe5; --card:#ffffff; --ink:#18211d; --ink-2:#4a5650; --ink-3:#5a655f;
+  --paper:#fbf9f4; --paper-2:#f3efe5; --card:#ffffff; --ink:#14294d; --ink-2:#465672; --ink-3:#56647d;
   --line:#e3ddd0; --forest:#0f2c52; --forest-2:#1d4f8f; --sky:#2f63a3; --amber:#d49a3a; --amber-deep:#8f5516;
-  --link:#1d4f8f; --focus:#d49a3a; --shadow:0 1px 2px rgba(24,33,29,.05),0 6px 24px -12px rgba(24,33,29,.18);
+  --link:#1d4f8f; --focus:#d49a3a; --shadow:0 1px 2px rgba(15,44,82,.05),0 6px 24px -12px rgba(15,44,82,.18);
   --serif:"Source Serif 4",Georgia,serif; --display:"Fraunces",Georgia,serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --radius:14px; --wrap:1180px;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root{--paper:#0f141c; --paper-2:#141b26; --card:#18212e; --ink:#e9ece6; --ink-2:#b8c2bb; --ink-3:#8d9a92;
+  :root{--paper:#0f141c; --paper-2:#141b26; --card:#18212e; --ink:#e8edf5; --ink-2:#b9c3d3; --ink-3:#8f9bb0;
     --line:#2a3546; --forest:#0a1a30; --forest-2:#4f86cf; --sky:#8db4e3; --amber:#e2ad55; --amber-deep:#c3842f; --link:#9cc0ec;
     --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px -14px rgba(0,0,0,.6); color-scheme:dark}
 }
