@@ -148,9 +148,7 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
 <body class="{body_class}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap">
-  <a class="tb-oa" href="/about-mycoasia/journal-information"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 5.8-1.1M4 7h8a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Diamond open access</a>
-  <span class="tb-item hide-l">Peer reviewed</span>
-  <a class="tb-item hide-l" href="https://portal.issn.org/resource/ISSN/{ISSN}">e-ISSN: {ISSN}</a>
+  <a class="tb-issn" href="https://portal.issn.org/resource/ISSN/{ISSN}">e-ISSN: {ISSN}</a>
   <span class="tb-right"><a class="top-submit" href="{SUBMIT}">Submit a manuscript <span aria-hidden="true">→</span></a></span>
 </div></div>
 <header class="site-head"><div class="wrap">
