@@ -241,7 +241,7 @@ def build_home(arts, pages):
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">Diamond open access · Peer reviewed · Since 2019</p>
-      <h1>Fungal science from Asia, <span class="accent">open to the world.</span></h1>
+      <h1>MycoAsia – <span class="accent">Journal of Modern Mycology</span></h1>
       <p class="lede">MycoAsia publishes rigorous, peer-reviewed research on fungal diversity, taxonomy, phylogeny, ecology and metabolites. No fees to publish. No barriers to read. Every paper comes with a plain-language summary.</p>
       <div class="cta-row"><a class="btn btn-primary" href="{SUBMIT}">Submit a manuscript</a><a class="btn btn-ghost" href="/articles">Browse all articles</a></div>
     </div>
