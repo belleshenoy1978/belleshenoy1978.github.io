@@ -34,7 +34,8 @@ i,em{font-style:italic}
 .topbar a,.topbar span{white-space:nowrap}
 .topbar a:hover{color:#fff}
 .tb-site,.tb-issn{font-weight:500;letter-spacing:.02em}
-.tb-left{display:flex;align-items:center;white-space:nowrap;font-size:14.5px}
+.tb-left{display:flex;align-items:baseline;white-space:nowrap}
+.topbar .tb-issn{font-size:14.5px}
 .tb-sep{margin-right:.35em}
 .tb-right{display:flex;align-items:center;gap:18px}
 .top-submit{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;background:var(--crimson);color:#fff!important;font-weight:600;transition:background .15s}
@@ -357,14 +358,14 @@ mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;bo
   .tb-long{display:none}
 }
 @media (max-width:400px){
-  .topbar .tb-left{font-size:12px}
+  .topbar .tb-left .tb-issn{font-size:12.5px}
   .topbar .wrap{gap:8px}
 }
 @media (max-width:640px){
   .wrap{padding:0 16px}
   .hide-s{display:none}
   .topbar .wrap{font-size:12px}
-  .tb-left{font-size:13px}
+  .topbar .tb-issn{font-size:13.5px}
   .top-submit{padding:4px 11px}
   .site-head .wrap{min-height:64px}
   .brand .mark{width:44px;height:44px}
