@@ -22,16 +22,14 @@ import pymupdf
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TOP, BOTTOM = 75, 778          # below the running header, above the page number
-BODY_MIN = 11.5                # body text is 12 pt; smaller text belongs to figures and tables
 DPI = 200
 MAX_W = 1600
 SKIP = {"abstract", "references", "reference", "literature cited"}
 NAMED_H2 = re.compile(r"^(abstract|introduction|materials? and methods|methods|results|discussion|results and discussion|"
                       r"conclusions?|outlook|acknowledge?ments?|references|funding( sources)?|conflicts? of interest|"
                       r"competing interests?|declaration of .*|data availability.*|authors?[’']? contributions?|"
-                      r"supplementary (material|data|information))$", re.I)
-FIGCAP = re.compile(r"^(Fig\.?|Figure)\s*\d+[A-Za-z]?\s*[-–—.:]")
+                      r"supplementary (material|data|information)|checklist( of .*)?|taxonomy)$", re.I)
+FIGCAP = re.compile(r"^(Figs?\.?|Figures?)\s*\d+[A-Za-z]?(\s*[-–—.:|]|\s+(?=[A-Z(]))")
 TABCAP = re.compile(r"^Table\s*\d+[A-Za-z]?\s*[-–—.:]?\s+[A-Z(]")
 
 
@@ -43,6 +41,13 @@ def plain(s):
     return html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
 
 
+# characters of the Symbol font that some PDFs store in the private-use area (U+F0xx)
+SYMBOL = {0x61: "α", 0x62: "β", 0x63: "χ", 0x64: "δ", 0x65: "ε", 0x67: "γ", 0x6C: "λ", 0x6D: "µ", 0x70: "π", 0x73: "σ",
+          0x74: "τ", 0x44: "Δ", 0x53: "Σ", 0x2D: "−", 0x2B: "+", 0x3D: "=", 0x3C: "<", 0x3E: ">", 0xA3: "≤", 0xB3: "≥",
+          0xB0: "°", 0xB1: "±", 0xB4: "×", 0xB7: "•", 0xB8: "÷", 0xBB: "≈", 0xAE: "→", 0xA5: "∞", 0xD7: "·", 0x7E: "~"}
+SYMBOL_TR = {0xF000 + k: v for k, v in SYMBOL.items()}
+
+
 def span_html(spans):
     """Spans of one line (or cell) -> HTML with <em>, <strong>, <sup>."""
     out = []
@@ -51,6 +56,7 @@ def span_html(spans):
         t = s["text"]
         if not t:
             continue
+        t = t.translate(SYMBOL_TR)
         e = html.escape(t, quote=False)
         if not t.strip():
             out.append(e)
@@ -78,116 +84,317 @@ def inside(r, box, pad=2):
     return r[0] >= box[0] - pad and r[1] >= box[1] - pad and r[2] <= box[2] + pad and r[3] <= box[3] + pad
 
 
-class Page:
-    def __init__(self, page):
-        self.page = page
-        self.lines = []      # (bbox, spans, size)
-        for b in page.get_text("dict")["blocks"]:
-            if b["type"] != 0:
+def line_text(ln):
+    return "".join(s["text"] for s in ln[1])
+
+
+def merge_pieces(lines):
+    """Join the pieces of one printed line (justified text is often stored in several pieces)."""
+    merged = []
+    for ln in sorted(lines, key=lambda x: (x[0][3], x[0][0])):
+        if merged:
+            pb, ps, pz = merged[-1]
+            if abs(pb[3] - ln[0][3]) < 2 and (abs(pz - ln[2]) < 0.6 or not pz or not ln[2]) and ln[0][0] >= pb[2] - 1:
+                gap = {"text": " ", "font": ps[-1]["font"] if ps else "", "flags": 0, "size": pz, "bbox": pb}
+                merged[-1] = ((pb[0], min(pb[1], ln[0][1]), ln[0][2], max(pb[3], ln[0][3])), ps + [gap] + ln[1], max(pz, ln[2]))
                 continue
-            for l in b["lines"]:
-                bb = l["bbox"]
-                if bb[1] < TOP - 2 or bb[3] > BOTTOM + 4:
+        merged.append(ln)
+    return sorted(merged, key=lambda x: (round(x[0][1]), x[0][0]))
+
+
+class Doc:
+    """What is the same on every page: body text size, running header and footer."""
+
+    def __init__(self, doc):
+        import collections
+        self.doc = doc
+        self.raw = []    # per page: list of (bbox, spans, size)
+        sizes = collections.Counter()
+        for page in doc:
+            lines = []
+            for b in page.get_text("dict")["blocks"]:
+                if b["type"] != 0:
                     continue
-                size = max((s["size"] for s in l["spans"] if s["text"].strip()), default=0)
-                self.lines.append((bb, l["spans"], size))
-        self.lines.sort(key=lambda x: (round(x[0][1]), x[0][0]))
-        merged = []
-        for ln in sorted(self.lines, key=lambda x: (x[0][3], x[0][0])):
-            if merged:
-                pb, ps, pz = merged[-1]
-                if abs(pb[3] - ln[0][3]) < 2 and (abs(pz - ln[2]) < 0.6 or not pz or not ln[2]) and ln[0][0] >= pb[2] - 1:
-                    gap = {"text": " ", "font": ps[-1]["font"] if ps else "", "flags": 0, "size": pz, "bbox": pb}
-                    merged[-1] = ((pb[0], min(pb[1], ln[0][1]), ln[0][2], max(pb[3], ln[0][3])), ps + [gap] + ln[1], max(pz, ln[2]))
-                    continue
-            merged.append(ln)
-        self.lines = sorted(merged, key=lambda x: (round(x[0][1]), x[0][0]))
-        # graphic boxes: pictures (not the header logo, not tiny marks) and clusters of vector drawings
-        boxes = []
+                for l in b["lines"]:
+                    size = max((s["size"] for s in l["spans"] if s["text"].strip()), default=0)
+                    lines.append((l["bbox"], l["spans"], size))
+                    t = "".join(s["text"] for s in l["spans"]).strip()
+                    if t:
+                        sizes[round(size * 2) / 2] += len(t)
+            self.raw.append(lines)
+        self.body = sizes.most_common(1)[0][0] if sizes else 12
+        self.body_min = self.body - 0.5
+        # running header/footer: the same text (numbers ignored) near the top/bottom of many pages
+        H = doc[0].rect.height
+        keyc = collections.Counter()
+        for lines in self.raw:
+            keys = set()
+            for bb, spans, size in lines:
+                t = "".join(s["text"] for s in spans).strip()
+                if t and (bb[3] < 0.14 * H or bb[1] > 0.86 * H):
+                    keys.add(self.key(t))
+            keyc.update(keys)
+        n = len(doc)
+        self.running = {k for k, c in keyc.items() if c >= max(2, 0.4 * n)} if n > 2 else set()
+        self.running.add("#")  # a page number alone
+
+        # two columns? decided for the whole article from the pages that are clearly one or the other
+        votes, gutters = 0, []
+        for pno in range(n):
+            g = self.column_gutter(pno)
+            if g == "few":
+                continue
+            votes += 1 if g else -1
+            if g:
+                gutters.append(g)
+        self.gutter = sorted(gutters)[len(gutters) // 2] if votes > 0 and gutters else None
+
+    def column_gutter(self, pno):
+        top, bottom = self.limits(pno)
+        body = [ln for ln in self.raw[pno] if line_text(ln).strip() and ln[2] >= self.body_min and top <= ln[0][1] and ln[0][3] <= bottom]
+        if len(body) < 8:
+            return "few"
+        left = min(ln[0][0] for ln in body)
+        right = max(ln[0][2] for ln in body)
+        mid = (left + right) / 2
+        in_left = [ln for ln in body if ln[0][2] < mid + 3]
+        in_right = [ln for ln in body if ln[0][0] > mid - 3]
+        crossing = [ln for ln in body if ln[0][0] < mid - 20 and ln[0][2] > mid + 20]
+        if len(in_left) < 0.3 * len(body) or len(in_right) < 0.3 * len(body) or len(crossing) > 0.12 * len(body):
+            return None
+        return (max(ln[0][2] for ln in in_left) + min(ln[0][0] for ln in in_right)) / 2
+
+    @staticmethod
+    def key(t):
+        return re.sub(r"\s+", " ", re.sub(r"\d+", "#", t.strip().lower()))[:60]
+
+    def limits(self, pno):
+        """Top and bottom of the text area on a page (inside the running header/footer)."""
+        page = self.doc[pno]
+        H = page.rect.height
+        top, bottom = 0.045 * H, 0.955 * H
+        for bb, spans, size in self.raw[pno]:
+            t = "".join(s["text"] for s in spans).strip()
+            if not t or self.key(t) not in self.running:
+                continue
+            if bb[3] < 0.14 * H:
+                top = max(top, bb[3] + 0.5)
+            elif bb[1] > 0.86 * H:
+                bottom = min(bottom, bb[1] - 0.5)
+        # pictures in the header area (the logo) end the header too
         for im in page.get_image_info():
             r = im["bbox"]
-            if r[3] < TOP or r[1] > BOTTOM:
-                continue
-            boxes.append(r)
-        for r in page.cluster_drawings():
-            if r.y1 < TOP or r.y0 > BOTTOM or (r.height < 3 and r.width < 3):
-                continue
-            boxes.append(tuple(r))
-        self.tables = [t for t in page.find_tables().tables if t.bbox[1] >= TOP - 4]
+            if r[3] < 0.14 * H and r[3] - r[1] < 80:
+                top = max(top, r[3] + 0.5)
+        return top, bottom
+
+
+class Page:
+    """One text area of a page: the whole page, or one column of a two-column page."""
+
+    def __init__(self, D, pno, rect, tables, ink):
+        self.D = D
+        self.page = D.doc[pno]
+        self.rect = rect            # (x0, y0, x1, y1)
+        self.ink_page = ink         # rendered page (72 dpi, grey) shared by the page's areas
+        x0, y0, x1, y1 = rect
+        lines = []
+        for bb, spans, size in D.raw[pno]:
+            cx, cy = (bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2
+            if x0 <= cx <= x1 and y0 - 1 <= cy <= y1 + 1 and bb[1] >= y0 - 3 and bb[3] <= y1 + 3:
+                lines.append((bb, spans, size))
+        self.lines = merge_pieces(lines)
+        # caption lines (any size): "Fig. 1 ..." / "Table 1 ..." and the lines that continue it
+        self.caption = set()
+        i = 0
+        while i < len(self.lines):
+            ln = self.lines[i]
+            t = line_text(ln).strip()
+            if FIGCAP.match(t) or (TABCAP.match(t) and ln[2] >= D.body_min - 1.5):
+                self.caption.add(id(ln))
+                j = i + 1
+                while j < len(self.lines):
+                    nx = self.lines[j]
+                    if not line_text(nx).strip():
+                        break
+                    if abs(nx[2] - ln[2]) > 0.6 or nx[0][1] - self.lines[j - 1][0][3] > 0.5 * ln[2] or nx[0][1] < self.lines[j - 1][0][1] + 2:
+                        break
+                    self.caption.add(id(nx))
+                    j += 1
+                i = j
+            else:
+                i += 1
+        body = [ln for ln in self.lines if line_text(ln).strip() and ln[2] >= D.body_min]
+        self.left = min([ln[0][0] for ln in body] or [x0])
+        self.right = max([ln[0][2] for ln in body] or [x1])
+        boxes = []
+        for im in self.page.get_image_info():
+            r = im["bbox"]
+            if r[3] > y0 and r[1] < y1 and r[2] > x0 and r[0] < x1:
+                boxes.append((max(r[0], x0), max(r[1], y0), min(r[2], x1), min(r[3], y1)))
+        self.frames = []   # drawn areas big enough to hold text: table frames, charts
+        area = (x1 - x0) * (y1 - y0)
+        for r in self.page.cluster_drawings():
+            if r.y1 > y0 and r.y0 < y1 and r.x1 > x0 and r.x0 < x1 and not (r.height < 3 and r.width < 3):
+                c = (max(r.x0, x0), max(r.y0, y0), min(r.x1, x1), min(r.y1, y1))
+                boxes.append(c)
+                if c[2] - c[0] > 60 and c[3] - c[1] > 20 and (c[2] - c[0]) * (c[3] - c[1]) < 0.7 * area:
+                    self.frames.append(c)
+        self.tables = [t for t in tables if x0 - 4 <= (t.bbox[0] + t.bbox[2]) / 2 <= x1 + 4 and y0 - 4 <= t.bbox[1] and t.bbox[3] <= y1 + 4]
         boxes += [t.bbox for t in self.tables]
         self.boxes = boxes
 
     def graphic_line(self, ln):
         """Text that belongs to a figure or table, not to the running text."""
         bb, spans, size = ln
-        text = "".join(s["text"] for s in spans).strip()
+        text = line_text(ln).strip()
         if not text:
             return False
-        if size < BODY_MIN:
+        if id(ln) in self.caption and not any(inside(bb, t.bbox, 3) for t in self.tables):
+            return False
+        if size < self.D.body_min:
             return True
         if any(inside(bb, t.bbox, 3) for t in self.tables):
             return True
         if FIGCAP.match(text) or TABCAP.match(text):
             return False
-        # a short 12 pt label set inside a picture or chart (not starting at the left margin)
-        return bb[0] > 90 and bb[2] - bb[0] < 260 and any(inside(bb, b) for b in self.boxes)
+        # a short label set inside a picture or chart (not starting at the left margin)
+        return bb[0] > self.left + 18 and bb[2] - bb[0] < 0.55 * (self.right - self.left) and any(inside(bb, b) for b in self.boxes)
 
     def bands(self):
         """Areas taken by figures and tables, found from the ink on the rendered page once the
         running text is blanked out (picture sizes in the PDF include clipped-off parts)."""
         from PIL import ImageDraw
-        pix = self.page.get_pixmap(dpi=72, colorspace=pymupdf.csGRAY)
-        im = Image.frombytes("L", (pix.width, pix.height), pix.samples)
+        x0, y0, x1, y1 = [int(round(v)) for v in self.rect]
+        im = self.ink_page.copy()
         dr = ImageDraw.Draw(im)
-        dr.rectangle((0, 0, im.width, TOP - 1), fill=255)
-        dr.rectangle((0, BOTTOM + 1, im.width, im.height), fill=255)
+        if y0 > 0:
+            dr.rectangle((0, 0, im.width, y0 - 1), fill=255)
+        if y1 + 1 < im.height:
+            dr.rectangle((0, y1 + 1, im.width, im.height), fill=255)
+        if x0 > 0:
+            dr.rectangle((0, 0, x0 - 1, im.height), fill=255)
+        if x1 + 1 < im.width:
+            dr.rectangle((x1 + 1, 0, im.width, im.height), fill=255)
         body = []
         for ln in self.lines:
-            if "".join(s["text"] for s in ln[1]).strip() and not self.graphic_line(ln):
-                x0, y0, x1, y1 = ln[0]
-                dr.rectangle((x0 - 1, y0, x1 + 1, y1), fill=255)
+            if line_text(ln).strip() and not self.graphic_line(ln):
+                a, b, c, d = ln[0]
+                dr.rectangle((a - 1, b, c + 1, d), fill=255)
                 body.append(ln[0])
         ink = im.point(lambda v: 255 if v < 190 else 0)
         rows = []
-        for y in range(TOP, min(BOTTOM, im.height)):
+        for y in range(max(0, y0), min(y1, im.height)):
             if ink.crop((0, y, im.width, y + 1)).getbbox():
                 rows.append(y)
         runs = []
         for y in rows:
-            if runs and y - runs[-1][1] <= 12 and not any(t[1] >= runs[-1][1] - 1 and t[3] <= y + 1 for t in body):
+            if runs and y - runs[-1][1] <= 24 and not any(t[1] >= runs[-1][1] - 1 and t[3] <= y + 1 for t in body):
                 runs[-1][1] = y
             elif runs and y - runs[-1][1] <= 1:
                 runs[-1][1] = y
             else:
                 runs.append([y, y])
         bands = []
-        for y0, y1 in runs:
-            if y1 - y0 < 6:
+        for ry0, ry1 in runs:
+            if ry1 - ry0 < 6:
                 continue
-            bx = ink.crop((0, y0, im.width, y1 + 1)).getbbox()
+            bx = ink.crop((0, ry0, im.width, ry1 + 1)).getbbox()
             if not bx or bx[2] - bx[0] < 30:
                 continue
-            bands.append([bx[0], y0, bx[2], y1 + 1])
+            if ry1 - ry0 < 14 and not any(b[1] < ry1 and b[3] > ry0 for b in self.boxes if b[3] - b[1] > 4)                     and not any(ln[0][1] < ry1 and ln[0][3] > ry0 and line_text(ln).strip() for ln in self.lines):
+                continue  # a lone rule line
+            bands.append([bx[0], ry0, bx[2], ry1 + 1])
         # a table found by PyMuPDF is always one band
         for t in self.tables:
             tb = t.bbox
             hit = [b for b in bands if b[1] < tb[3] and b[3] > tb[1]]
             for b in hit:
                 bands.remove(b)
-            x0 = min([tb[0]] + [b[0] for b in hit]); x1 = max([tb[2]] + [b[2] for b in hit])
-            y0 = min([tb[1]] + [b[1] for b in hit]); y1 = max([tb[3]] + [b[3] for b in hit])
-            bands.append([x0, y0, x1, y1])
+            bands.append([min([tb[0]] + [b[0] for b in hit]), min([tb[1]] + [b[1] for b in hit]),
+                          max([tb[2]] + [b[2] for b in hit]), max([tb[3]] + [b[3] for b in hit])])
         bands.sort(key=lambda b: b[1])
+        # only areas with a real picture, drawing or table are figures; plain small text stays text
+        solid = [b for b in self.boxes if b[3] - b[1] > 8 and b[2] - b[0] > 8] + [t.bbox for t in self.tables]
+        bands = [b for b in bands if any(r[1] < b[3] - 2 and r[3] > b[1] + 2 and r[0] < b[2] - 2 and r[2] > b[0] + 2 for r in solid)]
+        # a thin strip holding a line of ordinary text (a stray reference line, a lone label) is text, not a figure
+        def textstrip(b):
+            if b[3] - b[1] >= 16 or any(inside(b, t.bbox, 3) for t in self.tables):
+                return False
+            return any(inside(ln[0], b, 3) and line_text(ln).strip() and ln[2] >= self.D.body_min - 1 for ln in self.lines) or b[3] - b[1] < 6
+        bands = [b for b in bands if not textstrip(b)]
         # table notes set a little below the table are part of it
         out = []
         for b in bands:
-            first = next((ln for ln in self.lines if inside(ln[0], b, 3) and "".join(s["text"] for s in ln[1]).strip()), None)
-            if out and first and b[1] - out[-1][3] < 28 and re.match(r"^\s*(Notes?\b|Source|\*|†|[a-z]\))", "".join(s["text"] for s in first[1])):
+            first = next((ln for ln in self.lines if inside(ln[0], b, 3) and line_text(ln).strip()), None)
+            if out and first and b[1] - out[-1][3] < 28 and re.match(r"^\s*(Notes?\b|Source|\*|†|[a-z]\))", line_text(first)):
                 o = out[-1]
                 out[-1] = [min(o[0], b[0]), o[1], max(o[2], b[2]), b[3]]
                 continue
             out.append(b)
         return out
+
+
+def page_areas(D, pno):
+    """Text areas of a page in reading order: the page itself, or for a two-column page the full-width
+    strips and, between them, the left then the right column."""
+    page = D.doc[pno]
+    top, bottom = D.limits(pno)
+    W = page.rect.width
+    pix = page.get_pixmap(dpi=72, colorspace=pymupdf.csGRAY)
+    ink = Image.frombytes("L", (pix.width, pix.height), pix.samples)
+    tables = [t for t in page.find_tables().tables if t.bbox[1] >= top - 4 and t.bbox[3] <= bottom + 4]
+    # tables ruled only across (no column lines): columns from the text
+    try:
+        for t in page.find_tables(vertical_strategy="text", horizontal_strategy="lines").tables:
+            b = t.bbox
+            if b[1] < top - 4 or b[3] > bottom + 4 or b[3] - b[1] < 30 or t.row_count < 3 or t.col_count < 2:
+                continue
+            if any(o.bbox[0] < b[2] and o.bbox[2] > b[0] and o.bbox[1] < b[3] and o.bbox[3] > b[1] for o in tables):
+                continue
+            tables.append(t)
+    except Exception:
+        pass
+    body = [ln for ln in D.raw[pno] if line_text(ln).strip() and ln[2] >= D.body_min and top <= ln[0][1] and ln[0][3] <= bottom]
+    whole = (0, top, W, bottom)
+    if D.gutter is None:
+        return [whole], tables, ink
+    gutter = D.gutter
+    # full-width rows: text or pictures crossing the gutter
+    from PIL import ImageDraw
+    masked = ink.copy()
+    dr = ImageDraw.Draw(masked)
+    for ln in body:
+        dr.rectangle((ln[0][0] - 1, ln[0][1], ln[0][2] + 1, ln[0][3]), fill=255)
+    full_rows = set()
+    g0, g1 = int(gutter) - 2, int(gutter) + 3
+    for y in range(int(top), int(bottom)):
+        if masked.crop((g0, y, g1, y + 1)).point(lambda v: 255 if v < 190 else 0).getbbox():
+            full_rows.add(y)
+    for ln in D.raw[pno]:
+        if line_text(ln).strip() and ln[0][0] < gutter - 15 and ln[0][2] > gutter + 15 and top <= ln[0][1] and ln[0][3] <= bottom:
+            full_rows.update(range(int(ln[0][1]), int(ln[0][3]) + 1))
+    wide = [t.bbox for t in tables] + [tuple(r) for r in page.cluster_drawings() if r.height > 8] +         [im["bbox"] for im in page.get_image_info() if im["bbox"][3] - im["bbox"][1] > 8]
+    for b in wide:
+        if b[0] < gutter - 15 and b[2] > gutter + 15 and b[3] > top and b[1] < bottom:
+            full_rows.update(range(int(max(b[1], top)), int(min(b[3], bottom)) + 1))
+    strips = []
+    for y in sorted(full_rows):
+        if strips and y - strips[-1][1] <= 12:
+            strips[-1][1] = y
+        else:
+            strips.append([y, y])
+    strips = [s for s in strips if s[1] - s[0] >= 8]
+    areas = []
+    y = top
+    for s0, s1 in strips + [[bottom + 1, bottom + 1]]:
+        if s0 - y > 6:
+            areas.append((0, y, gutter, s0 - 1))
+            areas.append((gutter, y, W, s0 - 1))
+        if s1 <= bottom:
+            areas.append((0, max(y, s0 - 1), W, s1 + 1))
+        y = s1 + 1
+    return areas, tables, ink
 
 
 def main(art_id, pdf):
@@ -197,6 +404,18 @@ def main(art_id, pdf):
     os.makedirs(img_dir, exist_ok=True)
     for f in os.listdir(img_dir):
         os.remove(os.path.join(img_dir, f))
+    # the abstract as the site shows it: its lines can sit beside the body on a two-column first page
+    try:
+        import json
+        arts = json.load(open(os.path.join(ROOT, "data", "articles.json"), encoding="utf-8"))
+        abstract = next((a.get("abstract") or "" for a in arts if a.get("id") == art_id), "")
+    except Exception:
+        abstract = ""
+    norm = lambda t: re.sub(r"[^a-z0-9]+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)).lower()).strip()
+    if isinstance(abstract, list):
+        abstract = " ".join(x if isinstance(x, str) else json.dumps(x) for x in abstract)
+    abstract_n = " %s " % norm(abstract)
+    in_abstract = lambda t: len(norm(t)) > 15 and " %s " % norm(t) in abstract_n
     doc = pymupdf.open(pdf)
     count = [0]
 
@@ -204,6 +423,7 @@ def main(art_id, pdf):
         page = P.page
         count[0] += 1
         clip = pymupdf.Rect(rect) + (-4, 0 if top_exact else -4, 4, 4)
+        clip &= pymupdf.Rect(P.rect)
         for ln in P.lines:
             if not "".join(s["text"] for s in ln[1]).strip() or P.graphic_line(ln):
                 continue
@@ -212,6 +432,8 @@ def main(art_id, pdf):
                 clip.y0 = max(clip.y0, bb[3] + 0.5)
             elif bb[1] >= rect[3] - 2:
                 clip.y1 = min(clip.y1, bb[1] - 0.5)
+        if clip.is_empty or clip.height < 8 or clip.width < 8:
+            clip = pymupdf.Rect(rect) + (-2, -2, 2, 2)
         pix = page.get_pixmap(dpi=DPI, clip=clip)
         im = Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB")
         if im.width > MAX_W:
@@ -224,28 +446,37 @@ def main(art_id, pdf):
 
     # 1. Walk the pages into a stream of items: ("line", bbox, spans) / ("blank",) / ("graphic", html-maker)
     stream = []
-    for pno, pg in enumerate(doc):
-        P = Page(pg)
+    D = Doc(doc)
+    for pno in range(len(doc)):
+      areas, tables, ink = page_areas(D, pno)
+      for ai, rect in enumerate(areas):
+        P = Page(D, pno, rect, tables, ink)
         bands = P.bands()
-        used_tables = set()
         events = []
+        abuf = ""
         for band in bands:
             events.append((band[1], "graphic", (P, band)))
         for ln in P.lines:
             if any(inside(ln[0], (0, b[1], 9999, b[3]), 3) for b in bands):
                 continue  # text set inside a figure or table (labels, cells, small captions)
+            if pno == 0 and P.rect[0] > 0 and line_text(ln).strip():
+                # abstract lines carried into the second column of the first page
+                t = (abuf + " " + line_text(ln)) if abuf else line_text(ln)
+                if in_abstract(t):
+                    abuf = t
+                    continue
+                abuf = ""
             events.append((ln[0][1], "line", ln))
         events.sort(key=lambda e: (e[0], 0 if e[1] == "graphic" else 1))
         for y, kind, obj in events:
             if kind == "graphic":
-                stream.append(("graphic", pno, obj))
+                stream.append(("graphic", (pno, ai), obj))
             else:
                 bb, spans, size = obj
                 if "".join(s["text"] for s in spans).strip():
-                    stream.append(("line", pno, obj))
+                    stream.append(("line", (pno, ai), (bb, spans, size, P)))
                 else:
-                    stream.append(("blank", pno, obj))
-        stream.append(("pagebreak", pno, None))
+                    stream.append(("blank", (pno, ai), obj))
 
     # 2. Lines -> paragraphs (blank line = new paragraph; a bold line on its own = heading)
     paras = []   # dicts: kind=p/head/graphic
@@ -255,24 +486,29 @@ def main(art_id, pdf):
         if cur:
             paras.append({"kind": "p", "lines": list(cur)})
             cur.clear()
-    last = [None, None]  # page and bottom of the last running-text line
+    last = [None, None, None]  # area, bbox and size of the last running-text line
     for kind, pno, obj in stream:
         if kind == "blank":
             flush()
-        elif kind == "pagebreak":
-            pass
         elif kind == "graphic":
             if cur and last[0] == pno:
                 flush()  # the paragraph ended above the figure on the same page
             paras.append({"kind": "graphic", "obj": obj, "pending_para": bool(cur)})
         else:
-            bb, spans, size = obj
+            bb, spans, size, P = obj
+            obj = (bb, spans, size)
             text = "".join(s["text"] for s in spans).strip()
+            if cur and last[0] == pno:
+                pb = last[1]
+                gap = bb[1] - pb[3]
+                # a new paragraph: space above it, or a first-line indent after a line that ended short
+                if gap > max(3.0, 0.3 * size) or (bb[0] > P.left + 8 and pb[0] < P.left + 3 and pb[2] < P.right - 20)                         or (bb[0] > P.left + 8 and pb[0] < P.left + 3 and re.search(r"[.:]\s*$", "".join(s["text"] for s in cur[-1][1])))                         or (pb[2] < P.right - 40 and re.search(r"[.:?)]\s*$", "".join(s["text"] for s in cur[-1][1]))):
+                    flush()
             if is_bold_line(spans) and len(text) < 160 and not FIGCAP.match(text) and not TABCAP.match(text) \
                     and (re.match(r"^\d+(\.\d+)*\.?\s+\S", text) or NAMED_H2.match(text.rstrip(":")) or not cur):
                 flush()
                 prev = paras[-1] if paras else None
-                if prev and prev["kind"] == "head" and prev["bbox"][2] > 470 and 0 <= bb[1] - prev["bbox"][3] < 6                         and not re.match(r"^\d+\.\d|^\d+\.\s", text):
+                if prev and prev["kind"] == "head" and prev["bbox"][2] > P.right - 55 and 0 <= bb[1] - prev["bbox"][3] < 6                         and not re.match(r"^\d+\.\d|^\d+\.\s", text):
                     prev["text"] += " " + text
                     prev["spans"] = prev["spans"] + [{"text": " ", "font": "", "flags": 0}] + spans
                     prev["bbox"] = bb
@@ -280,7 +516,7 @@ def main(art_id, pdf):
                 paras.append({"kind": "head", "text": text, "spans": spans, "bbox": bb})
                 continue
             cur.append(obj)
-            last[0], last[1] = pno, bb[3]
+            last[0], last[1], last[2] = pno, bb, size
     flush()
 
     # a heading split over two bold lines: join
@@ -294,6 +530,23 @@ def main(art_id, pdf):
             continue
         merged.append(p)
     paras = merged
+
+    # a bold line whose next line starts in bold too is the start of a run-in heading ("Study site: ..."), not a heading
+    # and a paragraph cut at a column or page change (no closing punctuation, next starts in lower case) is joined
+    joined = []
+    for p in paras:
+        prev = joined[-1] if joined else None
+        if prev and p["kind"] == "p" and prev["kind"] == "head" and p["lines"] and not re.match(r"^\d", prev["text"])                 and not NAMED_H2.match(prev["text"].rstrip(":")) and p["lines"][0][1] and "Bold" in next((x["font"] for x in p["lines"][0][1] if x["text"].strip()), "")                 and 0 <= p["lines"][0][0][1] - prev["bbox"][3] < 4:
+            joined[-1] = {"kind": "p", "lines": [(prev["bbox"], prev["spans"], 0)] + p["lines"]}
+            continue
+        if prev and p["kind"] == "p" and prev["kind"] == "p" and p["lines"] and prev["lines"]:
+            a = "".join(x["text"] for x in prev["lines"][-1][1]).rstrip()
+            b = "".join(x["text"] for x in p["lines"][0][1]).lstrip()
+            if a and b and not re.search(r"[.?!:;]$", a) and re.match(r"[a-z(]", b) and not in_abstract(b):
+                prev["lines"] = prev["lines"] + p["lines"]
+                continue
+        joined.append(p)
+    paras = joined
 
     def para_html(lines):
         out = ""
@@ -310,6 +563,7 @@ def main(art_id, pdf):
         out = re.sub(r"(</?(?:em|strong|sup)>)?\s{2,}", lambda m: (m.group(1) or "") + " ", out)
         for tag in ("em", "strong", "sup"):
             out = re.sub(r"</%s>(\s*)<%s>" % (tag, tag), r"\1", out)
+        out = re.sub(r"(?<=\S) {2,}(?=\S)", " ", out)
         return out.strip()
 
     if os.environ.get("PDFFT_DEBUG"):
@@ -430,12 +684,14 @@ def main(art_id, pdf):
     out = []
     pending = []   # graphics met in the middle of a paragraph are placed after it
     last_table = None
+    last_label = None   # "Table 3" when the last thing placed was that table: a following picture with no caption continues it
     for p in paras:
         k = p["kind"]
         if k == "used":
             continue
         if k == "head":
             last_table = None
+            last_label = None
             t = p["text"].rstrip(":").strip()
             if re.match(r"^\d+\.\d+\.\d+\.?\s", t):
                 tag = "h4"
@@ -454,9 +710,16 @@ def main(art_id, pdf):
             out.extend(pending)
             pending.clear()
             last_table = None if p["lines"] else last_table
+            last_label = None
             continue
         P, band = p["obj"]
         cap = p.get("caption", "")
+        cont = ""
+        if not cap and last_label:
+            cont = "%s (continued)" % last_label
+            p["cap_kind"] = "table"
+        m = re.match(r"(Table\s*S?\d+)", plain(cap or cont))
+        last_label = m.group(1) if m else None
         is_table = p.get("cap_kind") == "table" or (not cap and any(inside(t.bbox, band, 4) for t in P.tables))
         g = None
         if is_table:
@@ -473,12 +736,10 @@ def main(art_id, pdf):
                 else:
                     out[last_table["index"]] = prev
                 continue
+            cap = cap or cont
             if th:
                 g = '<figure class="ft-table"><figcaption>%s</figcaption><div class="tbl-wrap">%s</div>%s</figure>' % (cap, th[0], th[1])
                 header = th[2]
-            elif not cap and last_table is not None:
-                g = '<figure class="ft-fig">%s</figure>' % (snapshot(P, band, p.get("trimmed", False)) % "")
-                header = None
             else:
                 alt = html.escape(plain(cap)[:200], quote=True)
                 g = '<figure class="ft-table"><figcaption>%s</figcaption>%s</figure>' % (cap, snapshot(P, band, p.get("trimmed", False)) % alt)
@@ -507,9 +768,24 @@ def main(art_id, pdf):
         if title in SKIP or title.startswith("keyword"):
             continue
         keep.append(part)
+    BACK = re.compile(r"^(acknowledge?ments?|declaration|conflicts? of interest|competing interests?|funding|authors?[’']? contributions?|data availability)", re.I)
+    if not [k for k in keep if not BACK.match(re.sub(r"^\d+(\.\d+)*\.?\s*", "", plain(re.match(r"<h2>(.*?)</h2>", k).group(1))))]:
+        # no section headings (short communications): the text after the abstract paragraph
+        ab = next((part for part in parts if re.match(r"<h2>\s*Abstract", part, re.I)), None)
+        if ab:
+            body_paras = re.findall(r"<p>.*?</p>|<figure.*?</figure>|<h[34][^>]*>.*?</h[34]>", ab, re.S)[1:]
+            FRONT = re.compile(r"^(Keywords?|Citation|Received|Copyright|Handling Editor|Reviewers?|ORCID|\*?\s*Corresponding|Editor)\b", re.I)
+            body_paras = [x for x in body_paras if not FRONT.match(plain(x))]
+            if body_paras:
+                keep = ["".join(body_paras)] + keep
     if not keep:
         sys.exit("No sections found")
     body = "".join(keep)
+    # front-page items that a two-column first page puts beside the Introduction
+    FRONTP = re.compile(r"^(Keywords?|Citation|Received|Copyright|Handling Editor|Reviewers?|ORCID|Editor)\s*[:|]|^[A-Z][A-Za-z\-]+ [A-Z]{1,3}(, [A-Z][A-Za-z\-]+ [A-Z]{1,3})*,? (and [A-Z][A-Za-z\-]+ [A-Z]{1,3} )?\(\d{4}\) .*MycoAsia", re.S)
+    body = re.sub(r"<p>(.*?)</p>", lambda m: "" if FRONTP.match(plain(m.group(1))) or in_abstract(m.group(1)) else m.group(0), body)
+    # a paragraph cut by front-page items that were removed above
+    body = re.sub(r"([a-z,])</p><p>(?=[a-z(])", r"\1 ", body)
     used = set()
 
     def hid(m):
