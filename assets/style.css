@@ -196,6 +196,24 @@ nav#nav button svg{width:12px;height:12px}
 .art-title{font-size:clamp(24px,2.5vw,34px);line-height:1.22;margin:0 0 18px;max-width:900px;font-weight:500;letter-spacing:-.02em}
 .art-authors{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;font-size:17px;color:var(--ink)}
 .art-authors li:not(:last-child):after{content:",";margin-right:6px}
+.art-authors sup{font-size:.62em;margin-left:1px}
+.orcid-link{display:inline-flex;margin-left:4px;vertical-align:-2px}
+.orcid{width:15px;height:15px;display:block}
+.art-affs{margin:-4px 0 16px;font-size:14px}
+.art-affs summary{cursor:pointer;width:max-content;font-weight:500}
+.art-affs ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;max-width:900px}
+.art-affs sup{margin-right:3px}
+.article-top .art-affs{color:#c9d8ee}
+.article-top .art-affs summary{color:#a9c6ea}
+.article-top .art-affs summary:hover{color:#fff}
+.kw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 0;font-family:var(--sans);font-size:14px}
+.kw span{font-weight:600;color:var(--ink-2);margin-right:4px}
+.kw a{padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink-2);text-decoration:none}
+.kw a:hover{border-color:var(--forest-2);color:var(--forest-2)}
+.art-body h2 .count{font:500 15px var(--sans);color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.refs{margin:0;padding:0 0 0 1.4em;font:15px/1.55 var(--sans);color:var(--ink-2);display:grid;gap:8px;overflow-wrap:anywhere}
+.refs li::marker{color:var(--ink-3);font-size:13px}
+.refs a{color:var(--link)}
 .art-journal{margin:0 0 6px;font-size:14.5px;font-weight:500;letter-spacing:.02em}
 .article-top .art-journal{color:#c9d8ee}
 .art-doi{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 24px;font-size:15px}

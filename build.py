@@ -8,7 +8,7 @@ serve at the extension-less URL without any redirect.
     python build.py            # build into ./site
     python tools/serve.py      # preview at http://localhost:8000
 """
-import html, json, os, re, shutil, sys, datetime
+import html, json, os, re, shutil, sys, datetime, urllib.parse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "site")
@@ -46,6 +46,15 @@ def load():
                         problems.append("%s %s: unbalanced <%s>" % (a["id"], k, t))
     if problems:
         sys.exit("Fix data/articles.json first:\n  " + "\n  ".join(problems))
+    xp = os.path.join(DATA, "article_extras.json")
+    extras = json.load(open(xp, encoding="utf-8")) if os.path.exists(xp) else {}
+    for a in arts:  # keywords, affiliations, ORCID iDs and references taken from the published PDFs
+        x = extras.get(a["id"], {})
+        a["keywords"] = x.get("keywords", [])
+        a["affiliations"] = x.get("affiliations", [])
+        a["author_affs"] = x.get("author_affs", [[] for _ in a["authors"]])
+        a["orcids"] = x.get("orcids", [None] * len(a["authors"]))
+        a["references"] = x.get("references", [])
     pages = {}
     for f in os.listdir(os.path.join(DATA, "pages")):
         pages[f[:-5]] = open(os.path.join(DATA, "pages", f), encoding="utf-8").read()
@@ -359,6 +368,21 @@ def build_home(arts, pages):
     return body, head
 
 
+ORCID_SVG = ('<svg class="orcid" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#A6CE39"/>'
+             '<path fill="#fff" d="M8.3 17.3H6.9V7.4h1.4v9.9zM7.6 6.3a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zM10.3 7.4h3.8c3.6 0 5.2 2.6 5.2 4.9 0 2.6-2 4.9-5.2 4.9h-3.8V7.4zm1.4 8.6h2.3c3.2 0 3.9-2.4 3.9-3.7 0-2.1-1.3-3.7-4-3.7h-2.2V16z"/></svg>')
+
+
+def ref_html(r):
+    """Escape a reference and turn its DOI or web address into a link."""
+    t = esc(r)
+    def link(m):
+        u = m.group(0).rstrip(".,;)")
+        tail = m.group(0)[len(u):]
+        href = u if u.startswith("http") else "https://doi.org/" + re.sub(r"^(doi:\s*|DOI:\s*)", "", u)
+        return '<a href="%s" rel="noopener">%s</a>%s' % (href, u, tail)
+    return re.sub(r"https?://\S+|(?:doi:\s*|DOI:\s*)?\b10\.\d{4,9}/\S+", link, t)
+
+
 def build_article(a, prev, nxt, related):
     url = "%s/%s" % (BASE, a["id"])
     abstract = "".join("<p>%s</p>" % p for p in a["abstract"])
@@ -366,7 +390,14 @@ def build_article(a, prev, nxt, related):
     pub = a.get("published", "")
     # Google Scholar / Highwire tags
     meta = ['<meta name="citation_title" content="%s">' % esc(plain(a["title"]))]
-    meta += ['<meta name="citation_author" content="%s">' % esc(n) for n in a["authors"]]
+    for n, nums, orc in zip(a["authors"], a["author_affs"], a["orcids"]):
+        meta.append('<meta name="citation_author" content="%s">' % esc(n))
+        meta += ['<meta name="citation_author_institution" content="%s">' % esc(a["affiliations"][k - 1]) for k in nums]
+        if orc:
+            meta.append('<meta name="citation_author_orcid" content="https://orcid.org/%s">' % orc)
+    if a["keywords"]:
+        meta.append('<meta name="citation_keywords" content="%s">' % esc("; ".join(a["keywords"])))
+    meta += ['<meta name="citation_reference" content="%s">' % esc(r) for r in a["references"]]
     meta += ['<meta name="citation_publication_date" content="%s">' % pub.replace("-", "/"),
              '<meta name="citation_online_date" content="%s">' % pub.replace("-", "/"),
              '<meta name="citation_journal_title" content="MycoAsia">',
@@ -382,7 +413,11 @@ def build_article(a, prev, nxt, related):
              '<meta property="og:type" content="article">',
              '<meta property="article:published_time" content="%s">' % pub]
     ld = {"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": plain(a["title"])[:250],
-          "name": plain(a["title"]), "author": [{"@type": "Person", "name": n} for n in a["authors"]],
+          "name": plain(a["title"]), "author": [dict({"@type": "Person", "name": n},
+              **({"affiliation": [{"@type": "Organization", "name": a["affiliations"][k - 1]} for k in nums]} if nums else {}),
+              **({"sameAs": "https://orcid.org/" + orc} if orc else {}))
+              for n, nums, orc in zip(a["authors"], a["author_affs"], a["orcids"])],
+          "keywords": ", ".join(a["keywords"]),
           "datePublished": pub, "identifier": "https://doi.org/" + a["doi"], "sameAs": "https://doi.org/" + a["doi"],
           "url": url, "isAccessibleForFree": True, "license": "https://creativecommons.org/licenses/by/4.0/",
           "abstract": plain(" ".join(a["abstract"])),
@@ -410,13 +445,25 @@ def build_article(a, prev, nxt, related):
         pn += ('<a class="pn-prev" href="/%s"><span>← Newer</span>%s</a>' % (prev["id"], prev["title"])) if prev else "<span></span>"
         pn += ('<a class="pn-next" href="/%s"><span>Older →</span>%s</a>' % (nxt["id"], nxt["title"])) if nxt else "<span></span>"
         pn += "</nav>"
-    authors_html = "".join('<li>%s</li>' % esc(n) for n in a["authors"])
+    multi = len(a["affiliations"]) > 1
+    authors_html = "".join('<li>%s%s%s</li>' % (
+        esc(n), ('<sup>%s</sup>' % ",".join(str(k) for k in nums)) if multi and nums else "",
+        ('<a class="orcid-link" href="https://orcid.org/%s" rel="noopener" title="ORCID iD %s" aria-label="ORCID iD of %s">%s</a>' % (orc, orc, esc(n), ORCID_SVG)) if orc else "")
+        for n, nums, orc in zip(a["authors"], a["author_affs"], a["orcids"]))
+    affs_html = ""
+    if a["affiliations"]:
+        items = "".join('<li>%s%s</li>' % (('<sup>%d</sup>' % (k + 1)) if multi else "", esc(t)) for k, t in enumerate(a["affiliations"]))
+        affs_html = '<details class="art-affs"><summary>Affiliation%s</summary><ol>%s</ol></details>' % ("s" if multi else "", items)
+    kw_html = ('<p class="kw"><span>Keywords</span>%s</p>' % "".join('<a href="/articles?q=%s">%s</a>' % (urllib.parse.quote(k), esc(k)) for k in a["keywords"])) if a["keywords"] else ""
+    refs_html = ('<section id="references"><h2>References <span class="count">%d</span></h2><ol class="refs">%s</ol></section>' % (
+        len(a["references"]), "".join("<li>%s</li>" % ref_html(r) for r in a["references"]))) if a["references"] else ""
     body = f"""
 <div class="article-top"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/articles">Articles</a><span>/</span><a href="/articles#y{a['year']}">{a['year']}</a></nav>
   <div class="art-kicker"><span class="tag tag-oa">{OA_LOGO}Open access</span><span>MycoAsia {a['year']}/{a['number']:02d}</span><span class="dot">·</span><span>Published {nice_date(pub, True)}</span></div>
   <h1 class="art-title">{a['title']}</h1>
   <ul class="art-authors">{authors_html}</ul>
+  {affs_html}
   <p class="art-journal">MycoAsia · e-ISSN {ISSN} · {a['year']}</p>
   <p class="art-doi"><a href="https://doi.org/{a['doi']}">https://doi.org/{a['doi']}</a><button class="copy" type="button" data-copy="https://doi.org/{a['doi']}">Copy DOI</button></p>
   <div class="art-actions">
@@ -427,12 +474,13 @@ def build_article(a, prev, nxt, related):
 </div></div>
 <div class="wrap article-grid">
   <article class="art-body">
-    <section id="abstract"><h2>Abstract</h2>{abstract}</section>
+    <section id="abstract"><h2>Abstract</h2>{abstract}{kw_html}</section>
     {'<section id="summary" class="pls"><h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12v9H8l-4 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Plain language summary</h2>' + pls + '</section>' if pls else ''}
     <section id="cite"><h2>How to cite</h2>
       <div class="cite-box"><p id="cite-text">{a['citation_as_published']}</p>
       <div class="cite-tools"><button class="copy" type="button" data-copy-el="cite-text">Copy citation</button><button type="button" class="dl" data-fmt="bib">BibTeX</button><button type="button" class="dl" data-fmt="ris">RIS (EndNote, Zotero, Mendeley)</button></div></div>
     </section>
+    {refs_html}
     <section id="licence"><h2>Licence</h2>
       <p class="licence"><a href="https://creativecommons.org/licenses/by/4.0/" class="cc" aria-label="CC BY 4.0"><svg viewBox="0 0 88 31" aria-hidden="true"><rect width="88" height="31" rx="3" fill="currentColor"/><text x="44" y="21" font-size="13" font-family="Inter,Arial" font-weight="600" text-anchor="middle" fill="var(--paper)">CC BY 4.0</text></svg></a><span>© The Author(s) {a['year']}. This is an open-access article distributed under the terms of the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International Licence (CC BY 4.0)</a>, which permits unrestricted use, distribution and reproduction in any medium, provided the original work is properly cited.</span></p>
     </section>
@@ -444,7 +492,7 @@ def build_article(a, prev, nxt, related):
     </div>
     <div class="side-card"><h3>Article history</h3><ol class="timeline">{timeline}</ol></div>
     {'<div class="side-card"><h3>Peer review</h3><dl class="peer">' + peer + '</dl><p class="small">MycoAsia names handling editors and reviewers to recognise their work. <a href="/about-mycoasia/editorial-processes">How review works</a></p></div>' if peer else ''}
-    <div class="side-card"><h3>On this page</h3><ul class="toc"><li><a href="#abstract">Abstract</a></li>{'<li><a href="#summary">Plain language summary</a></li>' if pls else ''}<li><a href="#cite">How to cite</a></li><li><a href="#licence">Licence</a></li></ul></div>
+    <div class="side-card"><h3>On this page</h3><ul class="toc"><li><a href="#abstract">Abstract</a></li>{'<li><a href="#summary">Plain language summary</a></li>' if pls else ''}<li><a href="#cite">How to cite</a></li>{'<li><a href="#references">References</a></li>' if refs_html else ''}<li><a href="#licence">Licence</a></li></ul></div>
     {'<div class="side-card"><h3>More from MycoAsia</h3><ul class="related">' + rel + '</ul></div>' if rel else ''}
   </aside>
 </div>
@@ -462,7 +510,7 @@ def build_archive(arts):
     for y in years:
         items = []
         for a in [x for x in arts if x["year"] == y]:
-            hay = (plain(a["title"]) + " " + " ".join(a["authors"]) + " " + a["doi"] + " " + plain(" ".join(a["abstract"]))).lower()
+            hay = (plain(a["title"]) + " " + " ".join(a["authors"]) + " " + a["doi"] + " " + plain(" ".join(a["abstract"])) + " " + " ".join(a.get("keywords", []))).lower()
             items.append(f"""<li class="arch-item" data-year="{y}" data-hay="{esc(hay)}">
   <div class="arch-no">{OA_LOGO}<span>{a['year']}/{a['number']:02d}</span></div>
   <div class="arch-main"><h3><a href="/{a['id']}">{a['title']}</a></h3>
@@ -673,6 +721,7 @@ def main():
         sm.append("<url><loc>%s%s</loc><lastmod>%s</lastmod></url>" % (BASE, u, lastmod.get(u, today)))
     sm.append("</urlset>")
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm))
+    shutil.copy(os.path.join(ROOT, "assets", "favicon.ico"), os.path.join(OUT, "favicon.ico"))  # browsers ask for /favicon.ico
     open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % BASE)
 
     items = []

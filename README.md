@@ -34,6 +34,11 @@ Copy the first entry in `data/articles.json`, change `id` (e.g. `202605`), `numb
 then build. The page appears at `/202605`, on the home page, in the archive, sitemap and RSS feed.
 Register the DOI at Crossref (manually, as now) with resource URL `https://www.mycoasia.org/202605`.
 
+Optionally add the same id to `data/article_extras.json` with `keywords`, `affiliations` (list),
+`author_affs` (one list of affiliation numbers per author, e.g. `[[1], [1, 2]]`), `orcids` (one iD or
+`null` per author) and `references` (one string per reference). The existing 42 entries were taken
+from the published PDFs on 2026-12-02. Articles without an entry simply show none of these.
+
 ## What each article page gives readers and indexers
 
 - Google Scholar `citation_*` meta tags and schema.org `ScholarlyArticle` JSON-LD (better indexing).
