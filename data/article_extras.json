@@ -173,8 +173,8 @@
   "keywords": [
    "antifungal agents",
    "ethnomedicine",
-   "Candida albicans",
-   "Aspergillus brasiliensis",
+   "<i>Candida albicans</i>",
+   "<i>Aspergillus brasiliensis</i>",
    "MIC",
    "MFC"
   ],
@@ -238,7 +238,7 @@
  "202601": {
   "keywords": [
    "Biodiversity",
-   "Echinatae",
+   "<i>Echinatae</i>",
    "new record",
    "phylogeny",
    "taxonomy"
@@ -290,11 +290,11 @@
  },
  "202510": {
   "keywords": [
-   "Candida tropicalis",
+   "<i>Candida tropicalis</i>",
    "Lipase",
    "Manglicolous yeasts",
    "Molecular identification",
-   "Rhizophora"
+   "<i>Rhizophora</i>"
   ],
   "affiliations": [
    "Department of Biosciences, MES College, Marampally, Kerala 683103, India",
@@ -1302,8 +1302,8 @@
  "202404": {
   "keywords": [
    "burs",
-   "Castanopsis",
-   "Castanea",
+   "<i>Castanopsis</i>",
+   "<i>Castanea</i>",
    "ecology",
    "slime molds"
   ],
@@ -1578,7 +1578,7 @@
    "Ceylon",
    "Diagnosis",
    "Fungi",
-   "Histoplasma capsulatum",
+   "<i>Histoplasma capsulatum</i>",
    "Histoplasmin",
    "Mycosis"
   ],
@@ -1755,10 +1755,10 @@
  },
  "202209": {
   "keywords": [
-   "Ascomycota",
+   "<i>Ascomycota</i>",
    "Phylogeny",
    "Taxonomy",
-   "Xylariales"
+   "<i>Xylariales</i>"
   ],
   "affiliations": [
    "The Department of Pharmacognosy (The State Key Laboratory of Functions and Applications of Medicinal Plants, The High Efficacy Application of Natural Medicinal Resources Engineering Center of Guizhou Province, The Key Laboratory of Optimal Utilization of Natural Medicine Resources), School of Pharmaceutical Sciences, Guizhou Medical University, University Town, Guian New District, Guizhou 550025, People’s Republic of China",
@@ -1861,7 +1861,7 @@
    "multi-gene",
    "phylogeny",
    "taxonomy",
-   "Xylariaceae"
+   "<i>Xylariaceae</i>"
   ],
   "affiliations": [
    "State Key Laboratory of Functions and Applications of Medicinal Plants, Guizhou Medical University, Guiyang 550004, P. R. China",
@@ -2044,7 +2044,7 @@
  },
  "202206": {
   "keywords": [
-   "Bacillus subtilis QST strain 713",
+   "<i>Bacillus subtilis</i> QST strain 713",
    "brown rot",
    "dragon fruit",
    "fruit disease",
@@ -3033,12 +3033,12 @@
  },
  "202101": {
   "keywords": [
-   "Basidiomycota",
+   "<i>Basidiomycota</i>",
    "checklist",
    "diversity",
    "India",
    "smut fungi",
-   "Ustilaginales"
+   "<i>Ustilaginales</i>"
   ],
   "affiliations": [
    "School of Agriculture, Abhilashi University, Mandi, Himachal Pradesh, 175028, India",
@@ -3462,9 +3462,9 @@
  },
  "202004": {
   "keywords": [
-   "Lecanicillium",
-   "Peroneutypa",
-   "Pisum sativum",
+   "<i>Lecanicillium</i>",
+   "<i>Peroneutypa</i>",
+   "<i>Pisum sativum</i>",
    "plant growth-promoter",
    "solid-state fermentation"
   ],

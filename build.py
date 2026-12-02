@@ -50,7 +50,8 @@ def load():
     extras = json.load(open(xp, encoding="utf-8")) if os.path.exists(xp) else {}
     for a in arts:  # keywords, affiliations, ORCID iDs and references taken from the published PDFs
         x = extras.get(a["id"], {})
-        a["keywords"] = x.get("keywords", [])
+        a["keywords_html"] = x.get("keywords", [])  # may hold <i> for names printed in italics
+        a["keywords"] = [re.sub(r"<[^>]+>", "", k) for k in a["keywords_html"]]
         a["affiliations"] = x.get("affiliations", [])
         a["author_affs"] = x.get("author_affs", [[] for _ in a["authors"]])
         a["orcids"] = x.get("orcids", [None] * len(a["authors"]))
@@ -457,7 +458,7 @@ def build_article(a, prev, nxt, related):
     if a["affiliations"]:
         items = "".join('<li>%s%s</li>' % (('<sup>%d</sup>' % (k + 1)) if multi else "", esc(t)) for k, t in enumerate(a["affiliations"]))
         affs_html = '<details class="art-affs"><summary>Affiliation%s</summary><ol>%s</ol></details>' % ("s" if multi else "", items)
-    kw_html = ('<p class="kw"><span>Keywords</span>%s</p>' % "".join('<a href="/articles?q=%s">%s</a>' % (urllib.parse.quote(k), esc(k)) for k in a["keywords"])) if a["keywords"] else ""
+    kw_html = ('<p class="kw"><span>Keywords</span>%s</p>' % "".join('<a href="/articles?q=%s">%s</a>' % (urllib.parse.quote(k), re.sub(r"&lt;(/?)i&gt;", r"<\1i>", esc(kh))) for k, kh in zip(a["keywords"], a["keywords_html"]))) if a["keywords"] else ""
     ft_toc = "".join('<li><a href="#%s">%s</a></li>' % (i, t) for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', a["fulltext"]))
     ft_html = ('<section id="fulltext" class="fulltext"><h2>Full text</h2>%s</section>' % a["fulltext"]) if a["fulltext"] else ""
     refs_html = ('<section id="references"><h2>References <span class="count">%d</span></h2><ol class="refs">%s</ol></section>' % (
