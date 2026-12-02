@@ -37,11 +37,17 @@ def pdf_text(pdf):
             if i in edge and re.fullmatch(r"\s*\d{1,3}\s*", line):
                 continue  # page number
             if REFHEAD.match(line):
-                return "\n".join(out)
+                out.append("\x00REFS")  # cut at the LAST such heading: tables can have a "References" column
+                continue
             if RUNNING.search(line):
                 continue
             out.append(line)
-    return "\n".join(out)
+    t = "\n".join(out)
+    if "\x00REFS" not in t:
+        return t
+    body, rest = t[:t.rfind("\x00REFS")], t[t.rfind("\x00REFS"):]
+    m = re.search(r"(?m)^\s*(Table|Fig\.?|Figure)\s*S?\d+", rest)  # tables/figures placed after the reference list
+    return body + ("\n" + rest[m.start():] if m else "")
 
 def html_text(aid):
     s = open(os.path.join(ROOT, "data", "fulltext", aid + ".html"), encoding="utf-8").read()
