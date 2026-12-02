@@ -3,6 +3,10 @@
 Use this for older articles whose final Word file is lost (with the Word file, use tools/fulltext.py).
 
     python tools/pdf_fulltext.py 202503 "C:/path/Mycoasia202503.pdf"
+    python tools/pdf_fulltext.py 202004 "C:/path/MycoAsia202004.pdf" --supp "C:/path/MycoAsia202004Supplementary.pdf"
+
+--supp (repeatable) adds a "Supplementary material" section with the figures of a supplementary PDF
+(one per page, captioned "Figure S1 ..." / "Table S1 ...").
 
 Needs: pip install pymupdf pillow
 
@@ -397,7 +401,7 @@ def page_areas(D, pno):
     return areas, tables, ink
 
 
-def main(art_id, pdf):
+def main(art_id, pdf, supp=None):
     if not re.fullmatch(r"\d{6}", art_id):
         sys.exit("The article id looks like 202503")
     img_dir = os.path.join(ROOT, "assets", "fulltext", art_id)
@@ -794,6 +798,44 @@ def main(art_id, pdf):
             i += "-x"
         used.add(i)
         return '<%s id="ft-%s">%s</%s>' % (m.group(1), i, m.group(2), m.group(1))
+    # supplementary PDFs: each "Figure S1 ..." / "Table S1 ..." caption with the pictures on its page
+    supp_html = []
+    SUPCAP = re.compile(r"^((?:Supplementary\s+)?(?:Fig(?:ure)?s?\.?|Table)\s*S?\d+[A-Za-z]?\.?)\s*(.*)$", re.S)
+    for spdf in supp or []:
+        sdoc = pymupdf.open(spdf)
+        for page in sdoc:
+            blocks = [b for b in page.get_text("dict")["blocks"] if b["type"] == 0]
+            cap = None
+            for b in blocks:
+                t = "\n".join("".join(s["text"] for s in l["spans"]).strip() for l in b["lines"]).strip()
+                t = re.sub(r"(?<=\w-)\n", "", t).replace("\n", " ")
+                m = SUPCAP.match(t)
+                if m and re.search(r"S\d", m.group(1)):
+                    cap = (b["bbox"], m.group(1).strip(), re.sub(r"\s+", " ", m.group(2)).strip())
+                    break
+            boxes = [im["bbox"] for im in page.get_image_info() if im["bbox"][3] - im["bbox"][1] > 20]
+            boxes += [tuple(r) for r in page.cluster_drawings() if r.height > 20 and r.width > 40]
+            if not boxes:
+                continue
+            r = pymupdf.Rect(boxes[0])
+            for b in boxes[1:]:
+                r |= pymupdf.Rect(b)
+            r = (r + (-4, -4, 4, 4)) & page.rect
+            count[0] += 1
+            pix = page.get_pixmap(dpi=DPI, clip=r)
+            im = Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB")
+            if im.width > MAX_W:
+                im = im.resize((MAX_W, round(im.height * MAX_W / im.width)), Image.LANCZOS)
+            name = "fig-%d.webp" % count[0]
+            im.save(os.path.join(img_dir, name), "WEBP", quality=86, method=6)
+            label, text = (cap[1], cap[2]) if cap else ("", "")
+            alt = html.escape(("%s %s" % (label, text)).strip()[:200] or "Supplementary figure", quote=True)
+            img = '<img loading="lazy" alt="%s" src="/assets/fulltext/%s/%s" width="%d" height="%d" style="max-width:%dpx;margin:0 auto" />' % (
+                alt, art_id, name, im.width, im.height, round(r.width * 1.5))
+            figcap = "<figcaption><strong>%s</strong> %s</figcaption>" % (html.escape(label), html.escape(text)) if cap else ""
+            supp_html.append('<figure class="%s">%s%s</figure>' % ("ft-table" if label.startswith("Table") else "ft-fig", img, figcap))
+    if supp_html:
+        body += "<h2>Supplementary material</h2>" + "".join(supp_html)
     body = re.sub(r"<(h[234])>(.*?)</\1>", hid, body)
     # remove pictures cut out but not kept (front matter / references)
     kept = set(re.findall(r'/assets/fulltext/%s/(fig-\d+\.webp)' % art_id, body))
@@ -808,6 +850,12 @@ def main(art_id, pdf):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    args = sys.argv[1:]
+    supp = []
+    while "--supp" in args:
+        i = args.index("--supp")
+        supp.append(args[i + 1])
+        del args[i:i + 2]
+    if len(args) != 2:
         sys.exit(__doc__)
-    main(sys.argv[1], sys.argv[2])
+    main(args[0], args[1], supp)
