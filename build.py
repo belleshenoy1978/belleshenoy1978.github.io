@@ -92,7 +92,7 @@ def nav_html(active):
     return "".join(items)
 
 
-HOME_TITLE = "MycoAsia – Journal of Modern Mycology | Diamond Open Access"
+HOME_TITLE = "MycoAsia (e-ISSN " + ISSN + ") – Journal of Modern Mycology"
 HOME_DESC = ("MycoAsia (e-ISSN 2582-7278) is a peer-reviewed, diamond open-access journal of modern mycology: "
              "fungal diversity, taxonomy, phylogeny, ecology and metabolites, with a focus on Asia. Free to publish and free to read.")
 SAME_AS = ["https://portal.issn.org/resource/ISSN/" + ISSN, "https://www.facebook.com/mycoasia/",
@@ -123,7 +123,7 @@ def asset_ver(name):
 
 def page(path, title, body, active=None, desc="", head_extra="", canonical=None, body_class="", noindex=False):
     canonical = canonical or (BASE + (path if path != "/" else "/"))
-    full_title = HOME_TITLE if title == "MycoAsia" else title + " | MycoAsia"
+    full_title = HOME_TITLE if title == "MycoAsia" else title + " | MycoAsia (e-ISSN " + ISSN + ")"
     desc = snippet(desc or HOME_DESC, 300)
     og_type = "" if "og:type" in head_extra else '<meta property="og:type" content="website">\n'
     robots = '<meta name="robots" content="noindex">\n' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large">\n'
@@ -417,6 +417,7 @@ def build_article(a, prev, nxt, related):
   <div class="art-kicker"><span class="tag tag-oa">{OA_LOGO}Open access</span><span>MycoAsia {a['year']}/{a['number']:02d}</span><span class="dot">·</span><span>Published {nice_date(pub, True)}</span></div>
   <h1 class="art-title">{a['title']}</h1>
   <ul class="art-authors">{authors_html}</ul>
+  <p class="art-journal">MycoAsia · e-ISSN {ISSN} · {a['year']}</p>
   <p class="art-doi"><a href="https://doi.org/{a['doi']}">https://doi.org/{a['doi']}</a><button class="copy" type="button" data-copy="https://doi.org/{a['doi']}">Copy DOI</button></p>
   <div class="art-actions">
     <a class="btn btn-primary" href="{esc(a['pdf_url'])}" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Download PDF</a>
