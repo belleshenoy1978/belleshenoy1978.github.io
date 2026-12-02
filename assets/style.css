@@ -38,7 +38,7 @@ nav#nav>ul>li>a,nav#nav>ul>li>button{white-space:nowrap}
 .site-head{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .site-head .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
-.brand .mark{width:62px;height:62px;flex:none;border-radius:50%;background:#fff;display:block}
+.brand .mark{width:52px;height:52px;flex:none;border-radius:50%;background:#fff;display:block}
 .brand-text{display:flex;flex-direction:column;line-height:1.1}
 .brand-name{font-family:var(--display);font-size:25px;font-weight:600;letter-spacing:-.02em}
 .brand-sub{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-top:3px}
@@ -303,6 +303,7 @@ mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;bo
 .site-foot h2,.site-foot h3{font:600 12.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin:6px 0 14px}
 .site-foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
 .brand-foot{color:#fff}
+.brand-foot .mark{width:62px;height:62px}
 .brand-foot .brand-sub{color:#a3b6d1}
 .foot-note{margin:14px 0 0;max-width:34ch}
 .social{display:flex;gap:10px;margin-top:18px}
@@ -357,7 +358,7 @@ mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;bo
   .wrap{padding:0 16px}
   .hide-s{display:none}
   .site-head .wrap{min-height:64px}
-  .brand .mark{width:44px;height:44px}
+  .brand .mark{width:38px;height:38px}
   .brand-name{font-size:21px}
   .brand-sub{font-size:10px}
   .hero-grid{padding-top:48px;padding-bottom:56px}
