@@ -160,7 +160,7 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
 <body class="{body_class}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
-  <a class="brand" href="/" aria-label="MycoAsia home">{LOGO_SVG}<span class="brand-text"><span class="brand-name">MycoAsia</span><span class="brand-sub">Journal of Modern Mycology</span><span class="brand-issn">e-ISSN: {ISSN}</span></span></a>
+  <a class="brand" href="/" aria-label="MycoAsia home">{LOGO_SVG}<span class="brand-text"><span class="brand-name">MycoAsia</span><span class="brand-sub">Journal of Modern Mycology</span></span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span><span class="sr">Menu</span></button>
   <nav id="nav" aria-label="Main"><ul>{nav_html(active)}</ul>
     <form class="nav-search" action="/articles" role="search"><input name="q" type="search" placeholder="Search articles" aria-label="Search articles"></form>
@@ -276,6 +276,7 @@ def build_home(arts, pages):
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <h1>MycoAsia – Journal of Modern Mycology</h1>
+      <p class="hero-issn"><a href="https://portal.issn.org/resource/ISSN/{ISSN}">e-ISSN: {ISSN}</a></p>
       <p class="lede">MycoAsia publishes rigorous, peer-reviewed research on fungal diversity, taxonomy, phylogeny, ecology and metabolites. No fees to publish. No barriers to read. Every paper comes with a plain-language summary.</p>
       <div class="cta-row"><a class="btn btn-primary" href="{SUBMIT}">Submit a manuscript</a><a class="btn btn-ghost" href="/articles">Browse all articles</a></div>
     </div>
