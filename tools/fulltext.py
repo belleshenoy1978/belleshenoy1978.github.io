@@ -32,6 +32,8 @@ p[style-name='MA TableNote'] => p.tabnote:fresh
 p[style-name='MA Equation'] => p.eq:fresh
 p[style-name='MA Image'] => p.img:fresh
 p[style-name='MA References'] => p.ref:fresh
+p[style-name='MA Taxon'] => p.taxon:fresh
+p[style-name='MA Detail'] => p.detail:fresh
 p[style-name='MA TableText'] => p:fresh
 p[style-name='MA TableHead'] => p:fresh
 p[style-name='MA Title'] => p.front:fresh

@@ -219,6 +219,8 @@ nav#nav button svg{width:12px;height:12px}
 .fulltext h3{font-size:20px;margin:30px 0 10px}
 .fulltext h4{font:600 16px var(--sans);margin:24px 0 8px;color:var(--ink-2)}
 .fulltext p.eq{text-align:center;font-style:italic;margin:16px 0}
+.fulltext p.taxon{font:600 19px/1.45 var(--serif);margin:28px 0 10px;color:var(--forest)}
+.fulltext p.detail{font:15.5px/1.55 var(--sans);color:var(--ink-2);margin:0 0 6px;padding-left:14px;border-left:3px solid color-mix(in srgb,var(--sky) 45%,transparent)}
 .ft-fig,.ft-table{margin:28px 0;padding:0}
 .ft-fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
 .ft-fig figcaption,.ft-table figcaption{font:14.5px/1.55 var(--sans);color:var(--ink-2);margin:10px 0 0}
