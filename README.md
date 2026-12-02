@@ -36,8 +36,13 @@ Register the DOI at Crossref (manually, as now) with resource URL `https://www.m
 
 Optionally add the same id to `data/article_extras.json` with `keywords`, `affiliations` (list),
 `author_affs` (one list of affiliation numbers per author, e.g. `[[1], [1, 2]]`), `orcids` (one iD or
-`null` per author) and `references` (one string per reference). The existing 42 entries were taken
-from the published PDFs on 2026-12-02. Articles without an entry simply show none of these.
+`null` per author) and `references` (one string per reference; `<i>…</i>` marks text printed in italics,
+and keywords may hold `<i>` too). The existing 42 entries were taken from the published PDFs on 2026-12-02
+and checked against them character by character, italics included. Articles without an entry simply show none of these.
+
+Everything on an article page follows the PDF exactly, typos included: title, author names as printed,
+affiliations, dates, editor, reviewers, abstract, keywords, references, and `citation_as_published`
+(the PDF's own citation line, in whatever style that issue used).
 
 Full text (new articles): run `python tools/fulltext.py 202605 "path/to/MycoAsia_2026-05_online.docx"`
 on the final Word file in the MycoAsia template (needs `python -m pip install mammoth pillow`). It writes

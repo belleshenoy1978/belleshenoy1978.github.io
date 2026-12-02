@@ -378,13 +378,13 @@ ORCID_SVG = ('<svg class="orcid" viewBox="0 0 24 24" aria-hidden="true"><circle 
 
 def ref_html(r):
     """Escape a reference and turn its DOI or web address into a link."""
-    t = esc(r)
+    t = re.sub(r"&lt;(/?)i&gt;", r"<\1i>", esc(r))  # references keep the PDF's italics
     def link(m):
         u = m.group(0).rstrip(".,;)")
         tail = m.group(0)[len(u):]
         href = u if u.startswith("http") else "https://doi.org/" + re.sub(r"^(doi:\s*|DOI:\s*)", "", u)
         return '<a href="%s" rel="noopener">%s</a>%s' % (href, u, tail)
-    return re.sub(r"https?://\S+|(?:doi:\s*|DOI:\s*)?\b10\.\d{4,9}/\S+", link, t)
+    return re.sub(r"https?://[^\s<]+|(?:doi:\s*|DOI:\s*)?\b10\.\d{4,9}/[^\s<]+", link, t)
 
 
 def build_article(a, prev, nxt, related):
@@ -401,7 +401,7 @@ def build_article(a, prev, nxt, related):
             meta.append('<meta name="citation_author_orcid" content="https://orcid.org/%s">' % orc)
     if a["keywords"]:
         meta.append('<meta name="citation_keywords" content="%s">' % esc("; ".join(a["keywords"])))
-    meta += ['<meta name="citation_reference" content="%s">' % esc(r) for r in a["references"]]
+    meta += ['<meta name="citation_reference" content="%s">' % esc(re.sub(r"</?i>", "", r)) for r in a["references"]]
     meta += ['<meta name="citation_publication_date" content="%s">' % pub.replace("-", "/"),
              '<meta name="citation_online_date" content="%s">' % pub.replace("-", "/"),
              '<meta name="citation_journal_title" content="MycoAsia">',
