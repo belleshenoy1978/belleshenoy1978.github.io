@@ -32,7 +32,7 @@ i,em{font-style:italic}
 .top-submit:hover{background:var(--crimson-dk)}
 .top-submit span{transition:transform .15s}
 .top-submit:hover span{transform:translateX(2px)}
-.nav-submit{padding:9px 16px;font-size:14.5px;white-space:nowrap;text-decoration:none}
+.nav-submit{padding:6px 13px;font-size:13.5px;white-space:nowrap;text-decoration:none}
 .brand{flex:none}
 nav#nav>ul>li>a,nav#nav>ul>li>button{white-space:nowrap}
 .site-head{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
@@ -347,7 +347,7 @@ mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;bo
   .sub{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;padding:0 0 8px 12px;display:none;background:none}
   .has-sub.open .sub{display:block}
   .nav-search{display:block}
-  .nav-submit{margin-top:18px;justify-content:center;padding:14px 18px;font-size:16px}
+  .nav-submit{margin-top:18px;justify-content:center;padding:11px 16px;font-size:15px}
   .nav-search input,.nav-search input:focus{width:100%;padding:14px 14px 14px 38px;font-size:16px}
   body.nav-open .menu-btn span:nth-child(1){transform:translateY(6px) rotate(45deg)}
   body.nav-open .menu-btn span:nth-child(2){opacity:0}
