@@ -40,6 +40,8 @@ Optionally add the same id to `data/article_extras.json` with `keywords`, `affil
 from the published PDFs on 2026-12-02. Articles without an entry simply show none of these.
 
 Full text (new articles): run `python tools/fulltext.py 202605 "path/to/MycoAsia_2026-05_online.docx"`
+
+Without the Word file (older articles): `python tools/pdf_fulltext.py 202503 "path/to/Mycoasia202503.pdf"` reads the published PDF (needs pymupdf + pillow). Figures and most tables become pictures cut from the page; check the result before publishing. 2025-01 has one hand fix after running it: the table header "Sl. No." / "Species".
 on the final Word file in the MycoAsia template (needs `python -m pip install mammoth pillow`). It writes
 `data/fulltext/202605.html` and the figures (resized, WebP) to `assets/fulltext/202605/`; the article page
 then shows a "Full text" section and a "Read full text" button. Check the page before pushing.
