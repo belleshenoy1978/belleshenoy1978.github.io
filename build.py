@@ -164,7 +164,7 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span><span class="sr">Menu</span></button>
   <nav id="nav" aria-label="Main"><ul>{nav_html(active)}</ul>
     <form class="nav-search" action="/articles" role="search"><input name="q" type="search" placeholder="Search articles" aria-label="Search articles"></form>
-    <a class="top-submit nav-submit" href="{SUBMIT}">Submit a manuscript <span aria-hidden="true">→</span></a>
+    <a class="top-submit nav-submit" href="{SUBMIT}">Submit</a>
   </nav>
 </div></header>
 <main id="main">
