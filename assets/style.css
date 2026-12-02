@@ -214,6 +214,25 @@ nav#nav button svg{width:12px;height:12px}
 .refs{margin:0;padding:0 0 0 1.4em;font:15px/1.55 var(--sans);color:var(--ink-2);display:grid;gap:8px;overflow-wrap:anywhere}
 .refs li::marker{color:var(--ink-3);font-size:13px}
 .refs a{color:var(--link)}
+.fulltext h2{font-size:24px;margin:40px 0 12px}
+.fulltext>h2:first-child{font-size:26px;margin-top:0}
+.fulltext h3{font-size:20px;margin:30px 0 10px}
+.fulltext h4{font:600 16px var(--sans);margin:24px 0 8px;color:var(--ink-2)}
+.fulltext p.eq{text-align:center;font-style:italic;margin:16px 0}
+.ft-fig,.ft-table{margin:28px 0;padding:0}
+.ft-fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.ft-fig figcaption,.ft-table figcaption{font:14.5px/1.55 var(--sans);color:var(--ink-2);margin:10px 0 0}
+.ft-table figcaption{margin:0 0 10px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+.tbl-wrap table{border-collapse:collapse;width:max-content;min-width:100%;font:13.5px/1.4 var(--sans)}
+.tbl-wrap th,.tbl-wrap td{max-width:240px;overflow-wrap:normal}
+.tbl-wrap th,.tbl-wrap td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl-wrap th{background:var(--paper-2);font-weight:600}
+.tbl-wrap td p,.tbl-wrap th p{margin:0}
+.ft-table .tabnote{font:13px/1.5 var(--sans);color:var(--ink-3);margin:8px 0 0}
+.toc ul{list-style:none;margin:4px 0 4px 12px;padding:0;font-size:13.5px}
+.art-body{min-width:0}
+.fulltext{overflow-wrap:break-word}
 .art-journal{margin:0 0 6px;font-size:14.5px;font-weight:500;letter-spacing:.02em}
 .article-top .art-journal{color:#c9d8ee}
 .art-doi{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 24px;font-size:15px}

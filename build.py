@@ -55,6 +55,8 @@ def load():
         a["author_affs"] = x.get("author_affs", [[] for _ in a["authors"]])
         a["orcids"] = x.get("orcids", [None] * len(a["authors"]))
         a["references"] = x.get("references", [])
+        ft = os.path.join(DATA, "fulltext", a["id"] + ".html")  # made by tools/fulltext.py from the final Word file
+        a["fulltext"] = open(ft, encoding="utf-8").read() if os.path.exists(ft) else ""
     pages = {}
     for f in os.listdir(os.path.join(DATA, "pages")):
         pages[f[:-5]] = open(os.path.join(DATA, "pages", f), encoding="utf-8").read()
@@ -455,6 +457,8 @@ def build_article(a, prev, nxt, related):
         items = "".join('<li>%s%s</li>' % (('<sup>%d</sup>' % (k + 1)) if multi else "", esc(t)) for k, t in enumerate(a["affiliations"]))
         affs_html = '<details class="art-affs"><summary>Affiliation%s</summary><ol>%s</ol></details>' % ("s" if multi else "", items)
     kw_html = ('<p class="kw"><span>Keywords</span>%s</p>' % "".join('<a href="/articles?q=%s">%s</a>' % (urllib.parse.quote(k), esc(k)) for k in a["keywords"])) if a["keywords"] else ""
+    ft_toc = "".join('<li><a href="#%s">%s</a></li>' % (i, t) for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', a["fulltext"]))
+    ft_html = ('<section id="fulltext" class="fulltext"><h2>Full text</h2>%s</section>' % a["fulltext"]) if a["fulltext"] else ""
     refs_html = ('<section id="references"><h2>References <span class="count">%d</span></h2><ol class="refs">%s</ol></section>' % (
         len(a["references"]), "".join("<li>%s</li>" % ref_html(r) for r in a["references"]))) if a["references"] else ""
     body = f"""
@@ -468,6 +472,7 @@ def build_article(a, prev, nxt, related):
   <p class="art-doi"><a href="https://doi.org/{a['doi']}">https://doi.org/{a['doi']}</a><button class="copy" type="button" data-copy="https://doi.org/{a['doi']}">Copy DOI</button></p>
   <div class="art-actions">
     <a class="btn btn-primary" href="{esc(a['pdf_url'])}" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Download PDF</a>
+    {'<a class="btn btn-ghost" href="#fulltext">Read full text</a>' if a["fulltext"] else ''}
     <a class="btn btn-ghost" href="#cite">Cite</a>
     <button class="btn btn-ghost share" type="button" data-title="{esc(plain(a['title']))}" data-url="{url}">Share</button>
   </div>
@@ -480,6 +485,7 @@ def build_article(a, prev, nxt, related):
       <div class="cite-box"><p id="cite-text">{a['citation_as_published']}</p>
       <div class="cite-tools"><button class="copy" type="button" data-copy-el="cite-text">Copy citation</button><button type="button" class="dl" data-fmt="bib">BibTeX</button><button type="button" class="dl" data-fmt="ris">RIS (EndNote, Zotero, Mendeley)</button></div></div>
     </section>
+    {ft_html}
     {refs_html}
     <section id="licence"><h2>Licence</h2>
       <p class="licence"><a href="https://creativecommons.org/licenses/by/4.0/" class="cc" aria-label="CC BY 4.0"><svg viewBox="0 0 88 31" aria-hidden="true"><rect width="88" height="31" rx="3" fill="currentColor"/><text x="44" y="21" font-size="13" font-family="Inter,Arial" font-weight="600" text-anchor="middle" fill="var(--paper)">CC BY 4.0</text></svg></a><span>© The Author(s) {a['year']}. This is an open-access article distributed under the terms of the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International Licence (CC BY 4.0)</a>, which permits unrestricted use, distribution and reproduction in any medium, provided the original work is properly cited.</span></p>
@@ -492,7 +498,7 @@ def build_article(a, prev, nxt, related):
     </div>
     <div class="side-card"><h3>Article history</h3><ol class="timeline">{timeline}</ol></div>
     {'<div class="side-card"><h3>Peer review</h3><dl class="peer">' + peer + '</dl><p class="small">MycoAsia names handling editors and reviewers to recognise their work. <a href="/about-mycoasia/editorial-processes">How review works</a></p></div>' if peer else ''}
-    <div class="side-card"><h3>On this page</h3><ul class="toc"><li><a href="#abstract">Abstract</a></li>{'<li><a href="#summary">Plain language summary</a></li>' if pls else ''}<li><a href="#cite">How to cite</a></li>{'<li><a href="#references">References</a></li>' if refs_html else ''}<li><a href="#licence">Licence</a></li></ul></div>
+    <div class="side-card"><h3>On this page</h3><ul class="toc"><li><a href="#abstract">Abstract</a></li>{'<li><a href="#summary">Plain language summary</a></li>' if pls else ''}{('<li><a href="#fulltext">Full text</a><ul>' + ft_toc + '</ul></li>') if ft_toc else ''}<li><a href="#cite">How to cite</a></li>{'<li><a href="#references">References</a></li>' if refs_html else ''}<li><a href="#licence">Licence</a></li></ul></div>
     {'<div class="side-card"><h3>More from MycoAsia</h3><ul class="related">' + rel + '</ul></div>' if rel else ''}
   </aside>
 </div>

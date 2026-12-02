@@ -39,6 +39,11 @@ Optionally add the same id to `data/article_extras.json` with `keywords`, `affil
 `null` per author) and `references` (one string per reference). The existing 42 entries were taken
 from the published PDFs on 2026-12-02. Articles without an entry simply show none of these.
 
+Full text (new articles): run `python tools/fulltext.py 202605 "path/to/MycoAsia_2026-05_online.docx"`
+on the final Word file in the MycoAsia template (needs `python -m pip install mammoth pillow`). It writes
+`data/fulltext/202605.html` and the figures (resized, WebP) to `assets/fulltext/202605/`; the article page
+then shows a "Full text" section and a "Read full text" button. Check the page before pushing.
+
 ## What each article page gives readers and indexers
 
 - Google Scholar `citation_*` meta tags and schema.org `ScholarlyArticle` JSON-LD (better indexing).
