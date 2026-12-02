@@ -160,7 +160,8 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
 <body class="{body_class}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap">
-  <span class="tb-right"><a class="tb-issn" href="https://portal.issn.org/resource/ISSN/{ISSN}">e-ISSN: {ISSN}</a><a class="top-submit" href="{SUBMIT}">Submit a manuscript <span aria-hidden="true">→</span></a></span>
+  <span class="tb-left"><a class="tb-site" href="https://www.mycoasia.org/">www.mycoasia.org</a><span class="tb-sep">,</span> <a class="tb-issn" href="https://portal.issn.org/resource/ISSN/{ISSN}">e-ISSN: {ISSN}</a></span>
+  <span class="tb-right"><a class="top-submit" href="{SUBMIT}"><span>Submit<span class="tb-long"> a manuscript</span></span> <span aria-hidden="true">→</span></a></span>
 </div></div>
 <header class="site-head"><div class="wrap">
   <a class="brand" href="/" aria-label="MycoAsia home">{LOGO_SVG}<span class="brand-text"><span class="brand-name">MycoAsia</span><span class="brand-sub">Journal of Modern Mycology</span></span></a>
