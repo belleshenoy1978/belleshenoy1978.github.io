@@ -21,7 +21,7 @@
     if (mb) mb.setAttribute("aria-expanded", open ? "true" : "false");
   }
   if (mb) mb.addEventListener("click", function () { setNav(!document.body.classList.contains("nav-open")); });
-  window.addEventListener("resize", function () { if (window.innerWidth > 860) setNav(false); else placeNav(); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 1100) setNav(false); else placeNav(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setNav(false); });
   $$("#nav a").forEach(function (a) { a.addEventListener("click", function () { setNav(false); }); });
   $$(".has-sub > button").forEach(function (b) {
@@ -31,7 +31,7 @@
     });
   });
   document.addEventListener("click", function (e) {
-    $$(".has-sub.open").forEach(function (li) { if (!li.contains(e.target) && window.innerWidth > 860) li.classList.remove("open"); });
+    $$(".has-sub.open").forEach(function (li) { if (!li.contains(e.target) && window.innerWidth > 1100) li.classList.remove("open"); });
   });
 
   // copy buttons
