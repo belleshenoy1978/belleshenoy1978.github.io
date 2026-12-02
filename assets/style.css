@@ -238,6 +238,10 @@ math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math}
 .tbl-wrap th,.tbl-wrap td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .tbl-wrap th{background:var(--paper-2);font-weight:600}
 .tbl-wrap td p,.tbl-wrap th p{margin:0}
+.tbl-wrap table:has(tr>:nth-child(7)){font-size:12.5px}
+.tbl-wrap table:has(tr>:nth-child(7)) :is(th,td){padding:6px 7px;min-width:4.2em}
+.tbl-wrap table:has(tr>:nth-child(10)){font-size:12px}
+.tbl-wrap table:has(tr>:nth-child(10)) :is(th,td){padding:5px 6px;min-width:3.2em}
 .ft-table .tabnote{font:13px/1.5 var(--sans);color:var(--ink-3);margin:8px 0 0}
 .toc ul{list-style:none;margin:4px 0 4px 12px;padding:0;font-size:13.5px}
 .art-body{min-width:0}
