@@ -35,6 +35,10 @@ i,em{font-style:italic}
 .nav-submit{padding:6px 13px;font-size:13.5px;white-space:nowrap;text-decoration:none}
 .brand{flex:none}
 nav#nav>ul>li>a,nav#nav>ul>li>button{white-space:nowrap}
+.site-alert{background:#fff4cc;color:#4a3800;border-bottom:1px solid #f0d77a;font:500 14px/1.45 var(--sans);text-align:center}
+.site-alert .wrap{padding-top:8px;padding-bottom:8px}
+.site-alert a{color:#4a3800;text-decoration:underline;font-weight:600}
+@media print{.site-alert{display:none}}
 .site-head{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .site-head .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
