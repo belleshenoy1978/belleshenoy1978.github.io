@@ -223,6 +223,8 @@ nav#nav button svg{width:12px;height:12px}
 .fulltext p.detail{font:15.5px/1.55 var(--sans);color:var(--ink-2);margin:0 0 6px;padding-left:14px;border-left:3px solid color-mix(in srgb,var(--sky) 45%,transparent)}
 .ft-fig,.ft-table{margin:28px 0;padding:0}
 .ft-fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.ft-fig.multi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ft-fig.multi figcaption{grid-column:1/-1}
 .ft-fig figcaption,.ft-table figcaption{font:14.5px/1.55 var(--sans);color:var(--ink-2);margin:10px 0 0}
 .ft-table figcaption{margin:0 0 10px}
 .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
