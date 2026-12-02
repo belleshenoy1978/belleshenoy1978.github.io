@@ -227,9 +227,10 @@ nav#nav button svg{width:12px;height:12px}
 .ft-fig.multi figcaption{grid-column:1/-1}
 .ft-fig figcaption,.ft-table figcaption{font:14.5px/1.55 var(--sans);color:var(--ink-2);margin:10px 0 0}
 .ft-table figcaption{margin:0 0 10px}
-.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
-.tbl-wrap table{border-collapse:collapse;width:max-content;min-width:100%;font:13.5px/1.4 var(--sans)}
-.tbl-wrap th,.tbl-wrap td{max-width:240px;overflow-wrap:normal}
+.tbl-wrap{overflow:auto;max-height:85vh;border:1px solid var(--line);border-radius:8px}
+.tbl-wrap thead th{position:sticky;top:0;z-index:1}
+.tbl-wrap table{border-collapse:collapse;width:100%;font:13.5px/1.4 var(--sans)}
+.tbl-wrap th,.tbl-wrap td{min-width:5.5em;overflow-wrap:normal}
 .tbl-wrap th,.tbl-wrap td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .tbl-wrap th{background:var(--paper-2);font-weight:600}
 .tbl-wrap td p,.tbl-wrap th p{margin:0}

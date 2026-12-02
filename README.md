@@ -46,6 +46,8 @@ then shows a "Full text" section and a "Read full text" button. Check the page b
 
 Without the Word file (older articles): `python tools/pdf_fulltext.py 202503 "path/to/Mycoasia202503.pdf"` reads the published PDF (needs pymupdf + pillow). Figures and most tables become pictures cut from the page; check the result before publishing. 2025-01 has one hand fix after running it: the table header "Sl. No." / "Species". Articles 2019-01 to 2024-05 and 2025-01/03/04 come from the PDFs; it handles two-column pages (2024). The 2025 PDF ones were made with an older version of the tool; re-running it changes them slightly.
 
+Tables: every table in the full texts is now a real HTML table, not a picture (December 2026). `python tools/pdf_tables.py <pdf> <first_page> <last_page> [--top Y] [--bottom Y]` turns a ruled PDF table into `<table>` markup to paste inside `<figure class="ft-table">…<div class="tbl-wrap">…</div></figure>`; for tables without ruling lines add `--cols x1,x2,…` (column left edges in PDF points), `--rowstart REGEX` and `--cont REGEX`. Always compare the result with the PDF before publishing. Re-running `pdf_fulltext.py` on an older article would bring the table pictures back, so don't.
+
 ## What each article page gives readers and indexers
 
 - Google Scholar `citation_*` meta tags and schema.org `ScholarlyArticle` JSON-LD (better indexing).
