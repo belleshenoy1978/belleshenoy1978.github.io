@@ -168,7 +168,7 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
 <meta property="og:image:alt" content="MycoAsia – Journal of Modern Mycology">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@mycoasia">
-<meta name="theme-color" content="#0f2c52">
+<meta name="theme-color" content="#1f3d2b">
 <link rel="icon" href="/assets/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="MycoAsia: latest articles" href="/feed.xml">
