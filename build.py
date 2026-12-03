@@ -232,6 +232,7 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
   <div class="wrap foot-base">
     <span>© {year} MycoAsia. Articles are published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span>
     <span>Indexed in DOAJ · ROAD · Google Scholar · OpenAlex · SUDOC · DOIs via Crossref</span>
+    <a class="to-top" href="#main">Back to top <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
 <script src="/assets/site.js?v={asset_ver("site.js")}" defer></script>
@@ -265,7 +266,7 @@ def summary_snippet(a, n=230):
 
 
 def feature_card(a):
-    return f"""<article class="feature-card">
+    return f"""<article class="feature-card" data-pub="{a.get('published','')}">
   <div class="feature-meta"><span class="new-pill">New</span><span class="feature-issue">MycoAsia {a['year']}/{a['number']:02d}</span><time datetime="{a.get('published','')}">{nice_date(a.get('published'))}</time></div>
   <h3><a href="/{a['id']}">{a['title']}</a></h3>
   <p class="feature-authors">{authors_short(a, 5)}</p>
@@ -275,7 +276,7 @@ def feature_card(a):
 
 
 def mini_card(a):
-    return f"""<article class="mini-card">
+    return f"""<article class="mini-card" data-pub="{a.get('published','')}">
   <div class="card-meta"><span class="card-tags">{OA_LOGO}<span class="tag">MycoAsia {a['year']}/{a['number']:02d}</span></span><time datetime="{a.get('published','')}">{nice_date(a.get('published'))}</time></div>
   <h3><a href="/{a['id']}">{a['title']}</a></h3>
   <p class="card-authors">{authors_short(a)}</p>
@@ -614,12 +615,12 @@ def build_archive(arts):
         items = []
         for a in [x for x in arts if x["year"] == y]:
             hay = (plain(a["title"]) + " " + " ".join(a["authors"]) + " " + a["doi"] + " " + plain(" ".join(a["abstract"])) + " " + " ".join(a.get("keywords", []))).lower()
-            items.append(f"""<li class="arch-item" data-year="{y}" data-hay="{esc(hay)}">
+            items.append(f"""<li class="arch-item" data-year="{y}" data-pub="{a.get('published','')}" data-hay="{esc(hay)}">
   <div class="arch-no">{OA_LOGO}<span>{a['year']}/{a['number']:02d}</span>{cite_badge(a)}</div>
   <div class="arch-main"><h3><a href="/{a['id']}">{a['title']}</a></h3>
   <p class="card-authors">{esc(', '.join(a['authors']))}</p>
   <p class="arch-links"><time datetime="{a.get('published','')}">Published {nice_date(a.get('published'))}</time><a href="https://doi.org/{a['doi']}">doi.org/{a['doi']}</a><a href="{esc(a['pdf_url'])}" rel="noopener">PDF</a></p></div></li>""")
-        groups.append('<section class="arch-year" id="y%d" data-year="%d"><h2>%d</h2><ol class="arch-list">%s</ol></section>' % (y, y, y, "".join(items)))
+        groups.append('<section class="arch-year" id="y%d" data-year="%d"><h2>%d <span class="yr-count">%d article%s</span></h2><ol class="arch-list">%s</ol></section>' % (y, y, y, len(items), "" if len(items) == 1 else "s", "".join(items)))
     total_cites = sum(len(a["cited_by"]) for a in arts)
     n_cited = sum(1 for a in arts if a["cited_by"])
     upd = next((a["cited_updated"] for a in arts if a.get("cited_updated")), "")
@@ -694,7 +695,7 @@ def build_board(frag):
             ws = [w for w in re.sub(r"^(Dr|Prof|Mr|Ms|Mrs)\.?\s+", "", nm).replace("(", "").split() if w[:1].isalpha()]
             initials = (ws[0][0] + (ws[-1][0] if len(ws) > 1 else "")).upper() if ws else ""
             link = ('<a href="%s" rel="noopener">%s</a>' % (m.group(1), esc(nm))) if m else esc(nm)
-            cards.append('<li class="person"><span class="avatar" aria-hidden="true">%s</span><div><p class="p-name">%s</p><p class="p-aff">%s</p></div></li>' % (initials, link, esc(aff)))
+            cards.append('<li class="person"><span class="avatar av%d" aria-hidden="true">%s</span><div><p class="p-name">%s</p><p class="p-aff">%s</p></div></li>' % (sum(map(ord, nm)) % 5, initials, link, esc(aff)))
         lead = ' lead' if g and (g.startswith("Editor-in-Chief") or g.startswith("Managing")) else ""
         out.append('<ul class="people%s">%s</ul>' % (lead, "".join(cards)))
     out.append("</div>")

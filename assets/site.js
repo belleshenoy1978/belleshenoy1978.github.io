@@ -142,4 +142,47 @@
     run();
     if (year) { var el = document.getElementById("y" + year); if (el) setTimeout(function(){ el.scrollIntoView(); }, 0); }
   }
+  // ---- polish: header shadow, reading progress, scroll reveal, new since last visit ----
+  var sh = $(".site-head");
+  var bar = null;
+  if ($(".art-body") || $(".prose")) { bar = document.createElement("div"); bar.className = "read-progress"; bar.setAttribute("aria-hidden", "true"); document.body.appendChild(bar); }
+  var onScroll = function () {
+    if (sh) sh.classList.toggle("scrolled", window.scrollY > 8);
+    if (bar) { var h = document.documentElement.scrollHeight - window.innerHeight; bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ")"; }
+  };
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && "IntersectionObserver" in window) {
+    var rvs = $$(".section-head, .feature-card, .mini-card, .why, .scope-grid > *, .lead-grid > *, .news, .person, .arch-year h2, .stats-grid > div");
+    document.documentElement.classList.add("js-reveal");
+    var rio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    rvs.forEach(function (el, i) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight) return;            // already on screen: never hide it
+      el.classList.add("rv"); el.style.transitionDelay = (i % 3) * 70 + "ms"; rio.observe(el);
+    });
+  }
+
+  try {
+    var since = sessionStorage.getItem("ma-since");
+    if (since === null) {
+      since = localStorage.getItem("ma-last-visit") || "";
+      sessionStorage.setItem("ma-since", since);
+      localStorage.setItem("ma-last-visit", new Date().toISOString().slice(0, 10));
+    }
+    if (since) {
+      var fresh = $$("[data-pub]").filter(function (el) { var d = el.getAttribute("data-pub"); return d && d > since; });
+      fresh.forEach(function (el) {
+        var pill = document.createElement("span"); pill.className = "since-pill"; pill.textContent = "New since your last visit";
+        var h3 = $("h3", el);
+        if (h3) h3.parentNode.insertBefore(pill, h3);
+      });
+      var lh = $(".latest-grid");
+      var n = $$(".arch-item").length ? 0 : fresh.length;
+      if (lh && n) { var p = document.createElement("p"); p.className = "since-note"; p.innerHTML = "Welcome back: <b>" + n + " new article" + (n > 1 ? "s" : "") + "</b> since your last visit."; lh.parentNode.insertBefore(p, lh); }
+    }
+  } catch (e) {}
 })();
