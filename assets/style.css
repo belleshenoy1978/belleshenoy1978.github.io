@@ -202,7 +202,7 @@ nav#nav button svg{width:12px;height:12px}
 .prose h3{font-size:21px;margin:32px 0 10px}
 .prose p{margin:0 0 1em}
 .prose p.lbl{padding-left:16px;border-left:3px solid color-mix(in srgb,var(--sky) 45%,transparent)}
-.prose p.lbl b{font-family:var(--sans);font-size:15.5px;font-weight:600;color:var(--forest-2);margin-right:4px}
+.prose p.lbl>b:first-child{font-family:var(--sans);font-size:15.5px;font-weight:600;color:var(--forest-2);margin-right:4px}
 .prose-toc{position:relative}
 .prose-toc .side-card{position:sticky;top:96px}
 
@@ -568,7 +568,7 @@ html{scrollbar-color:color-mix(in srgb,var(--sky) 45%,transparent) transparent}
 .prose h2:before{content:"";position:absolute;left:0;top:.42em;bottom:.12em;width:4px;border-radius:4px;background:linear-gradient(180deg,var(--accent),var(--sky))}
 .prose p.lbl{border-left:0;padding:14px 18px;background:color-mix(in srgb,var(--accent) 7%,var(--card));border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));border-radius:12px;transition:border-color .18s,transform .18s}
 .prose p.lbl:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line));transform:translateX(3px)}
-.prose p.lbl b{color:var(--accent);display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 3px}
+.prose p.lbl>b:first-child{color:var(--accent);display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 3px}
 .prose a{text-decoration-color:color-mix(in srgb,var(--accent) 55%,transparent);text-decoration-thickness:1.5px}
 .prose a:hover{color:var(--accent)}
 .side-card{transition:box-shadow .2s}
