@@ -1,6 +1,6 @@
 /* MycoAsia, www.mycoasia.org */
 :root{
-  --paper:#ffffff; --paper-2:#e2ebf7; --card:#ffffff; --ink:#0f2142; --ink-2:#2f3d57; --ink-3:#45526b;
+  --paper:#ffffff; --paper-2:#edf0f5; --card:#ffffff; --ink:#0f2142; --ink-2:#2f3d57; --ink-3:#45526b;
   --line:#bccbe0; --forest:#0f2c52; --forest-2:#163d70; --sky:#24538f; --amber:#d49a3a; --amber-deep:#8f5516;
   --link:#163d70; --focus:#d49a3a; --crimson:#0f6b66; --crimson-dk:#0b524e; --accent:#0f6b66; --shadow:0 1px 3px rgba(15,44,82,.10),0 10px 28px -12px rgba(15,44,82,.32);
   --serif:"Source Serif 4",Georgia,serif; --display:"Fraunces",Georgia,serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
