@@ -550,6 +550,15 @@ def build_article(a, prev, nxt, related):
     return body, head, desc
 
 
+def cite_badge(a):
+    """Citation count for the Articles list: a link to the article's Cited by section, or a muted 0."""
+    n = len(a["cited_by"])
+    label = "%d citation%s" % (n, "" if n == 1 else "s")
+    if n:
+        return '<a class="cite-badge" href="/%s#cited-by" title="Cited by %d (OpenAlex)">%s</a>' % (a["id"], n, label)
+    return '<span class="cite-badge zero" title="No citations found yet (OpenAlex)">%s</span>' % label
+
+
 def build_archive(arts):
     years = sorted({a["year"] for a in arts}, reverse=True)
     chips = '<button type="button" class="chip on" data-year="">All years</button>' + "".join(
@@ -560,10 +569,10 @@ def build_archive(arts):
         for a in [x for x in arts if x["year"] == y]:
             hay = (plain(a["title"]) + " " + " ".join(a["authors"]) + " " + a["doi"] + " " + plain(" ".join(a["abstract"])) + " " + " ".join(a.get("keywords", []))).lower()
             items.append(f"""<li class="arch-item" data-year="{y}" data-hay="{esc(hay)}">
-  <div class="arch-no">{OA_LOGO}<span>{a['year']}/{a['number']:02d}</span></div>
+  <div class="arch-no">{OA_LOGO}<span>{a['year']}/{a['number']:02d}</span>{cite_badge(a)}</div>
   <div class="arch-main"><h3><a href="/{a['id']}">{a['title']}</a></h3>
   <p class="card-authors">{esc(', '.join(a['authors']))}</p>
-  <p class="arch-links"><time datetime="{a.get('published','')}">Published {nice_date(a.get('published'))}</time><a href="https://doi.org/{a['doi']}">doi.org/{a['doi']}</a><a href="{esc(a['pdf_url'])}" rel="noopener">PDF</a>{('<a href="/%s#cited-by">Cited by %d</a>' % (a['id'], len(a['cited_by']))) if a['cited_by'] else ''}</p></div></li>""")
+  <p class="arch-links"><time datetime="{a.get('published','')}">Published {nice_date(a.get('published'))}</time><a href="https://doi.org/{a['doi']}">doi.org/{a['doi']}</a><a href="{esc(a['pdf_url'])}" rel="noopener">PDF</a></p></div></li>""")
         groups.append('<section class="arch-year" id="y%d" data-year="%d"><h2>%d</h2><ol class="arch-list">%s</ol></section>' % (y, y, y, "".join(items)))
     total_cites = sum(len(a["cited_by"]) for a in arts)
     n_cited = sum(1 for a in arts if a["cited_by"])
