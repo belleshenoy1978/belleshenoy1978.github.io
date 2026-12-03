@@ -290,6 +290,21 @@ def why_ico(k):
             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg></span>' % WHY_ICONS[k])
 
 
+def review_times(arts):
+    """Medians measured from data/articles.json, so the stated times follow the real record."""
+    import statistics
+    from datetime import date
+    d = lambda s: date.fromisoformat(s)
+    sa = [(d(a["accepted"]) - d(a["submitted"])).days for a in arts if a.get("submitted") and a.get("accepted")]
+    ap = [(d(a["published"]) - d(a["accepted"])).days for a in arts if a.get("accepted") and a.get("published")]
+    yrs = sorted(a["year"] for a in arts)
+    wk = round(statistics.median(sa) / 7)
+    pd = round(statistics.median(ap))
+    return ("For the %d articles published from %d to %d, the median time from submission to acceptance was "
+            "%d weeks, including the time authors spent on revisions, and the median time from acceptance to "
+            "online publication was %d day%s." % (len(sa), yrs[0], yrs[-1], wk, pd, "" if pd == 1 else "s"))
+
+
 # ---------------------------------------------------------------- pages
 def build_home(arts, pages):
     latest = arts[:3]
@@ -754,6 +769,8 @@ def main():
     }
     for slug, title in titles.items():
         frag = pages[slug.replace("/", "--")]
+        if "{{REVIEW_TIMES}}" in frag:
+            frag = frag.replace("{{REVIEW_TIMES}}", review_times(arts))
         if slug == "contact-us":
             frag = re.sub(r"^\s*<h2>Contact Us</h2>\s*<p>.*?</p>", "", frag, flags=re.S)
         trail = [("Home", "/")] + ([("About", "/about-mycoasia/journal-information")] if slug.startswith("about-mycoasia") and slug != "about-mycoasia/journal-information" else []) + [(title, "/" + slug)]
