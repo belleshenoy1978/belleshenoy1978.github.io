@@ -416,7 +416,7 @@ mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;bo
   body.nav-open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 }
 @media (max-width:640px){
-  .wrap{padding:0 16px}
+  .wrap{padding-left:16px;padding-right:16px}
   .hide-s{display:none}
   .site-head .wrap{min-height:64px}
   .brand .mark{width:38px;height:38px}
@@ -437,7 +437,11 @@ mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;bo
   .art-body,.prose{font-size:17px;line-height:1.6}
   .prevnext{grid-template-columns:1fr}
   .pn-next{text-align:left}
-  .foot-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr;gap:34px;padding-top:44px;padding-bottom:36px}
+  .site-foot ul{gap:12px}
+  .foot-base{flex-direction:column;gap:10px;padding-top:22px;padding-bottom:32px;line-height:1.6}
+  .prose-grid,.archive,.board{padding-top:28px;padding-bottom:56px}
+  .article-grid{padding-top:32px;padding-bottom:56px}
   .people{grid-template-columns:1fr}
   .licence{flex-direction:column}
 }
