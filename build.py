@@ -381,8 +381,8 @@ def build_home(arts, pages):
 </div></section>
 
 <section class="section"><div class="wrap">
-  <div class="section-head"><div><p class="eyebrow">Just published</p><h2>Latest articles</h2></div><a class="arrow-link" href="/articles">All {len(arts)} articles <span aria-hidden="true">→</span></a></div>
-  <div class="latest-grid">{feature_card(latest[0])}<div class="latest-side">{''.join(mini_card(a) for a in latest[1:])}</div></div>
+  <div class="section-head"><h2>Latest articles</h2><a class="arrow-link" href="/articles">All {len(arts)} articles <span aria-hidden="true">→</span></a></div>
+  <div class="card-grid">{''.join(mini_card(a) for a in latest)}</div>
 </div></section>
 
 <section class="section section-tint"><div class="wrap">
