@@ -484,3 +484,10 @@ mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;bo
 /* cited by */
 .art-kicker .cited-link{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .cited-src{color:var(--ink-3);margin-top:10px}
+.arch-cites{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:16px 0 22px;color:#d9e3f1;font-size:15px}
+.arch-cites .tot{font-weight:400}
+.arch-cites strong{font:600 30px/1 var(--display);color:#fff;margin-right:4px}
+.arch-cites span{padding-left:14px;border-left:1px solid rgba(255,255,255,.25)}
+.arch-cites .src{font-size:13px;color:#a9c6ea}
+.arch-cites .src a{color:#c9d8ee}
+@media (max-width:640px){.arch-cites{flex-direction:column;align-items:flex-start;gap:4px}.arch-cites span{padding-left:0;border-left:0}}

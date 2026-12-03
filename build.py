@@ -563,13 +563,20 @@ def build_archive(arts):
   <div class="arch-no">{OA_LOGO}<span>{a['year']}/{a['number']:02d}</span></div>
   <div class="arch-main"><h3><a href="/{a['id']}">{a['title']}</a></h3>
   <p class="card-authors">{esc(', '.join(a['authors']))}</p>
-  <p class="arch-links"><time datetime="{a.get('published','')}">Published {nice_date(a.get('published'))}</time><a href="https://doi.org/{a['doi']}">doi.org/{a['doi']}</a><a href="{esc(a['pdf_url'])}" rel="noopener">PDF</a></p></div></li>""")
+  <p class="arch-links"><time datetime="{a.get('published','')}">Published {nice_date(a.get('published'))}</time><a href="https://doi.org/{a['doi']}">doi.org/{a['doi']}</a><a href="{esc(a['pdf_url'])}" rel="noopener">PDF</a>{('<a href="/%s#cited-by">Cited by %d</a>' % (a['id'], len(a['cited_by']))) if a['cited_by'] else ''}</p></div></li>""")
         groups.append('<section class="arch-year" id="y%d" data-year="%d"><h2>%d</h2><ol class="arch-list">%s</ol></section>' % (y, y, y, "".join(items)))
+    total_cites = sum(len(a["cited_by"]) for a in arts)
+    n_cited = sum(1 for a in arts if a["cited_by"])
+    upd = next((a["cited_updated"] for a in arts if a.get("cited_updated")), "")
+    cites_html = ('<p class="arch-cites"><b class="tot"><strong>%d</strong> citations in total</b><span>%d of %d articles cited</span>'
+                  '<span class="src">Source: <a href="https://openalex.org" rel="noopener">OpenAlex</a>%s</span></p>' % (
+                      total_cites, n_cited, len(arts), ", updated " + nice_date(upd, True) if upd else "")) if total_cites else ""
     body = f"""
 <div class="page-head"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Articles</span></nav>
   <h1>Articles</h1>
   <p class="lede">All {len(arts)} articles published in MycoAsia since {years[-1]}. Every article is free to read and has a Crossref DOI.</p>
+  {cites_html}
   <div class="arch-tools">
     <label class="search-big"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="arch-q" type="search" placeholder="Search by title, author, species, keyword or DOI" aria-label="Search articles"></label>
     <div class="chips" role="group" aria-label="Filter by year">{chips}</div>
