@@ -637,3 +637,11 @@ html{scrollbar-color:color-mix(in srgb,var(--sky) 45%,transparent) transparent}
 @media (prefers-color-scheme:dark){.stats strong{background:linear-gradient(90deg,#8db4e3,#7fd1c7);-webkit-background-clip:text;background-clip:text}}
 @media (max-width:640px){.arch-item{margin:0 -10px;padding:18px 10px}.page-head,.article-top{background-size:480px auto,auto,auto,auto}}
 @media print{.read-progress{display:none}.page-head:after,.article-top:after{display:none}}
+
+/* home: editorial leadership, light version (2026-12-03) */
+.section-lead h2{margin:0 0 14px}
+.section-lead .lead-grid p{color:var(--ink-2)}
+.section-lead .index-box{background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,44,82,.07),0 10px 28px -16px rgba(15,44,82,.30);position:relative;overflow:hidden}
+.section-lead .index-box:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--sky))}
+.section-lead .index-list li{background:color-mix(in srgb,var(--sky) 7%,var(--card));border:1px solid var(--line);color:var(--forest-2);transition:border-color .18s,color .18s,transform .18s}
+.section-lead .index-list li:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}

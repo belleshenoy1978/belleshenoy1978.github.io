@@ -411,12 +411,12 @@ def build_home(arts, pages):
   </ul>
 </div></section>
 
-<section class="section section-dark"><div class="wrap lead-grid">
+<section class="section section-tint section-lead"><div class="wrap lead-grid">
   <div>
     <p class="eyebrow">Editorial leadership</p>
     <h2>Led by working mycologists</h2>
     <p>The journal is run by Editor-in-Chief <a href="https://scholar.google.com/citations?user=B3osF1IAAAAJ&amp;hl=en">Dr. Belle Damodara Shenoy</a> (CSIR-National Institute of Oceanography) with an international board of associate editors from more than a dozen countries.</p>
-    <a class="btn btn-light" href="/editorial-board">Meet the editorial board</a>
+    <a class="btn btn-primary" href="/editorial-board">Meet the editorial board</a>
   </div>
   <div class="index-box">
     <p class="eyebrow">Indexed &amp; registered in</p>
