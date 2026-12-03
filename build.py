@@ -255,6 +255,34 @@ def art_card(a, show_year=True, cls="card"):
 </article>"""
 
 
+def summary_snippet(a, n=230):
+    ps = a.get("plain_summary") or a.get("abstract") or []
+    t = re.sub(r"<[^>]+>", "", ps[0] if isinstance(ps, list) and ps else str(ps or ""))
+    t = " ".join(t.split())
+    if len(t) > n:
+        t = t[:n].rsplit(" ", 1)[0].rstrip(",;:.") + "…"
+    return esc(t)
+
+
+def feature_card(a):
+    return f"""<article class="feature-card">
+  <div class="feature-meta"><span class="new-pill">New</span><span class="feature-issue">MycoAsia {a['year']}/{a['number']:02d}</span><time datetime="{a.get('published','')}">{nice_date(a.get('published'))}</time></div>
+  <h3><a href="/{a['id']}">{a['title']}</a></h3>
+  <p class="feature-authors">{authors_short(a, 5)}</p>
+  <p class="feature-summary"><span>In brief</span>{summary_snippet(a)}</p>
+  <div class="feature-links"><span class="feature-read">Read the article <span aria-hidden="true">→</span></span><a href="{esc(a['pdf_url'])}" class="feature-pdf" rel="noopener">PDF</a><a href="https://doi.org/{a['doi']}" class="feature-doi">doi.org/{a['doi']}</a></div>
+</article>"""
+
+
+def mini_card(a):
+    return f"""<article class="mini-card">
+  <div class="card-meta"><span class="card-tags">{OA_LOGO}<span class="tag">MycoAsia {a['year']}/{a['number']:02d}</span></span><time datetime="{a.get('published','')}">{nice_date(a.get('published'))}</time></div>
+  <h3><a href="/{a['id']}">{a['title']}</a></h3>
+  <p class="card-authors">{authors_short(a)}</p>
+  <div class="card-links"><a href="https://doi.org/{a['doi']}" class="doi">doi.org/{a['doi']}</a><a href="{esc(a['pdf_url'])}" class="pdf-link" rel="noopener">PDF</a></div>
+</article>"""
+
+
 def hero_art():
     """Decorative 'underside of a mushroom cap': gills (lamellae and shorter lamellulae) radiating from the stipe."""
     import math
@@ -338,19 +366,19 @@ def build_home(arts, pages):
 </div></section>
 
 <section class="section"><div class="wrap">
-  <div class="section-head"><h2>Latest articles</h2><a class="arrow-link" href="/articles">All {len(arts)} articles <span aria-hidden="true">→</span></a></div>
-  <div class="card-grid">{''.join(art_card(a) for a in latest)}</div>
+  <div class="section-head"><div><p class="eyebrow">Just published</p><h2>Latest articles</h2></div><a class="arrow-link" href="/articles">All {len(arts)} articles <span aria-hidden="true">→</span></a></div>
+  <div class="latest-grid">{feature_card(latest[0])}<div class="latest-side">{''.join(mini_card(a) for a in latest[1:])}</div></div>
 </div></section>
 
 <section class="section section-tint"><div class="wrap">
-  <div class="section-head"><h2>Why publish with MycoAsia</h2></div>
+  <div class="section-head why-head"><div><p class="eyebrow">For authors</p><h2>Why publish with MycoAsia</h2></div><p class="why-intro">A journal run by mycologists, for mycologists: no fees, no paywalls, and careful editing from submission to DOI.</p></div>
   <div class="why-grid">
-    <div class="why">{why_ico('diamond')}<h3>Diamond open access</h3><p>No article processing charges and no subscriptions. Every article is free to publish and free to read.</p></div>
-    <div class="why">{why_ico('rights')}<h3>You keep your rights</h3><p>Authors keep full copyright. Articles are published under CC BY 4.0 and can be shared and reused freely.</p></div>
-    <div class="why">{why_ico('review')}<h3>Rigorous peer review</h3><p>Single-blind review by at least two independent experts, overseen by an international editorial board.</p></div>
-    <div class="why">{why_ico('continuous')}<h3>Continuous publication</h3><p>Papers go online the moment they are ready, with a Crossref DOI, so your work is citable straight away.</p></div>
-    <div class="why">{why_ico('summary')}<h3>Plain-language summaries</h3><p>Every paper carries a short summary written for students, journalists, educators and policymakers.</p></div>
-    <div class="why">{why_ico('discover')}<h3>Discoverable everywhere</h3><p>Indexed in DOAJ, ROAD, Google Scholar, OpenAlex and SUDOC, and linked into the scholarly record through Crossref.</p></div>
+    <div class="why"><span class="why-num" aria-hidden="true">01</span>{why_ico('diamond')}<h3>Diamond open access</h3><p>No article processing charges and no subscriptions. Every article is free to publish and free to read.</p></div>
+    <div class="why"><span class="why-num" aria-hidden="true">02</span>{why_ico('rights')}<h3>You keep your rights</h3><p>Authors keep full copyright. Articles are published under CC BY 4.0 and can be shared and reused freely.</p></div>
+    <div class="why"><span class="why-num" aria-hidden="true">03</span>{why_ico('review')}<h3>Rigorous peer review</h3><p>Single-blind review by at least two independent experts, overseen by an international editorial board.</p></div>
+    <div class="why"><span class="why-num" aria-hidden="true">04</span>{why_ico('continuous')}<h3>Continuous publication</h3><p>Papers go online the moment they are ready, with a Crossref DOI, so your work is citable straight away.</p></div>
+    <div class="why"><span class="why-num" aria-hidden="true">05</span>{why_ico('summary')}<h3>Plain-language summaries</h3><p>Every paper carries a short summary written for students, journalists, educators and policymakers.</p></div>
+    <div class="why"><span class="why-num" aria-hidden="true">06</span>{why_ico('discover')}<h3>Discoverable everywhere</h3><p>Indexed in DOAJ, ROAD, Google Scholar, OpenAlex and SUDOC, and linked into the scholarly record through Crossref.</p></div>
   </div>
 </div></section>
 
