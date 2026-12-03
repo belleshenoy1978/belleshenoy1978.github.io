@@ -647,11 +647,13 @@ html{scrollbar-color:color-mix(in srgb,var(--sky) 45%,transparent) transparent}
 .section-lead .index-list li:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
 
 /* official index logos (DOAJ: indexed-journal use allowed; Crossref: hosted member badge) */
-.index-logos{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;margin-bottom:10px}
+.index-logos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .ix-logo{display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;min-height:96px;transition:border-color .18s,transform .18s}
 .ix-logo:hover{border-color:var(--accent);transform:translateY(-2px)}
 .ix-logo img{display:block;max-width:100%;height:auto}
-.ix-logo:first-child img{width:190px}
+.ix-logo{min-height:88px;padding:12px 14px}
+.ix-logo img{max-height:44px;width:auto}
+.ix-badge img{max-height:none}
 .ix-badge img{width:78px;height:78px}
 .section-lead .index-list{grid-template-columns:repeat(4,1fr)}
 @media (max-width:640px){.section-lead .index-list{grid-template-columns:1fr 1fr}}
