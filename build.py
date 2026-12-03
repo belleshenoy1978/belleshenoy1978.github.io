@@ -420,7 +420,8 @@ def build_home(arts, pages):
   </div>
   <div class="index-box">
     <p class="eyebrow">Indexed &amp; registered in</p>
-    <ul class="index-list"><li>DOAJ</li><li>ROAD</li><li>Google Scholar</li><li>OpenAlex</li><li>SUDOC</li><li>Crossref</li></ul>
+    <div class="index-logos"><a class="ix-logo" href="https://doaj.org/toc/2582-7278" rel="noopener" title="MycoAsia in the Directory of Open Access Journals"><img src="/assets/logos/doaj.svg" width="185" height="40" alt="DOAJ: Directory of Open Access Journals"></a><a class="ix-logo ix-badge" href="https://www.crossref.org" rel="noopener" title="Crossref"><img src="https://assets.crossref.org/logo/member-badges/member-badge-member.svg" width="200" height="200" alt="Crossref Member Badge"></a></div>
+    <ul class="index-list"><li>ROAD</li><li>Google Scholar</li><li>OpenAlex</li><li>SUDOC</li></ul>
   </div>
 </div></section>
 
