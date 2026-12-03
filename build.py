@@ -258,11 +258,25 @@ def art_card(a, show_year=True, cls="card"):
 
 def summary_snippet(a, n=230):
     ps = a.get("plain_summary") or a.get("abstract") or []
-    t = re.sub(r"<[^>]+>", "", ps[0] if isinstance(ps, list) and ps else str(ps or ""))
-    t = " ".join(t.split())
-    if len(t) > n:
-        t = t[:n].rsplit(" ", 1)[0].rstrip(",;:.") + "…"
-    return esc(t)
+    raw = " ".join((ps[0] if isinstance(ps, list) and ps else str(ps or "")).split())
+    # keep <i>…</i> (species names), drop other tags; cut at n visible characters
+    out, used, open_i = [], 0, False
+    for tok in re.split(r"(</?i>|<[^>]+>)", raw):
+        if not tok:
+            continue
+        if tok in ("<i>", "</i>"):
+            open_i = tok == "<i>"
+            out.append(tok)
+            continue
+        if tok.startswith("<"):
+            continue
+        if used + len(tok) > n:
+            cut = tok[: n - used].rsplit(" ", 1)[0].rstrip(",;:.")
+            out.append(esc(cut) + ("</i>" if open_i else "") + "…")
+            return "".join(out)
+        out.append(esc(tok))
+        used += len(tok)
+    return "".join(out)
 
 
 def feature_card(a):
