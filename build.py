@@ -25,6 +25,16 @@ MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 MONTH = "January February March April May June July August September October November December".split()
 
 
+def cite_with_doi(a):
+    """The How-to-cite text, always ending with the DOI link (user rule, 3 Dec 2026)."""
+    c = a["citation_as_published"].rstrip()
+    if a["doi"].lower() in c.lower():
+        return c
+    if not c.endswith("."):
+        c += "."
+    return c + " https://doi.org/" + a["doi"]
+
+
 def nice_date(d, long=False):
     if not d:
         return ""
@@ -484,7 +494,7 @@ def build_article(a, prev, nxt, related):
     <section id="abstract"><h2>Abstract</h2>{abstract}{kw_html}</section>
     {'<section id="summary" class="pls"><h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12v9H8l-4 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Plain language summary</h2>' + pls + '</section>' if pls else ''}
     <section id="cite"><h2>How to cite</h2>
-      <div class="cite-box"><p id="cite-text">{a['citation_as_published']}</p>
+      <div class="cite-box"><p id="cite-text">{cite_with_doi(a)}</p>
       <div class="cite-tools"><button class="copy" type="button" data-copy-el="cite-text">Copy citation</button><button type="button" class="dl" data-fmt="bib">BibTeX</button><button type="button" class="dl" data-fmt="ris">RIS (EndNote, Zotero, Mendeley)</button></div></div>
     </section>
     {ft_html}
