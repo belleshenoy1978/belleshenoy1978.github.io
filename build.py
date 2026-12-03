@@ -148,6 +148,10 @@ def asset_ver(name):
     return hashlib.md5(open(os.path.join(ROOT, "assets", name), "rb").read()).hexdigest()[:8]
 
 
+BETA_ALERT = '''<div class="site-alert" role="note"><div class="wrap"><span class="alert-pill">Beta</span><span class="alert-text">We are testing full-text articles on this website. The published PDF remains the version of record.</span><a class="alert-link" href="/contact-us">Spotted an error? Let us know<span aria-hidden="true">&rarr;</span></a></div></div>
+'''
+
+
 def page(path, title, body, active=None, desc="", head_extra="", canonical=None, body_class="", noindex=False):
     canonical = canonical or (BASE + (path if path != "/" else "/"))
     full_title = HOME_TITLE if title == "MycoAsia" else title + " | MycoAsia (e-ISSN " + ISSN + ")"
@@ -186,8 +190,7 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
 </head>
 <body class="{body_class}">
 <a class="skip" href="#main">Skip to content</a>
-<div class="site-alert" role="note"><div class="wrap"><span class="alert-pill">Beta</span><span class="alert-text">We are testing full-text articles on this website. The published PDF remains the version of record.</span><a class="alert-link" href="/contact-us">Spotted an error? Let us know<span aria-hidden="true">&rarr;</span></a></div></div>
-<header class="site-head"><div class="wrap">
+{BETA_ALERT if body_class == "article" else ""}<header class="site-head"><div class="wrap">
   <a class="brand" href="/" aria-label="MycoAsia home">{LOGO_SVG}<span class="brand-text"><span class="brand-name">MycoAsia</span><span class="brand-sub">Journal of Modern Mycology</span></span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span><span class="sr">Menu</span></button>
   <nav id="nav" aria-label="Main"><ul>{nav_html(active)}</ul>
