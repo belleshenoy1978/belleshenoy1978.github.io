@@ -42,7 +42,13 @@ and checked against them character by character, italics included. Articles with
 
 Everything on an article page follows the PDF exactly, typos included: title, author names as printed,
 affiliations, dates, editor, reviewers, abstract, keywords, references, and `citation_as_published`
-(the PDF's own citation line, in whatever style that issue used).
+(the PDF's own citation line, in whatever style that issue used). One exception: "How to cite" always ends
+with the DOI link. `build.py` adds `https://doi.org/<doi>` when the PDF's citation line has none.
+
+Cited by: `python tools/fetch_cited_by.py` asks OpenAlex which works cite each article and writes
+`data/cited_by.json`. Each citing title is italicised for scientific names checked against GBIF, cached in
+`data/genus_cache.json`. If a fetch fails, the saved file is kept. Re-run it and push to refresh the
+"Cited by" sections (the build does not fetch by itself yet).
 
 Full text (new articles): run `python tools/fulltext.py 202605 "path/to/MycoAsia_2026-05_online.docx"`
 on the final Word file in the MycoAsia template (needs `python -m pip install mammoth pillow`). It writes

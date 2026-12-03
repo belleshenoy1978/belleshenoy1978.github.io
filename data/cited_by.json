@@ -1,0 +1,2373 @@
+{
+ "source": "OpenAlex",
+ "updated": "2026-12-03",
+ "articles": {
+  "202604": {
+   "openalex": "W7240030303",
+   "works": []
+  },
+  "202603": {
+   "openalex": "W7239797433",
+   "works": []
+  },
+  "202602": {
+   "openalex": "W7235165489",
+   "works": []
+  },
+  "202601": {
+   "openalex": "W7225083367",
+   "works": []
+  },
+  "202510": {
+   "openalex": "W7124469197",
+   "works": [
+    {
+     "title": "Diversity, Environmental Associations, and Co-Occurrence Networks of Mangrove Sediment Yeasts",
+     "authors": [
+      "Lila Kusuma Rahayu",
+      "Budi Warsito",
+      "Muhammad Danie Al Malik",
+      "Tri Retnaningsih Soeprobowati"
+     ],
+     "year": 2026,
+     "venue": "Applied Microbiology",
+     "doi": "10.3390/applmicrobiol6070080",
+     "url": "https://doi.org/10.3390/applmicrobiol6070080",
+     "title_html": "Diversity, Environmental Associations, and Co-Occurrence Networks of Mangrove Sediment Yeasts"
+    }
+   ]
+  },
+  "202509": {
+   "openalex": "W7124453589",
+   "works": []
+  },
+  "202508": {
+   "openalex": "W4416831666",
+   "works": []
+  },
+  "202507": {
+   "openalex": "W4415445383",
+   "works": []
+  },
+  "202506": {
+   "openalex": "W4414039159",
+   "works": []
+  },
+  "202505": {
+   "openalex": "W4414040874",
+   "works": []
+  },
+  "202504": {
+   "openalex": "W4410984875",
+   "works": [
+    {
+     "title": "Macrofungal diversity of Bhutan: A specimen-based assessment",
+     "authors": [
+      "Sabitra Pradhan",
+      "Michael B. Thomas"
+     ],
+     "year": 2026,
+     "venue": "",
+     "doi": "10.3897/arphapreprints.e200143",
+     "url": "https://doi.org/10.3897/arphapreprints.e200143",
+     "title_html": "Macrofungal diversity of Bhutan: A specimen-based assessment"
+    }
+   ]
+  },
+  "202503": {
+   "openalex": "W4410590459",
+   "works": [
+    {
+     "title": "The assessment of Pinus wallichiana sawdust as a basic medium for the cultivation of Pleurotus ostreatus",
+     "authors": [
+      "Dorji Dorji",
+      "Atsushi Kumata",
+      "Karma Thinley",
+      "Tshering Choki",
+      "Chencho Dukpa"
+     ],
+     "year": 2025,
+     "venue": "MycoAsia",
+     "doi": "10.59265/mycoasia.2025-07",
+     "url": "https://doi.org/10.59265/mycoasia.2025-07",
+     "title_html": "The assessment of <i>Pinus wallichiana</i> sawdust as a basic medium for the cultivation of <i>Pleurotus ostreatus</i>"
+    }
+   ]
+  },
+  "202502": {
+   "openalex": "W4408886503",
+   "works": []
+  },
+  "202501": {
+   "openalex": "W4407963210",
+   "works": [
+    {
+     "title": "A British mycologist in Sri Lanka: exploring a tropical frontier",
+     "authors": [
+      "Francisco Verenciano",
+      "Javier Marcos-Martínez"
+     ],
+     "year": 2026,
+     "venue": "Field Mycology",
+     "doi": "10.63482/76p89v46",
+     "url": "https://doi.org/10.63482/76p89v46",
+     "title_html": "A British mycologist in Sri Lanka: exploring a tropical frontier"
+    },
+    {
+     "title": "Ethnomycological study of edible and medicinal mushrooms in the Kandy District of Sri Lanka",
+     "authors": [
+      "Bhagya M. Premarathne",
+      "Samantha C. Karunarathna",
+      "H. M. S. P. Madawala",
+      "Siril Wijesundara",
+      "Nalin N. Wijayawardene",
+      "Aseni Navoda Ediriweera"
+     ],
+     "year": 2026,
+     "venue": "Studies in Fungi",
+     "doi": "10.48130/sif-0026-0018",
+     "url": "https://doi.org/10.48130/sif-0026-0018",
+     "title_html": "Ethnomycological study of edible and medicinal mushrooms in the Kandy District of Sri Lanka"
+    },
+    {
+     "title": "Pleurotus species: nutritional powerhouses and biotechnological assets in sustainable fungal research",
+     "authors": [
+      "Anupriya Chaudhary",
+      "Supriya Maurya",
+      "Saba Ehsan",
+      "Priyanka Yadav",
+      "Mohan Prasad Singh"
+     ],
+     "year": 2026,
+     "venue": "World Journal of Microbiology and Biotechnology",
+     "doi": "10.1007/s11274-026-04848-7",
+     "url": "https://doi.org/10.1007/s11274-026-04848-7",
+     "title_html": "<i>Pleurotus</i> species: nutritional powerhouses and biotechnological assets in sustainable fungal research"
+    },
+    {
+     "title": "Revealing Coprophilous Basidiomycetes in Sri Lanka: An Integrative Taxonomic Assessment of Dung‐Inhabiting Mushrooms",
+     "authors": [
+      "Nethmi M. Perera",
+      "Thivanka M. Peiris",
+      "Helani H. Munasinghe",
+      "Mayuri S. Munasinghe",
+      "Isuru Sakbo Uyangoda",
+      "Milan C. Samarakoon",
+      "Danushka Sandaruwan Tennakoon",
+      "Buddhika P. Dharmasena",
+      "Samantha C. Karunarathna",
+      "Kasun Madhusanka Thambugala"
+     ],
+     "year": 2026,
+     "venue": "New Zealand Journal of Botany",
+     "doi": "10.1002/nzb2.70141",
+     "url": "https://doi.org/10.1002/nzb2.70141",
+     "title_html": "Revealing Coprophilous Basidiomycetes in Sri Lanka: An Integrative Taxonomic Assessment of Dung‐Inhabiting Mushrooms"
+    },
+    {
+     "title": "Tropical wild edible mushrooms: integrating taxonomy, ethnomycology, conservation, and socio-economic perspectives",
+     "authors": [
+      "M. Vidvanee S. Indrakeerthi",
+      "R. M. C. Sena Ratnayake",
+      "D. A. D. Anupama Daranagama"
+     ],
+     "year": 2026,
+     "venue": "Studies in Fungi",
+     "doi": "10.48130/sif-0026-0036",
+     "url": "https://doi.org/10.48130/sif-0026-0036",
+     "title_html": "Tropical wild edible mushrooms: integrating taxonomy, ethnomycology, conservation, and socio-economic perspectives"
+    },
+    {
+     "title": "First report of the genus Trogia from Nepal and notes on the edibility of T. infundibuliformis",
+     "authors": [
+      "Sudeep Rai",
+      "Rijan Ojha",
+      "Kedar Prasad Luitel"
+     ],
+     "year": 2025,
+     "venue": "MycoAsia",
+     "doi": "10.59265/mycoasia.2025-09",
+     "url": "https://doi.org/10.59265/mycoasia.2025-09",
+     "title_html": "First report of the genus <i>Trogia</i> from Nepal and notes on the edibility of <i>T. infundibuliformis</i>"
+    },
+    {
+     "title": "Unraveling the mycosphere microbiome: bacterial diversity in Pleurotus cystidiosus substrates",
+     "authors": [
+      "Lakshitha Kumara",
+      "J.M.A. Ishara K. Jayamanna",
+      "Thushara Chathuranga Bamunuarachchige",
+      "Ajith I. Rathnayake",
+      "Gayan Abeysinghe"
+     ],
+     "year": 2025,
+     "venue": "Current Science",
+     "doi": "10.18520/cs/v129/i10/909-920",
+     "url": "https://doi.org/10.18520/cs/v129/i10/909-920",
+     "title_html": "Unraveling the mycosphere microbiome: bacterial diversity in <i>Pleurotus cystidiosus</i> substrates"
+    }
+   ]
+  },
+  "202405": {
+   "openalex": "W4405316899",
+   "works": []
+  },
+  "202404": {
+   "openalex": "W4405316885",
+   "works": []
+  },
+  "202403": {
+   "openalex": "W4400613874",
+   "works": [
+    {
+     "title": "Notes on the ecological distribution of the myxomycete Arcyria globosa",
+     "authors": [
+      "Steven Lee Stephenson",
+      "Adam W. Rollins",
+      "Thida Win Ko Ko",
+      "Randy G. Darrah"
+     ],
+     "year": 2024,
+     "venue": "MycoAsia",
+     "doi": "10.59265/mycoasia.2024-04",
+     "url": "https://doi.org/10.59265/mycoasia.2024-04",
+     "title_html": "Notes on the ecological distribution of the myxomycete <i>Arcyria globosa</i>"
+    }
+   ]
+  },
+  "202402": {
+   "openalex": "W4395668703",
+   "works": [
+    {
+     "title": "Diversity and compositional turnover of myxomycete communities across Antarctic and subantarctic islands",
+     "authors": [
+      "Jorge Renato Pinheiro Velloso",
+      "Steven Lee Stephenson",
+      "Laise de Holanda Cavalcanti",
+      "Italo Treviño-Zevallos",
+      "Jair Putzke",
+      "Carlos Ernesto Gonçalves Reynaud Schaefer"
+     ],
+     "year": 2026,
+     "venue": "Polar Biology",
+     "doi": "10.1007/s00300-026-03568-w",
+     "url": "https://doi.org/10.1007/s00300-026-03568-w",
+     "title_html": "Diversity and compositional turnover of myxomycete communities across Antarctic and subantarctic islands"
+    }
+   ]
+  },
+  "202401": {
+   "openalex": "W4393133370",
+   "works": [
+    {
+     "title": "Aquatic Mushrooms: Unraveling the Ecology, Evolution, and Biotechnology of Freshwater and Marine Macrofungi",
+     "authors": [
+      "Samantha C. Karunarathna",
+      "Saowaluck Tibpromma",
+      "Wenhua Lu",
+      "Hansika Perera",
+      "Brintha Karunarathna",
+      "DQ Dai",
+      "Garumuni Dilrukshi Nadeeshani Menike",
+      "Kalani Kanchana Hapuarachchi"
+     ],
+     "year": 2026,
+     "venue": "New Zealand Journal of Marine and Freshwater Research",
+     "doi": "10.1002/nzm2.70034",
+     "url": "https://doi.org/10.1002/nzm2.70034",
+     "title_html": "Aquatic Mushrooms: Unraveling the Ecology, Evolution, and Biotechnology of Freshwater and Marine Macrofungi"
+    },
+    {
+     "title": "Molecular characterization and identification of marine yeasts from coastal and offshore regions in the southeastern Arabian Sea",
+     "authors": [
+      "Vijaya Bhaskar Y",
+      "Sravani M",
+      "T. N. R. Srinivas",
+      "Anil Kumar P",
+      "V Bhumika",
+      "Belle Damodara Shenoy"
+     ],
+     "year": 2025,
+     "venue": "MycoAsia",
+     "doi": "10.59265/mycoasia.2025-02",
+     "url": "https://doi.org/10.59265/mycoasia.2025-02",
+     "title_html": "Molecular characterization and identification of marine yeasts from coastal and offshore regions in the southeastern Arabian Sea"
+    }
+   ]
+  },
+  "202302": {
+   "openalex": "W4382894660",
+   "works": [
+    {
+     "title": "A comprehensive review on nutritional medicinal and functional role of mushroom in food and health sciences",
+     "authors": [
+      "Sangeeta Kumari",
+      "Shalini Lal"
+     ],
+     "year": 2026,
+     "venue": "Journal of Pharmacognosy and Phytochemistry",
+     "doi": "10.22271/phyto.2026.v15.i3g.15961",
+     "url": "https://doi.org/10.22271/phyto.2026.v15.i3g.15961",
+     "title_html": "A comprehensive review on nutritional medicinal and functional role of mushroom in food and health sciences"
+    },
+    {
+     "title": "Unveiling the Hidden Star: Astraeus asiaticus in the Sal Forest of Chhattisgarh, India",
+     "authors": [
+      "Sushil Kumar Shahi"
+     ],
+     "year": 2024,
+     "venue": "Kavaka",
+     "doi": "10.36460/kavaka/60/3/2024/37-43",
+     "url": "http://doi.org/10.36460/kavaka/60/3/2024/37-43",
+     "title_html": "Unveiling the Hidden Star: <i>Astraeus asiaticus</i> in the Sal Forest of Chhattisgarh, India"
+    }
+   ]
+  },
+  "202301": {
+   "openalex": "W4381743719",
+   "works": [
+    {
+     "title": "Prevalence and risk factors associated with Enterobius vermicularis infection among 3 to 10-year-old children in the Halpathota Central Grama Niladari Division of Baddegama, Galle District, Sri Lanka",
+     "authors": [
+      "P. V. E. H. Goonawardhana",
+      "K. M. K. C. Gunaratne",
+      "G. Ghamshayeni",
+      "P. K. S. Geethika",
+      "K. D. A. Ranasinghe",
+      "M. H. Gunathilake",
+      "Sharmini Gunawardena"
+     ],
+     "year": 2026,
+     "venue": "Sri Lankan Journal of Infectious Diseases",
+     "doi": "10.4038/sljid.v16i1.8834",
+     "url": "https://doi.org/10.4038/sljid.v16i1.8834",
+     "title_html": "Prevalence and risk factors associated with Enterobius vermicularis infection among 3 to 10-year-old children in the Halpathota Central Grama Niladari Division of Baddegama, Galle District, Sri Lanka"
+    }
+   ]
+  },
+  "202210": {
+   "openalex": "W4362564806",
+   "works": [
+    {
+     "title": "Neocucurbitaria rhamnicola: Türkiye İçin Yeni Bir Makromantar Kaydı",
+     "authors": [
+      "Sedat Kesici",
+      "Cemil Sadullahoğlu",
+      "Mustafa Emre Akçay",
+      "Yusuf Uzun"
+     ],
+     "year": 2024,
+     "venue": "Mantar dergisi",
+     "doi": "10.30708/mantar.1551012",
+     "url": "https://doi.org/10.30708/mantar.1551012",
+     "title_html": "<i>Neocucurbitaria rhamnicola</i>: Türkiye İçin Yeni Bir Makromantar Kaydı"
+    },
+    {
+     "title": "Over the footprints of Italian mycology with emphasis on plantassociated Ascomycota",
+     "authors": [
+      "Subodini Nuwanthika Wijesinghe",
+      "Milan C. Samarakoon",
+      "Erio Camporesi",
+      "KD Hyde",
+      "Ebg Jones",
+      "Laura Zucconi",
+      "Rekhani H. Perera",
+      "Saranyaphat Boonmee",
+      "Nimali Indeewari De Silva",
+      "Achala R. Rathnayaka",
+      "Dhandevi Pem",
+      "Dhanushka N. Wanasinghe",
+      "Sajeewa S. N. Maharachchikumbura",
+      "Yu Wang"
+     ],
+     "year": 2023,
+     "venue": "Current Research in Environmental & Applied Mycology",
+     "doi": "10.5943/cream/13/1/11",
+     "url": "https://doi.org/10.5943/cream/13/1/11",
+     "title_html": "Over the footprints of Italian mycology with emphasis on plantassociated Ascomycota"
+    },
+    {
+     "title": "Taxonomic analysis reveals host preference of rare fungi in endophytes of Vitis vinifera from the Czech Republic",
+     "authors": [
+      "Miroslav Kolařík",
+      "Maria Vrublevskaya",
+      "Soňa Kajzrová",
+      "Markéta Kulišová",
+      "Irena Kolouchová"
+     ],
+     "year": 2023,
+     "venue": "Folia Microbiologica",
+     "doi": "10.1007/s12223-023-01066-8",
+     "url": "https://doi.org/10.1007/s12223-023-01066-8",
+     "title_html": "Taxonomic analysis reveals host preference of rare fungi in endophytes of <i>Vitis vinifera</i> from the Czech Republic"
+    }
+   ]
+  },
+  "202209": {
+   "openalex": "W4362564891",
+   "works": [
+    {
+     "title": "Taxonomy and systematics of micro-fungi associated with Coffea in southern China and northern Thailand",
+     "authors": [
+      "Li Lu",
+      "Samantha C. Karunarathna",
+      "Yin-Ru Xiong",
+      "Li-Su Han",
+      "Xue-Mei Chen",
+      "Rui-Fang Xu",
+      "XF Liu",
+      "Xiang‐Yu Zeng",
+      "Dong-Qin Dai",
+      "Abdallah Mohamed Elgorban",
+      "Ruvishika S. Jayawardena",
+      "Kevin D. Hyde",
+      "Saowaluck Tibpromma"
+     ],
+     "year": 2025,
+     "venue": "Fungal Diversity",
+     "doi": "10.1007/s13225-025-00566-x",
+     "url": "https://doi.org/10.1007/s13225-025-00566-x",
+     "title_html": "Taxonomy and systematics of micro-fungi associated with <i>Coffea</i> in southern China and northern Thailand"
+    },
+    {
+     "title": "Verticillium-like Anamorphic Fungi in Sordariomycetes from Southwestern China: Two New Taxa and a New Record",
+     "authors": [
+      "Quanying Dong",
+      "Shun-Yu Gao",
+      "Jinna Zhou",
+      "Chengdong Xu",
+      "Zhenji Wang",
+      "Nian-Kai Zeng"
+     ],
+     "year": 2025,
+     "venue": "Journal of Fungi",
+     "doi": "10.3390/jof11080598",
+     "url": "https://doi.org/10.3390/jof11080598",
+     "title_html": "<i>Verticillium</i>-like Anamorphic Fungi in Sordariomycetes from Southwestern China: Two New Taxa and a New Record"
+    },
+    {
+     "title": "Addition of Five Novel Fungal Flora to the Xylariomycetidae (Sordariomycetes, Ascomycota) in Northern Thailand",
+     "authors": [
+      "Milan C. Samarakoon",
+      "Saisamorn Lumyong",
+      "Ishara S. Manawasinghe",
+      "Nakarin Suwannarach",
+      "Ratchadawan Cheewangkoon"
+     ],
+     "year": 2023,
+     "venue": "Journal of Fungi",
+     "doi": "10.3390/jof9111065",
+     "url": "https://doi.org/10.3390/jof9111065",
+     "title_html": "Addition of Five Novel Fungal Flora to the Xylariomycetidae (Sordariomycetes, Ascomycota) in Northern Thailand"
+    }
+   ]
+  },
+  "202208": {
+   "openalex": "W4362564860",
+   "works": [
+    {
+     "title": "Taxonomy, phylogeny, and lifestyle of fungi associated with Wurfbainia villosa in southern China with a global checklist",
+     "authors": [
+      "Chun-Fang Liao",
+      "Mingkwan Doilom",
+      "Kandawatte W. Thilini Chethana",
+      "Wei Dong",
+      "Eric H. C. McKenzie",
+      "Yun-Hui Yang",
+      "Kevin D. Hyde",
+      "Fatimah Oleyan Al-Otibi"
+     ],
+     "year": 2026,
+     "venue": "Fungal Diversity",
+     "doi": "10.65390/fdiv.2026.136022",
+     "url": "https://doi.org/10.65390/fdiv.2026.136022",
+     "title_html": "Taxonomy, phylogeny, and lifestyle of fungi associated with <i>Wurfbainia villosa</i> in southern China with a global checklist"
+    },
+    {
+     "title": "Taxonomy, phylogeny, and bioactive potential of Xylariales (Sordariomycetes, Ascomycota) from Thailand: novel species discovery, new host and geographical records, and antibacterial properties",
+     "authors": [
+      "Achala R. Rathnayaka",
+      "Kandawatte W. Thilini Chethana",
+      "Areerat Manowong",
+      "Amuhenage Tharindu Bhagya",
+      "Hsan Win",
+      "Zaw Lin Tun",
+      "Ausana Mapook",
+      "Kevin D. Hyde"
+     ],
+     "year": 2025,
+     "venue": "MycoKeys",
+     "doi": "10.3897/mycokeys.120.155915",
+     "url": "https://doi.org/10.3897/mycokeys.120.155915",
+     "title_html": "Taxonomy, phylogeny, and bioactive potential of Xylariales (Sordariomycetes, Ascomycota) from Thailand: novel species discovery, new host and geographical records, and antibacterial properties"
+    },
+    {
+     "title": "Unveiling fungal diversity in China: New species and records within the Xylariaceae",
+     "authors": [
+      "QR Li",
+      "Khalid A. Habib",
+      "SH Long",
+      "YP Wu",
+      "Xin Zhang",
+      "HM Hu",
+      "Qing Wu",
+      "LL Liu",
+      "SX Zhou",
+      "Xiaolin Shen",
+      "JC Kang"
+     ],
+     "year": 2024,
+     "venue": "Mycosphere",
+     "doi": "10.5943/mycosphere/15/1/2",
+     "url": "https://doi.org/10.5943/mycosphere/15/1/2",
+     "title_html": "Unveiling fungal diversity in China: New species and records within the Xylariaceae"
+    },
+    {
+     "title": "A review of bambusicolous Ascomycota in China with an emphasis on species richness in southwest China",
+     "authors": [
+      "Hong-Bo Jiang",
+      "Rungtiwa Phookamsak",
+      "Sinang Hongsanan",
+      "Darbhe Jayarama Bhat",
+      "Peter E. Mortimer",
+      "Nakarin Suwannarach",
+      "Pattana Kakumyan",
+      "Jianchu Xu"
+     ],
+     "year": 2022,
+     "venue": "Studies in Fungi",
+     "doi": "10.48130/sif-2022-0020",
+     "url": "https://doi.org/10.48130/sif-2022-0020",
+     "title_html": "A review of bambusicolous Ascomycota in China with an emphasis on species richness in southwest China"
+    }
+   ]
+  },
+  "202207": {
+   "openalex": "W4362564839",
+   "works": [
+    {
+     "title": "Growth dynamics and morphological response of Macrocybe gigantea to different casing soil treatments",
+     "authors": [
+      "Mohod RR",
+      "R. M. Khadatare",
+      "VM Karade",
+      "Ashok C Jadhav",
+      "Ankita N Bagate",
+      "Anagha S Geeth"
+     ],
+     "year": 2026,
+     "venue": "International Journal of Advanced Biochemistry Research",
+     "doi": "10.33545/26174693.2026.v10.i9e.9990",
+     "url": "https://doi.org/10.33545/26174693.2026.v10.i9e.9990",
+     "title_html": "Growth dynamics and morphological response of <i>Macrocybe gigantea</i> to different casing soil treatments"
+    },
+    {
+     "title": "Tropical wild edible mushrooms: integrating taxonomy, ethnomycology, conservation, and socio-economic perspectives",
+     "authors": [
+      "M. Vidvanee S. Indrakeerthi",
+      "R. M. C. Sena Ratnayake",
+      "D. A. D. Anupama Daranagama"
+     ],
+     "year": 2026,
+     "venue": "Studies in Fungi",
+     "doi": "10.48130/sif-0026-0036",
+     "url": "https://doi.org/10.48130/sif-0026-0036",
+     "title_html": "Tropical wild edible mushrooms: integrating taxonomy, ethnomycology, conservation, and socio-economic perspectives"
+    },
+    {
+     "title": "A review of wild edible and medicinal mushrooms in Sri Lanka: Systematic exploration and industrial applications",
+     "authors": [
+      "Bhagya M. Premarathne",
+      "Mahesh C. A. Galappaththi",
+      "Nimesha M. Patabendige",
+      "Samantha C. Karunarathna",
+      "Nalin N. Wijayawardene",
+      "Y. A. P. K. Dayasena",
+      "K. L. Wasantha Kumara",
+      "D. S. A. Wijesundara",
+      "Aseni Navoda Ediriweera",
+      "H. M. S. P. Madawala"
+     ],
+     "year": 2025,
+     "venue": "MycoAsia",
+     "doi": "10.59265/mycoasia.2025-01",
+     "url": "https://doi.org/10.59265/mycoasia.2025-01",
+     "title_html": "A review of wild edible and medicinal mushrooms in Sri Lanka: Systematic exploration and industrial applications"
+    },
+    {
+     "title": "Comparative study of Macrocybe gigantea (Massee) Pegler & Lodge cultivation in two different seasons of Jammu region, India",
+     "authors": [
+      "Sapna Devi",
+      "Geeta Sumbali"
+     ],
+     "year": 2025,
+     "venue": "Journal of Applied and Natural Science",
+     "doi": "10.31018/jans.v17i4.7029",
+     "url": "https://doi.org/10.31018/jans.v17i4.7029",
+     "title_html": "Comparative study of <i>Macrocybe gigantea</i> (Massee) Pegler &amp; Lodge cultivation in two different seasons of Jammu region, India"
+    },
+    {
+     "title": "Effect of different agricultural substrate on growth parameter of Macrocybe gigantea mushroom",
+     "authors": [
+      "Amogh V Vaze",
+      "VM Karade",
+      "Ashok Jadhav",
+      "Shruti Desai",
+      "Siddhi Jagdale"
+     ],
+     "year": 2025,
+     "venue": "International Journal of Horticulture and Food Science",
+     "doi": "10.33545/26631067.2025.v7.i7c.350",
+     "url": "https://doi.org/10.33545/26631067.2025.v7.i7c.350",
+     "title_html": "Effect of different agricultural substrate on growth parameter of <i>Macrocybe gigantea</i> mushroom"
+    },
+    {
+     "title": "Morphological and molecular insights into the hidden edible mushroom diversity in Sri Lanka",
+     "authors": [
+      "Naduni Dasanthi",
+      "Kasun Madhusanka Thambugala",
+      "Samantha C. Karunarathna",
+      "Aseni Navoda Ediriweera",
+      "Helani H. Munasinghe",
+      "Abdallah Mohamed Elgorban",
+      "Hiruni Harischandra",
+      "Buddhika P. Dharmasena"
+     ],
+     "year": 2024,
+     "venue": "Phytotaxa",
+     "doi": "10.11646/phytotaxa.645.3.1",
+     "url": "http://dx.doi.org/10.11646/phytotaxa.645.3.1",
+     "title_html": "Morphological and molecular insights into the hidden edible mushroom diversity in Sri Lanka"
+    },
+    {
+     "title": "The treasured giants: a current overview on agricultural, nutritional, bioactive, and economic potential of Macrocybe Species (Agaricales, Basidiomycota)",
+     "authors": [
+      "Thivanka M. Peiris",
+      "Menasha Perera",
+      "Helani H. Munasinghe",
+      "Kasun Madhusanka Thambugala",
+      "Buddhika P. Dharmasena",
+      "Piyawan Suttiprapan",
+      "Ratchadawan Cheewangkoon"
+     ],
+     "year": 2024,
+     "venue": "Frontiers in Cellular and Infection Microbiology",
+     "doi": "10.3389/fcimb.2024.1493532",
+     "url": "https://doi.org/10.3389/fcimb.2024.1493532",
+     "title_html": "The treasured giants: a current overview on agricultural, nutritional, bioactive, and economic potential of <i>Macrocybe</i> Species (Agaricales, Basidiomycota)"
+    }
+   ]
+  },
+  "202206": {
+   "openalex": "W4362564823",
+   "works": [
+    {
+     "title": "Emerging pathogens of dragon fruit: A comprehensive review for sustainable and integrated disease management",
+     "authors": [
+      "L. Manjunatha",
+      "G. Karunakaran",
+      "Gandrajapally Shivareddy Madhu",
+      "V. Venkataravanappa",
+      "Rajappa Umamaheswari",
+      "Y. N. Venkatesh",
+      "Duleep Kumar Samuel"
+     ],
+     "year": 2026,
+     "venue": "Journal of Experimental Horticulture",
+     "doi": "10.1016/j.jxh.2026.100025",
+     "url": "https://doi.org/10.1016/j.jxh.2026.100025",
+     "title_html": "Emerging pathogens of dragon fruit: A comprehensive review for sustainable and integrated disease management"
+    },
+    {
+     "title": "Unlocking the secrets of dragon fruits",
+     "authors": [
+      "Sakshi A Kokare",
+      "Vaishnavi S. Kalamb",
+      "Ravindra L. Bakal",
+      "Pooja Ramdas Hatwar",
+      "Kajal S. Jumde"
+     ],
+     "year": 2025,
+     "venue": "International Journal of Herbal Medicine",
+     "doi": "10.22271/flora.2025.v13.i3a.983",
+     "url": "https://doi.org/10.22271/flora.2025.v13.i3a.983",
+     "title_html": "Unlocking the secrets of dragon fruits"
+    },
+    {
+     "title": "Low Genetic Variation Contrasts With Variable Morphotypes in Neoscytalidium dimidiatum From the Philippines and Their Aggressiveness to Dragon Fruit Species",
+     "authors": [
+      "Reynaldo P. Peja",
+      "Ivan Marcelo A. Duka",
+      "Ma. Carmina C. Manuel",
+      "Aprill P. Manalang",
+      "Mark Angelo Balendres"
+     ],
+     "year": 2024,
+     "venue": "Journal of Phytopathology",
+     "doi": "10.1111/jph.13382",
+     "url": "https://doi.org/10.1111/jph.13382",
+     "title_html": "Low Genetic Variation Contrasts With Variable Morphotypes in <i>Neoscytalidium dimidiatum</i> From the Philippines and Their Aggressiveness to Dragon Fruit Species"
+    },
+    {
+     "title": "Optimizing storage methods for Neoscytalidium dimidiatum and effects of culture media and light regime on mycelial growth and sporulation",
+     "authors": [
+      "Pamela Suellen Salvador Dutra",
+      "Yi Huang",
+      "Shouan Zhang"
+     ],
+     "year": 2024,
+     "venue": "Journal of Plant Pathology",
+     "doi": "10.1007/s42161-024-01801-1",
+     "url": "https://doi.org/10.1007/s42161-024-01801-1",
+     "title_html": "Optimizing storage methods for <i>Neoscytalidium dimidiatum</i> and effects of culture media and light regime on mycelial growth and sporulation"
+    },
+    {
+     "title": "Pest categorisation of Neoscytalidium dimidiatum",
+     "authors": [
+      "EFSA Panel on Plant Health (PLH)",
+      "Claude Bragard",
+      "Paula C. Baptista",
+      "Elisavet K. Chatzivassiliou",
+      "Francesco Di Serio",
+      "Paolo Gonthier",
+      "Josep Anton Jaques Miret",
+      "Annemarie Fejer Justesen",
+      "Alan MacLeod",
+      "Christer Sven Magnusson",
+      "Panagiotis G. Milonas",
+      "Juan A Navas‐Cortés",
+      "Stephen R. Parnell",
+      "Roel P. J. Potting",
+      "Emilio Stefani",
+      "Hans‐Hermann Thulke",
+      "Wopke van der Werf",
+      "Antonio Vicent Civera",
+      "Jonathan E. Yuen",
+      "Lucia Zappalà",
+      "Quirico Migheli",
+      "Irene Vloutoglou",
+      "Andrea Maiorano",
+      "Marco Pautasso",
+      "Philippe Lucien Reignault"
+     ],
+     "year": 2023,
+     "venue": "EFSA Journal",
+     "doi": "10.2903/j.efsa.2023.8001",
+     "url": "https://doi.org/10.2903/j.efsa.2023.8001",
+     "title_html": "Pest categorisation of <i>Neoscytalidium dimidiatum</i>"
+    },
+    {
+     "title": "Phytochemical composition, biological activities and nutritional aspects of Hylocereus undatus: a review",
+     "authors": [
+      "Dhanashree D. Mande",
+      "Manoj Ramesh Kumbhare",
+      "Ajay R. Surana"
+     ],
+     "year": 2023,
+     "venue": "Infectious Diseases and Herbal Medicine",
+     "doi": "10.4081/idhm.2023.291",
+     "url": "https://doi.org/10.4081/idhm.2023.291",
+     "title_html": "Phytochemical composition, biological activities and nutritional aspects of <i>Hylocereus undatus</i>: a review"
+    },
+    {
+     "title": "Phytochemical composition, biological activities and nutritional aspects of Hylocereus undatus: A review",
+     "authors": [
+      "Dhanashree D. Mande",
+      "Manoj Ramesh Kumbhare",
+      "Ajay R. Surana"
+     ],
+     "year": 2023,
+     "venue": "International Journal of Pharmacognosy and Pharmaceutical Sciences",
+     "doi": "10.33545/27067009.2023.v5.i2a.129",
+     "url": "http://dx.doi.org/10.33545/27067009.2023.v5.i2a.129",
+     "title_html": "Phytochemical composition, biological activities and nutritional aspects of <i>Hylocereus undatus</i>: A review"
+    },
+    {
+     "title": "Plant-Associated Neoscytalidium dimidiatum—Taxonomy, Host Range, Epidemiology, Virulence, and Management Strategies: A Comprehensive Review",
+     "authors": [
+      "Sibel Derviş",
+      "Göksel Özer"
+     ],
+     "year": 2023,
+     "venue": "Journal of Fungi",
+     "doi": "10.3390/jof9111048",
+     "url": "https://doi.org/10.3390/jof9111048",
+     "title_html": "Plant-Associated <i>Neoscytalidium dimidiatum</i>—Taxonomy, Host Range, Epidemiology, Virulence, and Management Strategies: A Comprehensive Review"
+    }
+   ]
+  },
+  "202205": {
+   "openalex": "W4362564803",
+   "works": [
+    {
+     "title": "Innovative learning activities for teaching mycology in the Philippines",
+     "authors": [
+      "Thomas Edison E. dela Cruz",
+      "Reuel M. Bennett",
+      "Marilen Parungao Balolong",
+      "Bryna Thezza D. Leaño",
+      "Angeles M. De Leon",
+      "James Kennard S. Jacob",
+      "Joel C. Magday",
+      "Almira Deanna Lynn C. Valencia",
+      "Maria Feliciana Benita M. Eloreta",
+      "Jocelyn E. Serrano",
+      "Jayzon G. Bitacura",
+      "Carlo Chris S. Apurillo",
+      "Judee N. Nogodula",
+      "Melissa H. Pecundo",
+      "Krystle Angelique A. Santiago",
+      "Jeane V. Aril-dela Cruz"
+     ],
+     "year": 2023,
+     "venue": "Elsevier eBooks",
+     "doi": "10.1016/b978-0-323-99489-7.00012-3",
+     "url": "https://doi.org/10.1016/b978-0-323-99489-7.00012-3",
+     "title_html": "Innovative learning activities for teaching mycology in the Philippines"
+    }
+   ]
+  },
+  "202204": {
+   "openalex": "W4362564821",
+   "works": []
+  },
+  "202203": {
+   "openalex": "W4363610491",
+   "works": [
+    {
+     "title": "Comparative diversity analysis of micromycetes in the rhizospheric soil of selected crops and vegetables from Faisalabad and Pattoki",
+     "authors": [
+      "Adeela Asghar",
+      "Samina Sarwar",
+      "Muhammad Hanif"
+     ],
+     "year": 2026,
+     "venue": "Pakistan Journal of Botany",
+     "doi": "10.30848/pjb2026-1(8)",
+     "url": "https://doi.org/10.30848/pjb2026-1(8)",
+     "title_html": "Comparative diversity analysis of micromycetes in the rhizospheric soil of selected crops and vegetables from Faisalabad and Pattoki"
+    },
+    {
+     "title": "El carbón del amaranto: biología, epidemiología y perspectivas de manejo sostenible",
+     "authors": [
+      "Adriana Zamudio Colunga",
+      "Eduardo Espítia-Rangel",
+      "Ignacio Benítez‐Riquelme",
+      "Miguel Santacruz-Varela",
+      "Fernando Castillo‐González"
+     ],
+     "year": 2026,
+     "venue": "Revista Mexicana de Ciencias Agrícolas",
+     "doi": "10.29312/remexca.v17i5.4222",
+     "url": "https://doi.org/10.29312/remexca.v17i5.4222",
+     "title_html": "El carbón del amaranto: biología, epidemiología y perspectivas de manejo sostenible"
+    },
+    {
+     "title": "A MYCOLOGICAL SURVEY OF ROSHAY DUTT FOREST, KUMRAT VALLEY, KP",
+     "authors": [
+      "Atta Ul Mustafa Zain",
+      "Muhammad Hanif",
+      "Nousheen Yousaf",
+      "Samina Sarwar"
+     ],
+     "year": 2025,
+     "venue": "Ravian Journal of Plant Sciences",
+     "doi": "10.65463/rjps.17",
+     "url": "https://doi.org/10.65463/rjps.17",
+     "title_html": "A MYCOLOGICAL SURVEY OF ROSHAY DUTT FOREST, KUMRAT VALLEY, KP"
+    },
+    {
+     "title": "A worldwide checklist and morpho-molecular systematics of fungi associated with pteridophytes",
+     "authors": [
+      "Jing-Yi Zhang",
+      "Kevin D. Hyde",
+      "Dan-Feng Bao",
+      "Sinang Hongsanan",
+      "Yong-Xiang Liu",
+      "Ji-Chuan Kang",
+      "Zong-Long Luo",
+      "Jian‐Kui Liu",
+      "Yong‐Zhong Lu"
+     ],
+     "year": 2025,
+     "venue": "Fungal Diversity",
+     "doi": "10.1007/s13225-025-00554-1",
+     "url": "https://doi.org/10.1007/s13225-025-00554-1",
+     "title_html": "A worldwide checklist and morpho-molecular systematics of fungi associated with pteridophytes"
+    },
+    {
+     "title": "Biodiversity of Foliar Fungi Associated with Angiosperms of Bajaur District with Taxonomic Notes on Some New Records from Pakistan",
+     "authors": [
+      "Rafi Ullah",
+      "Hamid Ullah",
+      "Muhammad Abdul Haq",
+      "Aminul Haq"
+     ],
+     "year": 2025,
+     "venue": "Sarhad Journal of Agriculture",
+     "doi": "10.17582/journal.sja/2025/41.2.489.496",
+     "url": "https://doi.org/10.17582/journal.sja/2025/41.2.489.496",
+     "title_html": "Biodiversity of Foliar Fungi Associated with Angiosperms of Bajaur District with Taxonomic Notes on Some New Records from Pakistan"
+    },
+    {
+     "title": "Status review of the distribution, biological compounds, and bioactivity of Coprinellus (inky cap mushroom)",
+     "authors": [
+      "Johnmel A. Fabros",
+      "Rich Milton R. Dulay"
+     ],
+     "year": 2025,
+     "venue": "Studies in Fungi",
+     "doi": "10.48130/sif-0025-0024",
+     "url": "https://doi.org/10.48130/sif-0025-0024",
+     "title_html": "Status review of the distribution, biological compounds, and bioactivity of <i>Coprinellus</i> (inky cap mushroom)"
+    },
+    {
+     "title": "World Over Edible Mushrooms: Types, Identification, and Distribution",
+     "authors": [
+      "Saifullah",
+      "Imran Ul Haq",
+      "Siddra Ijaz",
+      "Jamila Fatima",
+      "Barket Hussain"
+     ],
+     "year": 2025,
+     "venue": "Springer eBooks",
+     "doi": "10.1007/978-981-95-2539-3_1",
+     "url": "https://doi.org/10.1007/978-981-95-2539-3_1",
+     "title_html": "World Over Edible Mushrooms: Types, Identification, and Distribution"
+    },
+    {
+     "title": "Biodiversity of fungi associated with angiosperms' leaves with taxonomic notes on some new records from Pakistan",
+     "authors": [
+      "Rafi Ullah",
+      "Hamid Ullah",
+      "Aminul Haq"
+     ],
+     "year": 2024,
+     "venue": "Authorea",
+     "doi": "10.22541/au.172477798.87840285/v1",
+     "url": "https://doi.org/10.22541/au.172477798.87840285/v1",
+     "title_html": "Biodiversity of fungi associated with angiosperms' leaves with taxonomic notes on some new records from Pakistan"
+    },
+    {
+     "title": "Integrated morphological and molecular approaches unveil a new species and a new record of the genus Entoloma (Entolomataceae) from southern Punjab, Pakistan",
+     "authors": [
+      "Muhammad Asif",
+      "Malka Saba",
+      "Wajahat Akram",
+      "Fazli Maula",
+      "Mubashar Raza"
+     ],
+     "year": 2024,
+     "venue": "Phytotaxa",
+     "doi": "10.11646/phytotaxa.653.3.3",
+     "url": "https://doi.org/10.11646/phytotaxa.653.3.3",
+     "title_html": "Integrated morphological and molecular approaches unveil a new species and a new record of the genus <i>Entoloma</i> (Entolomataceae) from southern Punjab, Pakistan"
+    },
+    {
+     "title": "Taxonomic and phylogenetic evidence reveal a new species and a new record of the genus Marasmius (Marasmiaceae) from Pakistan",
+     "authors": [
+      "Muhammad Asif",
+      "Fazli Maula",
+      "Malka Saba",
+      "Wajahat Akram",
+      "Mubashar Raza"
+     ],
+     "year": 2024,
+     "venue": "Phytotaxa",
+     "doi": "10.11646/phytotaxa.646.1.2",
+     "url": "https://doi.org/10.11646/phytotaxa.646.1.2",
+     "title_html": "Taxonomic and phylogenetic evidence reveal a new species and a new record of the genus <i>Marasmius</i> (Marasmiaceae) from Pakistan"
+    },
+    {
+     "title": "First report of the genus Xerophorus from Asia with the description of Xerophorus pakistanicus (Callistosporiaceae), a new species from Southern Punjab, Pakistan",
+     "authors": [
+      "Muhammad Asif",
+      "Malka Saba",
+      "Mubashar Raza"
+     ],
+     "year": 2023,
+     "venue": "Phytotaxa",
+     "doi": "10.11646/phytotaxa.632.1.3",
+     "url": "https://doi.org/10.11646/phytotaxa.632.1.3",
+     "title_html": "First report of the genus <i>Xerophorus</i> from Asia with the description of <i>Xerophorus pakistanicus</i> (Callistosporiaceae), a new species from Southern Punjab, Pakistan"
+    },
+    {
+     "title": "New Additions to the list of Fungi of Turkey-2",
+     "authors": [
+      "Ahmet Asan",
+      "Gülay Giray",
+      "Halide Karabıyık"
+     ],
+     "year": 2023,
+     "venue": "Bağbahçe bilim",
+     "doi": "",
+     "url": "https://dergipark.org.tr/tr/pub/bagbahce/issue/84398/1375946",
+     "title_html": "New Additions to the list of Fungi of Turkey-2"
+    },
+    {
+     "title": "Türkiye Mantarları Listesi’ne İlaveler-1",
+     "authors": [
+      "Ahmet Asan",
+      "Faruk Selçuk",
+      "Gülay Giray",
+      "Halide Aydoğdu",
+      "Merve Ulukapı",
+      "Mustafa Furkan CEYLAN"
+     ],
+     "year": 2022,
+     "venue": "Bağbahçe bilim",
+     "doi": "",
+     "url": "https://dergipark.org.tr/tr/pub/bagbahce/issue/74383/1130135",
+     "title_html": "Türkiye Mantarları Listesi’ne İlaveler-1"
+    }
+   ]
+  },
+  "202202": {
+   "openalex": "W4362564814",
+   "works": [
+    {
+     "title": "O gênero Resupinatus (Resupinataceae, Agaricales): taxonomia, ecologia e avaliação antimicrobiana",
+     "authors": [
+      "Laura Amália Miranda Costa"
+     ],
+     "year": 2025,
+     "venue": "LA Referencia (Red Federada de Repositorios Institucionales de Publicaciones Científicas)",
+     "doi": "",
+     "url": "https://repositorio.unipampa.edu.br/handle/123456789/10608",
+     "title_html": "O gênero <i>Resupinatus</i> (Resupinataceae, Agaricales): taxonomia, ecologia e avaliação antimicrobiana"
+    },
+    {
+     "title": "First record of two rare Agaricales (Basidiomycota) from Southeastern Brazil",
+     "authors": [
+      "Larissa Trierveiler‐Pereira",
+      "Amanda Prado-Elias",
+      "Juliano M. Baltazar"
+     ],
+     "year": 2024,
+     "venue": "Rodriguésia",
+     "doi": "10.1590/2175-7860202475082",
+     "url": "https://doi.org/10.1590/2175-7860202475082",
+     "title_html": "First record of two rare Agaricales (Basidiomycota) from Southeastern Brazil"
+    }
+   ]
+  },
+  "202201": {
+   "openalex": "W4362564777",
+   "works": [
+    {
+     "title": "Additions to the Indian Periconia species: P. bharata sp. nov. and P. thailandica as a new record based on an integrative taxonomic approach",
+     "authors": [
+      "Sruthi O. Paraparath",
+      "Kunhiraman C. Rajeshkumar",
+      "Dilna Chandran",
+      "Parayelil A. Ansil",
+      "Sneha S. Lad",
+      "Kalpuzha Ashtamoorthy Sreejith",
+      "Rashi Sahu",
+      "Kuniyil Harikrishnan",
+      "Rajesh Jeewon",
+      "Nalin N. Wijayawardene",
+      "Samantha C. Karunarathna"
+     ],
+     "year": 2026,
+     "venue": "Phytotaxa",
+     "doi": "10.11646/phytotaxa.763.2.3",
+     "url": "https://doi.org/10.11646/phytotaxa.763.2.3",
+     "title_html": "Additions to the Indian <i>Periconia</i> species: <i>P. bharata</i> sp. nov. and <i>P. thailandica</i> as a new record based on an integrative taxonomic approach"
+    },
+    {
+     "title": "Lignicolous freshwater fungi of the pan Qinghai-Xizang Plateau, China",
+     "authors": [
+      "Rong-Ju Xu",
+      "Kevin D. Hyde",
+      "Jia-Ning Li",
+      "Saranyaphat Boonmee",
+      "Ning-Guo Liu",
+      "Jing Yang",
+      "Ying Li",
+      "Dan-Feng Bao",
+      "Hongwei Shen",
+      "Xue-Tai Zhu",
+      "Yin-An Zhu",
+      "Tai-Shun Li",
+      "Ke Xu",
+      "Feng-Ming Yu",
+      "Jin-Rong Lu",
+      "Lei Lei",
+      "Na Wu",
+      "Dongmei Wu",
+      "Neng Gao",
+      "Peisong Jia",
+      "Xiaolan He",
+      "Fatimah Oleyan Al-Otibi",
+      "Zhou De-qun",
+      "Jian‐Kui Liu",
+      "Yong‐Zhong Lu",
+      "Zong-Long Luo",
+      "Zhu‐Liang Yang",
+      "Qi Zhao"
+     ],
+     "year": 2025,
+     "venue": "Fungal Diversity",
+     "doi": "10.1007/s13225-025-00555-0",
+     "url": "https://doi.org/10.1007/s13225-025-00555-0",
+     "title_html": "Lignicolous freshwater fungi of the pan Qinghai-Xizang Plateau, China"
+    },
+    {
+     "title": "Taxonomy and phylogeny of lignicolous freshwater fungi from plateau lakes in Yunnan Province, China",
+     "authors": [
+      "H. F. Shen",
+      "DF Bao",
+      "Sha Luan",
+      "Dhanushka N. Wanasinghe",
+      "Tian‐Ye Du",
+      "Sinang Hongsanan",
+      "Jing Yang",
+      "Jing-Yi Zhang",
+      "Xia Tang",
+      "Darbhe Jayarama Bhat",
+      "Rong-Ju Xu",
+      "Wen-Peng Wang",
+      "Xi-Jun Su",
+      "Y. Li",
+      "Qi Zhao",
+      "Jian‐Kui Liu",
+      "Yong‐Zhong Lu",
+      "Zong-Long Luo",
+      "Liquan Yang"
+     ],
+     "year": 2025,
+     "venue": "Fungal Diversity",
+     "doi": "10.1007/s13225-025-00564-z",
+     "url": "https://doi.org/10.1007/s13225-025-00564-z",
+     "title_html": "Taxonomy and phylogeny of lignicolous freshwater fungi from plateau lakes in Yunnan Province, China"
+    },
+    {
+     "title": "Morpho-molecular systematics of Striaticonidium kfriense (Stachybotryaceae), a new synnematous species from the Western Ghats, India",
+     "authors": [
+      "Kunhiraman C. Rajeshkumar",
+      "Sruthi O. Paraparath",
+      "Kalpuzha Ashtamoorthy Sreejith",
+      "Aloor Jose Robi",
+      "Ajay Kumar Gautam",
+      "Rajnish Kumar Verma",
+      "Rajesh Jeewon",
+      "Parayelil A. Ansil",
+      "Samantha C. Karunarathna",
+      "Sankaran Kavileveettil"
+     ],
+     "year": 2024,
+     "venue": "Phytotaxa",
+     "doi": "10.11646/phytotaxa.675.3.3",
+     "url": "https://doi.org/10.11646/phytotaxa.675.3.3",
+     "title_html": "Morpho-molecular systematics of <i>Striaticonidium kfriense</i> (Stachybotryaceae), a new synnematous species from the Western Ghats, India"
+    },
+    {
+     "title": "Morphological and phylogenetic evidence for recognition of a new species of Kirschsteiniothelia, K. agumbensis and validation of five new combinations in Kirschsteiniotheliaceae",
+     "authors": [
+      "Sruthi O. Paraparath",
+      "Kunhiraman C. Rajeshkumar",
+      "Shivapura M. Gowrav",
+      "Parayelil A. Ansil",
+      "Kalpuzha Ashtamoorthy Sreejith"
+     ],
+     "year": 2024,
+     "venue": "Phytotaxa",
+     "doi": "10.11646/phytotaxa.649.2.2",
+     "url": "https://doi.org/10.11646/phytotaxa.649.2.2",
+     "title_html": "Morphological and phylogenetic evidence for recognition of a new species of <i>Kirschsteiniothelia</i>, <i>K. agumbensis</i> and validation of five new combinations in Kirschsteiniotheliaceae"
+    },
+    {
+     "title": "A new lignicolous hyphomycete species of Neospadicoides in Xenospadicoidaceae (Xenospadicoidales) from Thailand",
+     "authors": [
+      "Rong-Ju Xu",
+      "Ying-An Zhu",
+      "Lu Li",
+      "Feng-Ming Yu",
+      "Saranyaphat Boonmee",
+      "Qi Zhao"
+     ],
+     "year": 2023,
+     "venue": "Phytotaxa",
+     "doi": "10.11646/phytotaxa.619.2.4",
+     "url": "https://doi.org/10.11646/phytotaxa.619.2.4",
+     "title_html": "A new lignicolous hyphomycete species of <i>Neospadicoides</i> in Xenospadicoidaceae (Xenospadicoidales) from Thailand"
+    },
+    {
+     "title": "A phylogenetic reappraisal of Excipulariopsis narsapurensis in Wiesneriomycetaceae, Tubeufiales",
+     "authors": [
+      "Sruthi O. Paraparath",
+      "Sakshi Rajkumar",
+      "Kunhiraman C. Rajeshkumar",
+      "Rajnish Kumar Verma",
+      "Ajay Kumar Gautam",
+      "Bhavna Narula",
+      "Nalin N. Wijayawardene",
+      "Saowaluck Tibpromma",
+      "Samantha C. Karunarathna"
+     ],
+     "year": 2023,
+     "venue": "Phytotaxa",
+     "doi": "10.11646/phytotaxa.607.5.2",
+     "url": "https://doi.org/10.11646/phytotaxa.607.5.2",
+     "title_html": "A phylogenetic reappraisal of <i>Excipulariopsis narsapurensis</i> in Wiesneriomycetaceae, Tubeufiales"
+    },
+    {
+     "title": "Freshwater fungi from karst landscapes in China and Thailand",
+     "authors": [
+      "Jing Yang",
+      "Lingling Liu",
+      "E.B. Gareth Jones",
+      "Kevin D. Hyde",
+      "Liu Zuo-yi",
+      "Dan-Feng Bao",
+      "Ning-Guo Liu",
+      "Wenli Li",
+      "H. F. Shen",
+      "Xian-Dong Yu",
+      "Jian‐Kui Liu"
+     ],
+     "year": 2023,
+     "venue": "Fungal Diversity",
+     "doi": "10.1007/s13225-023-00514-7",
+     "url": "https://doi.org/10.1007/s13225-023-00514-7",
+     "title_html": "Freshwater fungi from karst landscapes in China and Thailand"
+    }
+   ]
+  },
+  "202103": {
+   "openalex": "W4366155004",
+   "works": [
+    {
+     "title": "Taxonomic novelties of Dothiorella and additions to Botryosphaeriaceae from Yunnan, China",
+     "authors": [
+      "Achala R. Rathnayaka",
+      "Jian‐Wei Liu",
+      "Zhuyue Yan",
+      "Shimei Yang",
+      "Jing Yuan",
+      "Xiaofei Shi",
+      "Shanping Wan",
+      "Dong-Qin Dai",
+      "Indunil Chinthani Senanayake",
+      "Fuqiang Yu"
+     ],
+     "year": 2026,
+     "venue": "MycoKeys",
+     "doi": "10.3897/mycokeys.130.183564",
+     "url": "https://doi.org/10.3897/mycokeys.130.183564",
+     "title_html": "Taxonomic novelties of <i>Dothiorella</i> and additions to Botryosphaeriaceae from Yunnan, China"
+    },
+    {
+     "title": "Morphology and Phylogeny Reveal New Species and Records of Diplodia, Dothiorella, and Phaeobotryon Associated with Tree Cankers in Xizang, China",
+     "authors": [
+      "Jia Zhou",
+      "Aining Li",
+      "Ning Jiang"
+     ],
+     "year": 2025,
+     "venue": "Journal of Fungi",
+     "doi": "10.3390/jof11050331",
+     "url": "https://doi.org/10.3390/jof11050331",
+     "title_html": "Morphology and Phylogeny Reveal New Species and Records of <i>Diplodia</i>, <i>Dothiorella</i>, and <i>Phaeobotryon</i> Associated with Tree Cankers in Xizang, China"
+    },
+    {
+     "title": "Taxonomy and systematics of micro-fungi associated with Coffea in southern China and northern Thailand",
+     "authors": [
+      "Li Lu",
+      "Samantha C. Karunarathna",
+      "Yin-Ru Xiong",
+      "Li-Su Han",
+      "Xue-Mei Chen",
+      "Rui-Fang Xu",
+      "XF Liu",
+      "Xiang‐Yu Zeng",
+      "Dong-Qin Dai",
+      "Abdallah Mohamed Elgorban",
+      "Ruvishika S. Jayawardena",
+      "Kevin D. Hyde",
+      "Saowaluck Tibpromma"
+     ],
+     "year": 2025,
+     "venue": "Fungal Diversity",
+     "doi": "10.1007/s13225-025-00566-x",
+     "url": "https://doi.org/10.1007/s13225-025-00566-x",
+     "title_html": "Taxonomy and systematics of micro-fungi associated with <i>Coffea</i> in southern China and northern Thailand"
+    },
+    {
+     "title": "New species and records of Botryosphaeriales (Dothideomycetes) associated with tree dieback in Beijing, China",
+     "authors": [
+      "Yingying Wu",
+      "Cheng Peng",
+      "Rong Yuan",
+      "Mingwei Zhang",
+      "Yang Hu",
+      "Chengming Tian"
+     ],
+     "year": 2024,
+     "venue": "MycoKeys",
+     "doi": "10.3897/mycokeys.106.122890",
+     "url": "https://doi.org/10.3897/mycokeys.106.122890",
+     "title_html": "New species and records of Botryosphaeriales (Dothideomycetes) associated with tree dieback in Beijing, China"
+    },
+    {
+     "title": "Dothiorella saprophytica sp. nov.: a new Dothiorella sexual morph from Thailand",
+     "authors": [
+      "Antônio Roberto Gomes de Farias",
+      "Johnny Louangphan",
+      "Naghmeh Afshari"
+     ],
+     "year": 2023,
+     "venue": "Phytotaxa",
+     "doi": "10.11646/phytotaxa.616.2.4",
+     "url": "https://doi.org/10.11646/phytotaxa.616.2.4",
+     "title_html": "<i>Dothiorella saprophytica</i> sp. nov.: a new <i>Dothiorella</i> sexual morph from Thailand"
+    },
+    {
+     "title": "Identification and pathogenicity of six fungal species causing canker and dieback disease on golden rain tree in Beijing, China",
+     "authors": [
+      "Meng Pan",
+      "Lü Lin",
+      "Chengming Tian",
+      "Xinlei Fan"
+     ],
+     "year": 2022,
+     "venue": "Mycology&#58 An International Journal on Fungal Biology",
+     "doi": "10.1080/21501203.2022.2096144",
+     "url": "https://doi.org/10.1080/21501203.2022.2096144",
+     "title_html": "Identification and pathogenicity of six fungal species causing canker and dieback disease on golden rain tree in Beijing, China"
+    }
+   ]
+  },
+  "202102": {
+   "openalex": "W4366205107",
+   "works": []
+  },
+  "202101": {
+   "openalex": "W4366207114",
+   "works": [
+    {
+     "title": "Unveiling loose smut resistance in Indian bread wheat germplasm: Gene postulation and pedigree analysis",
+     "authors": [
+      "Divya Bhandhari",
+      "Ritu Bala",
+      "Puja Srivastava",
+      "Jaspal Kaur",
+      "Vineet Kumar Sharma"
+     ],
+     "year": 2025,
+     "venue": "Crop Science",
+     "doi": "10.1002/csc2.21441",
+     "url": "https://doi.org/10.1002/csc2.21441",
+     "title_html": "Unveiling loose smut resistance in Indian bread wheat germplasm: Gene postulation and pedigree analysis"
+    },
+    {
+     "title": "Ustilago",
+     "authors": [
+      "Bhavana V. Mohite",
+      "Sunil H. Koli",
+      "Jitendra D. Salunkhe",
+      "Satish V. Patil"
+     ],
+     "year": 2025,
+     "venue": "Springer eBooks",
+     "doi": "10.1007/978-3-031-81770-0_38",
+     "url": "https://doi.org/10.1007/978-3-031-81770-0_38",
+     "title_html": "<i>Ustilago</i>"
+    },
+    {
+     "title": "Molecular and morphoanatomical characterization of Urocystis heteropogonis sp. nov.: a novel smut fungus infecting Heteropogon contortus",
+     "authors": [
+      "Ayesha Anwar",
+      "Hira Wahab",
+      "Afshan Wahab",
+      "Najam‐ul‐Sehar Afshan",
+      "Ihab Mohamed Moussa",
+      "Khalid M. Elhindi",
+      "Meraj Ahmed",
+      "Anurag Malik",
+      "Mahendra Pratap Singh",
+      "Shilpa Gaidhane",
+      "Siraj Uddin"
+     ],
+     "year": 2024,
+     "venue": "BMC Plant Biology",
+     "doi": "10.1186/s12870-024-05757-3",
+     "url": "http://dx.doi.org/10.1186/s12870-024-05757-3",
+     "title_html": "Molecular and morphoanatomical characterization of <i>Urocystis heteropogonis</i> sp. nov.: a novel smut fungus infecting <i>Heteropogon contortus</i>"
+    },
+    {
+     "title": "Field screening and identification of stable resistance sources in wheat germplasm against loose smut disease caused by Ustilago segetum var. tritici",
+     "authors": [
+      "Sudheer Kumar",
+      "Prem Lal Kashyap",
+      "Ishwar Singh",
+      "Poonam Jasrotia",
+      "Gyanendra Pratap Singh"
+     ],
+     "year": 2022,
+     "venue": "Journal of Cereal Research",
+     "doi": "10.25174/2582-2675/2022/119668",
+     "url": "https://doi.org/10.25174/2582-2675/2022/119668",
+     "title_html": "Field screening and identification of stable resistance sources in wheat germplasm against loose smut disease caused by <i>Ustilago segetum</i> var. <i>tritici</i>"
+    },
+    {
+     "title": "Smut and Bunt Diseases of Wheat: Biology, Identification, and Management",
+     "authors": [
+      "Antul Kumar",
+      "Anuj Choudhary",
+      "Harmanjot Kaur",
+      "Sumit Kumar Aggarwal",
+      "Sahil Mehta"
+     ],
+     "year": 2022,
+     "venue": "Springer eBooks",
+     "doi": "10.1007/978-981-16-4134-3_4",
+     "url": "https://doi.org/10.1007/978-981-16-4134-3_4",
+     "title_html": "Smut and Bunt Diseases of Wheat: Biology, Identification, and Management"
+    }
+   ]
+  },
+  "202007": {
+   "openalex": "W4366153754",
+   "works": [
+    {
+     "title": "Assemblage of aquatic hyphomycetes and their colonization of leaf litter in a tropical lateritic cave stream",
+     "authors": [
+      "Nekkarekadu Ramya",
+      "Kodandoor Sharahchandra",
+      "Kandikere Ramaiah Sridhar"
+     ],
+     "year": 2024,
+     "venue": "MycoAsia",
+     "doi": "10.59265/mycoasia.2024-05",
+     "url": "https://doi.org/10.59265/mycoasia.2024-05",
+     "title_html": "Assemblage of aquatic hyphomycetes and their colonization of leaf litter in a tropical lateritic cave stream"
+    },
+    {
+     "title": "Assessment of water borne hyphomycete conidia in stemflow in two tree species of southwestern India a preliminary account",
+     "authors": [],
+     "year": 2022,
+     "venue": "Asian Journal of Mycology",
+     "doi": "10.5943/ajom/5/1/6",
+     "url": "http://doi.org/10.5943/ajom/5/1/6",
+     "title_html": "Assessment of water borne hyphomycete conidia in stemflow in two tree species of southwestern India a preliminary account"
+    },
+    {
+     "title": "Aquatic hyphomycetes in the lateritic cave streams of Southwestern India",
+     "authors": [
+      "Kodandoor Sharathchandra"
+     ],
+     "year": 2021,
+     "venue": "Studies in Fungi",
+     "doi": "10.5943/sif/6/1/37",
+     "url": "https://doi.org/10.5943/sif/6/1/37",
+     "title_html": "Aquatic hyphomycetes in the lateritic cave streams of Southwestern India"
+    }
+   ]
+  },
+  "202006": {
+   "openalex": "W4366153774",
+   "works": [
+    {
+     "title": "",
+     "authors": [
+      "Lalaine Grace Robles",
+      "Rasel Lacandula",
+      "Winson Gutirrez",
+      "Andrew Melencion",
+      "Noel Lagunday",
+      "Emmanuel Leaño",
+      "Chris Rey Lituañas",
+      "Josipino Malaki Jr.",
+      "Merced Melencion",
+      "Mark Lloyd Dapar"
+     ],
+     "year": 2024,
+     "venue": "Central Mindanao University Journal of Science",
+     "doi": "10.52751/cmujs.2024.v28i2.syrv2m64",
+     "url": "https://doi.org/10.52751/cmujs.2024.v28i2.syrv2m64",
+     "title_html": ""
+    },
+    {
+     "title": "Influence of seagrass traits on the diversity of endophytic fungi",
+     "authors": [
+      "Venus Kinamot"
+     ],
+     "year": 2024,
+     "venue": "Biodiversitas Journal of Biological Diversity",
+     "doi": "10.13057/biodiv/d250342",
+     "url": "https://doi.org/10.13057/biodiv/d250342",
+     "title_html": "Influence of seagrass traits on the diversity of endophytic fungi"
+    },
+    {
+     "title": "Plant growth-promoting and protective potential of root fungal endophytes associated with a pioneer grass, Saccharum spontaneum L., from a lahar-affected area",
+     "authors": [
+      "E.M. Cruz",
+      "Thomas Edison E. dela Cruz"
+     ],
+     "year": 2024,
+     "venue": "Asian Journal of Mycology",
+     "doi": "10.5943/ajom/7/2/9",
+     "url": "https://doi.org/10.5943/ajom/7/2/9",
+     "title_html": "Plant growth-promoting and protective potential of root fungal endophytes associated with a pioneer grass, <i>Saccharum spontaneum</i> L., from a lahar-affected area"
+    },
+    {
+     "title": "A brief introduction to Philippine mycology",
+     "authors": [
+      "Thomas Edison E. dela Cruz",
+      "Jonathan Jaime G. Guerrero",
+      "Angeles M. De Leon"
+     ],
+     "year": 2023,
+     "venue": "Elsevier eBooks",
+     "doi": "10.1016/b978-0-323-99489-7.00011-1",
+     "url": "https://doi.org/10.1016/b978-0-323-99489-7.00011-1",
+     "title_html": "A brief introduction to Philippine mycology"
+    },
+    {
+     "title": "Colonization and antagonistic activity of endophytic fungi in seagrasses: Understanding endophyte interaction",
+     "authors": [
+      "Venus Kinamot",
+      "Alvin P. Monotilla"
+     ],
+     "year": 2023,
+     "venue": "Malaysian Journal of Microbiology",
+     "doi": "10.21161/mjm.220097",
+     "url": "http://dx.doi.org/10.21161/mjm.220097",
+     "title_html": "Colonization and antagonistic activity of endophytic fungi in seagrasses: Understanding endophyte interaction"
+    },
+    {
+     "title": "Diversity of fungal endophytes associated with the Philippine endemic ginger Vanoverberghia sepulchrei Merr. (Zingiberaceae)",
+     "authors": [],
+     "year": 2023,
+     "venue": "Asian Journal of Mycology",
+     "doi": "10.5943/ajom/6/2/8",
+     "url": "http://doi.org/10.5943/ajom/6/2/8",
+     "title_html": "Diversity of fungal endophytes associated with the Philippine endemic ginger <i>Vanoverberghia sepulchrei</i> Merr. (Zingiberaceae)"
+    },
+    {
+     "title": "Environmental mycology in the Philippines",
+     "authors": [
+      "Jonathan Jaime G. Guerrero",
+      "Charmaine A. Malonzo",
+      "Ric Ryan H. Regalado",
+      "Arnelyn D. Doloiras-Laraño"
+     ],
+     "year": 2023,
+     "venue": "Elsevier eBooks",
+     "doi": "10.1016/b978-0-323-99489-7.00010-x",
+     "url": "https://doi.org/10.1016/b978-0-323-99489-7.00010-x",
+     "title_html": "Environmental mycology in the Philippines"
+    },
+    {
+     "title": "Fungi and fungus-like microorganisms in Philippine marine ecosystems",
+     "authors": [
+      "Irish Emmanuel P. Agpoon",
+      "Mark Kevin Devanadera",
+      "Kimberly D. Neri",
+      "Gina R. Dedeles"
+     ],
+     "year": 2023,
+     "venue": "Elsevier eBooks",
+     "doi": "10.1016/b978-0-323-99489-7.00008-1",
+     "url": "https://doi.org/10.1016/b978-0-323-99489-7.00008-1",
+     "title_html": "Fungi and fungus-like microorganisms in Philippine marine ecosystems"
+    },
+    {
+     "title": "New Report of Endophytic Sordariomycetes from the Seagrasses of Cebu, Central Philippines",
+     "authors": [
+      "Venus Kinamot",
+      "Alvin P. Monotilla"
+     ],
+     "year": 2023,
+     "venue": "Journal of Tropical Life Science",
+     "doi": "10.11594/jtls.13.03.14",
+     "url": "http://dx.doi.org/10.11594/jtls.13.03.14",
+     "title_html": "New Report of Endophytic Sordariomycetes from the Seagrasses of Cebu, Central Philippines"
+    },
+    {
+     "title": "Diversity, Phylogeny and Antagonistic Activity of Fungal Endophytes Associated with Endemic Species of Cycas (Cycadales) in China",
+     "authors": [
+      "Melissa H. Pecundo",
+      "Thomas Edison E. dela Cruz",
+      "Tao Chen",
+      "Kin Israel Notarte",
+      "Hai Ren",
+      "Nan Li"
+     ],
+     "year": 2021,
+     "venue": "Journal of Fungi",
+     "doi": "10.3390/jof7070572",
+     "url": "https://doi.org/10.3390/jof7070572",
+     "title_html": "Diversity, Phylogeny and Antagonistic Activity of Fungal Endophytes Associated with Endemic Species of <i>Cycas</i> (Cycadales) in China"
+    }
+   ]
+  },
+  "202005": {
+   "openalex": "W4366153791",
+   "works": [
+    {
+     "title": "Contributions to the Central Luzon myxobiota: a rapid assessment of litter-inhabiting species in submontane forest on Mt. Mingan, Philippines",
+     "authors": [
+      "Melissa H. Pecundo",
+      "A-J. C. Gazzingan",
+      "Jason T. Francia",
+      "Lord Khrista S. Angeles",
+      "Geraldine R. Atencio",
+      "Ma. Katherine A. Arellano",
+      "Enrico M. Cabutaje",
+      "Thomas Edison E. dela Cruz"
+     ],
+     "year": 2026,
+     "venue": "Protistology",
+     "doi": "10.21685/1680-0826-2026-20-1-4",
+     "url": "https://doi.org/10.21685/1680-0826-2026-20-1-4",
+     "title_html": "Contributions to the Central Luzon myxobiota: a rapid assessment of litter-inhabiting species in submontane forest on Mt. Mingan, Philippines"
+    },
+    {
+     "title": "First Report of Myxomycetes from Tropical Forests of Kerala, Western Ghats",
+     "authors": [
+      "K. S. Arunkumar",
+      "Neethu Paul",
+      "Kalpuzha Ashtamoorthy Sreejith",
+      "C. K. Jithin",
+      "S. Aparna",
+      "Vadakkethil Balakrishnan Sreekumar"
+     ],
+     "year": 2025,
+     "venue": "Biology Bulletin",
+     "doi": "10.1134/s1062359024607304",
+     "url": "https://doi.org/10.1134/s1062359024607304",
+     "title_html": "First Report of Myxomycetes from Tropical Forests of Kerala, Western Ghats"
+    },
+    {
+     "title": "Dictyostelids isolated from the soils of San Fernando City, La Union, Philippines",
+     "authors": [
+      "Celine Yssabell Claudio-Paragas",
+      "Christian Elmarc Ocenar-Bautista",
+      "Ramon Carlo Balaoro-Banzuela",
+      "Lanz Aidan Daryll A. Tan",
+      "Don Enrico Buebos-Esteve",
+      "Nikki Heherson A. Dagamac"
+     ],
+     "year": 2024,
+     "venue": "Protistology",
+     "doi": "10.21685/1680-0826-2024-18-1-5",
+     "url": "http://doi.org/10.21685/1680-0826-2024-18-1-5",
+     "title_html": "Dictyostelids isolated from the soils of San Fernando City, La Union, Philippines"
+    },
+    {
+     "title": "Do myxomycete assemblages differ in the forest core vs. its edge? Rapid assessment of a tropical secondary-growth experimental forest in Southern Mindanao, Philippines",
+     "authors": [
+      "Prince Nur-Hakeem N. Buisan",
+      "Nikki Heherson A. Dagamac"
+     ],
+     "year": 2024,
+     "venue": "Protistology",
+     "doi": "10.21685/1680-0826-2024-18-4-8",
+     "url": "https://doi.org/10.21685/1680-0826-2024-18-4-8",
+     "title_html": "Do myxomycete assemblages differ in the forest core vs. its edge? Rapid assessment of a tropical secondary-growth experimental forest in Southern Mindanao, Philippines"
+    },
+    {
+     "title": "Assessment of Natural and Synthetic Substrates as Spore Traps for Myxomycetes",
+     "authors": [
+      "Ninna Florentina G. Garcia",
+      "Dianne Coleen G. Baylosis",
+      "Mary Sandy Denice S. Esteva",
+      "Franz Robert F. Estampador",
+      "Nikki Heherson A. Dagamac",
+      "Thomas Edison E. dela Cruz"
+     ],
+     "year": 2022,
+     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+     "doi": "10.5281/zenodo.6762766",
+     "url": "https://zenodo.org/record/6762767",
+     "title_html": "Assessment of Natural and Synthetic Substrates as Spore Traps for Myxomycetes"
+    },
+    {
+     "title": "Myxomycetes Associated with Plant-based Substrata Collected around Bulusan Lake in Sorsogon, Philippines",
+     "authors": [
+      "Thomas Edison E. dela Cruz",
+      "Ryoichi S Taguchi",
+      "Jan Meynard A. Dotig",
+      "Reina Justina P. Tolete",
+      "Raphaela Mary Rose G. De Leon",
+      "Joan R. Nace",
+      "Enrico M. Cabutaje"
+     ],
+     "year": 2022,
+     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+     "doi": "10.5281/zenodo.6795775",
+     "url": "https://zenodo.org/record/6795776",
+     "title_html": "Myxomycetes Associated with Plant-based Substrata Collected around Bulusan Lake in Sorsogon, Philippines"
+    },
+    {
+     "title": "First survey of myxomycetes in successional and mangrove forests of Negros Oriental, Philippines",
+     "authors": [
+      "Anton Raphael U. Lim",
+      "Romeo Manuel N. Silva",
+      "Gabriel Renzo E. Lesaca",
+      "Vanessa Joy Mapalo",
+      "Melissa H. Pecundo",
+      "Thomas Edison dela Cruz"
+     ],
+     "year": 2021,
+     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+     "doi": "10.5281/zenodo.5098396",
+     "url": "https://zenodo.org/record/5098397",
+     "title_html": "First survey of myxomycetes in successional and mangrove forests of Negros Oriental, Philippines"
+    }
+   ]
+  },
+  "202004": {
+   "openalex": "W4366153748",
+   "works": [
+    {
+     "title": "Production Strategies and Applications of L-asparaginase",
+     "authors": [
+      "Dheerendra Kumar Suman",
+      "Jagadeeswar Kodavaty",
+      "Divya Kakara",
+      "Maheswara Reddy Mallu",
+      "Rajeswara Reddy Erva"
+     ],
+     "year": 2024,
+     "venue": "Research Journal of Biotechnology",
+     "doi": "10.25303/1910rjbt1930215",
+     "url": "http://dx.doi.org/10.25303/1910rjbt1930215",
+     "title_html": "Production Strategies and Applications of L-asparaginase"
+    },
+    {
+     "title": "Screening of endophytic fungi from Antarctic mosses: Potential production for L-asparaginase free of glutaminase and urease activity",
+     "authors": [
+      "Guilherme Afonso Kessler de Andrade",
+      "Maria Victória Magalhães de Vargas",
+      "Sara Navarrete Bohi Goulart",
+      "Bruna Mota Bernardes",
+      "Jadson Diogo Pereira Bezerra",
+      "Rafael Plá Matielo Lemos",
+      "Filipe de Carvalho Victória",
+      "Margéli Pereira de Albuquerque"
+     ],
+     "year": 2023,
+     "venue": "Journal of Biotechnology",
+     "doi": "10.1016/j.jbiotec.2023.10.001",
+     "url": "https://doi.org/10.1016/j.jbiotec.2023.10.001",
+     "title_html": "Screening of endophytic fungi from Antarctic mosses: Potential production for L-asparaginase free of glutaminase and urease activity"
+    },
+    {
+     "title": "Exploring current scenario and developments in the field of microbial L-asparaginase production and applications: A review",
+     "authors": [
+      "Payal G. Patel",
+      "Haresh Z. Panseriya",
+      "Anjana K. Vala",
+      "Bharti P. Dave",
+      "Haren B. Gosai"
+     ],
+     "year": 2022,
+     "venue": "Process Biochemistry",
+     "doi": "10.1016/j.procbio.2022.07.029",
+     "url": "https://doi.org/10.1016/j.procbio.2022.07.029",
+     "title_html": "Exploring current scenario and developments in the field of microbial L-asparaginase production and applications: A review"
+    },
+    {
+     "title": "Genomic analysis and plant growth-promoting potential of a Serratia marcescens isolated from food",
+     "authors": [
+      "Cristiane Rodrigues Silva",
+      "Rafael Monção Miller",
+      "Bárbara Costa Pereira",
+      "Lílian Aveleda",
+      "Victor Augustus Marin"
+     ],
+     "year": 2022,
+     "venue": "Research Society and Development",
+     "doi": "10.33448/rsd-v11i1.24799",
+     "url": "https://doi.org/10.33448/rsd-v11i1.24799",
+     "title_html": "Genomic analysis and plant growth-promoting potential of a <i>Serratia marcescens</i> isolated from food"
+    },
+    {
+     "title": "Conception d’itinéraires culturaux innovants valorisant les ressources microbiennes du sol pour optimiser durablement le rendement de la culture de la tomate",
+     "authors": [
+      "Maïwenn L'Hoir"
+     ],
+     "year": 2021,
+     "venue": "theses.fr (ABES)",
+     "doi": "10.70675/fd70cbe5za86bz422dz9373z8070f858ba1f",
+     "url": "https://doi.org/10.70675/fd70cbe5za86bz422dz9373z8070f858ba1f",
+     "title_html": "Conception d’itinéraires culturaux innovants valorisant les ressources microbiennes du sol pour optimiser durablement le rendement de la culture de la tomate"
+    },
+    {
+     "title": "Compost Inoculated with Fungi from a Mangrove Habitat Improved the Growth and Disease Defense of Vegetable Plants",
+     "authors": [
+      "Fuád Ameén",
+      "Ali A. Al-Homaidan"
+     ],
+     "year": 2020,
+     "venue": "Sustainability",
+     "doi": "10.3390/su13010124",
+     "url": "https://doi.org/10.3390/su13010124",
+     "title_html": "Compost Inoculated with Fungi from a Mangrove Habitat Improved the Growth and Disease Defense of Vegetable Plants"
+    },
+    {
+     "title": "El superhéroe y el discurso del poder: un análisis comparado de la década de 1960 a através de The X-MEN, DOOM PATROL y los films BATMAN y X-MEN: FIRST CLASS",
+     "authors": [
+      "Federico Angelomé"
+     ],
+     "year": 2015,
+     "venue": "Cordis Revista Eletrônica de História Social da Cidade",
+     "doi": "",
+     "url": "https://revistas.pucsp.br/index.php/cordis/article/view/24799",
+     "title_html": "El superhéroe y el discurso del poder: un análisis comparado de la década de 1960 a através de The X-MEN, DOOM PATROL y los films BATMAN y X-MEN: FIRST CLASS"
+    }
+   ]
+  },
+  "202003": {
+   "openalex": "W4366153782",
+   "works": [
+    {
+     "title": "Phylogenetic and Taxonomic Study of Asteroconium saccardoi: A Fungal Species with Aster-shaped Spores Infecting Machilus thunbergii",
+     "authors": [
+      "Dong Jae Lee",
+      "Ji‐Hyun Park",
+      "Young‐Joon Choi"
+     ],
+     "year": 2025,
+     "venue": "Mycobiology",
+     "doi": "10.1080/12298093.2025.2457192",
+     "url": "https://doi.org/10.1080/12298093.2025.2457192",
+     "title_html": "Phylogenetic and Taxonomic Study of <i>Asteroconium saccardoi</i>: A Fungal Species with Aster-shaped Spores Infecting <i>Machilus thunbergii</i>"
+    },
+    {
+     "title": "Freshwater fungi from southern Australia: Minivolcanus unicellularis gen. et. sp. nov. and Achrochaeta rivulata sp. nov.",
+     "authors": [
+      "Sally C. Fryar",
+      "Martina Réblová",
+      "David Catcheside"
+     ],
+     "year": 2023,
+     "venue": "Australian Journal of Taxonomy",
+     "doi": "10.54102/ajt.gqppy",
+     "url": "https://doi.org/10.54102/ajt.gqppy",
+     "title_html": "Freshwater fungi from southern Australia: <i>Minivolcanus unicellularis</i> gen. et. sp. nov. and <i>Achrochaeta rivulata</i> sp. nov."
+    },
+    {
+     "title": "Current Insight into Traditional and Modern Methods in Fungal Diversity Estimates",
+     "authors": [
+      "Ajay Kumar Gautam",
+      "Rajnish Kumar Verma",
+      "Shubhi Avasthi",
+      "Sushma Sushma",
+      "Yogita Bohra",
+      "Bandarupalli Devadatha",
+      "Mekala Niranjan",
+      "Nakarin Suwannarach"
+     ],
+     "year": 2022,
+     "venue": "Journal of Fungi",
+     "doi": "10.3390/jof8030226",
+     "url": "https://doi.org/10.3390/jof8030226",
+     "title_html": "Current Insight into Traditional and Modern Methods in Fungal Diversity Estimates"
+    },
+    {
+     "title": "https://www.coelomycetes.org: Databank that contributes for the classification, identification and nomenclature of Coelomycetes",
+     "authors": [],
+     "year": 2021,
+     "venue": "Asian Journal of Mycology",
+     "doi": "10.5943/ajom/4/2/8",
+     "url": "https://doi.org/10.5943/ajom/4/2/8",
+     "title_html": "https://www.coelomycetes.org: Databank that contributes for the classification, identification and nomenclature of Coelomycetes"
+    }
+   ]
+  },
+  "202002": {
+   "openalex": "W4366153669",
+   "works": [
+    {
+     "title": "New records and a checklist of Xylaria from Andaman and Nicobar Islands",
+     "authors": [
+      "Vemuri Venkateswara Sarma"
+     ],
+     "year": 2025,
+     "venue": "Kavaka",
+     "doi": "10.36460/kavaka/61/1/2025/55-74",
+     "url": "https://doi.org/10.36460/kavaka/61/1/2025/55-74",
+     "title_html": "New records and a checklist of <i>Xylaria</i> from Andaman and Nicobar Islands"
+    },
+    {
+     "title": "Taxonomy and systematics of micro-fungi associated with Coffea in southern China and northern Thailand",
+     "authors": [
+      "Li Lu",
+      "Samantha C. Karunarathna",
+      "Yin-Ru Xiong",
+      "Li-Su Han",
+      "Xue-Mei Chen",
+      "Rui-Fang Xu",
+      "XF Liu",
+      "Xiang‐Yu Zeng",
+      "Dong-Qin Dai",
+      "Abdallah Mohamed Elgorban",
+      "Ruvishika S. Jayawardena",
+      "Kevin D. Hyde",
+      "Saowaluck Tibpromma"
+     ],
+     "year": 2025,
+     "venue": "Fungal Diversity",
+     "doi": "10.1007/s13225-025-00566-x",
+     "url": "https://doi.org/10.1007/s13225-025-00566-x",
+     "title_html": "Taxonomy and systematics of micro-fungi associated with <i>Coffea</i> in southern China and northern Thailand"
+    },
+    {
+     "title": "Fungal diversity notes 1611–1716: taxonomic and phylogenetic contributions on fungal genera and species emphasis in south China",
+     "authors": [
+      "Indunil Chinthani Senanayake",
+      "Walter Rossi",
+      "Marco Leonardi",
+      "Alex Weir",
+      "Mark McHugh",
+      "Kunhiraman C. Rajeshkumar",
+      "Rajnish Kumar Verma",
+      "Samantha C. Karunarathna",
+      "Saowaluck Tibpromma",
+      "Nikhil Ashtekar",
+      "Sreejith K. Ashtamoorthy",
+      "Sanjay Raveendran",
+      "Gurmeet Kour",
+      "Aishwarya Singh",
+      "Saúl de la Peña Lastra",
+      "Antonio Mateos",
+      "Miroslav Kolařík",
+      "Vladimír Antonín",
+      "Hana Ševčíková",
+      "Fernando Esteve-Raventós",
+      "Ellen Larsson",
+      "Fermin Pancorbo",
+      "Gabriel H. Moreno",
+      "A Altés",
+      "Yolanda Turégano",
+      "Tian‐Ye Du",
+      "Li Lu",
+      "Qirui Li",
+      "Ji-Chuan Kang",
+      "Sugantha Gunaseelan",
+      "Kezhocuyi Kezo",
+      "Malarvizhi Kaliyaperumal",
+      "Jizhen Fu",
+      "Milan C. Samarakoon",
+      "Yusufjon Gafforov",
+      "Shakhnoza Teshaboeva",
+      "Pradeep C. Kunjan",
+      "Arya Chamaparambath",
+      "Adam Flakus",
+      "Javier Etayo",
+      "Pamela Rodriguez Flakus",
+      "Mikhail P. Zhurbenko",
+      "Nimali Indeewari De Silva",
+      "Danushka Sandaruwan Tennakoon",
+      "K. P. Deepna Latha",
+      "P. Manimohan",
+      "K. N. Anil Raj",
+      "Mark Seasat Calabon",
+      "Abdollah Ahmadpour",
+      "Zeinab Heidarian",
+      "Zahra Alavi",
+      "Fatemeh Alavi",
+      "Youbert Ghosta",
+      "Razmig Azizi",
+      "Mei Luo",
+      "Min-Ping Zhao",
+      "Nuwan D. Kularathnage",
+      "Hua Li",
+      "Yun-Hui Yang",
+      "Chun-Fang Liao",
+      "Hai-Jun Zhao",
+      "Anis Sri Lestari",
+      "Subashini C. Jayasiri",
+      "Feng-Ming Yu",
+      "Lei Lei",
+      "Jian‐Wei Liu",
+      "Omid Karimi",
+      "Song-Ming Tang",
+      "Ya-Ru Sun",
+      "Yong Wang",
+      "Ming Zeng",
+      "Zin Hnin Htet",
+      "Benedetto Teodoro Linaldeddu",
+      "Artur Alves",
+      "Alan J. L. Phillips",
+      "Carlo Bregant",
+      "Lucio Montecchio",
+      "André De Kesel",
+      "Vincent P. Hustad",
+      "Andrew N. Miller",
+      "Федосова Анна Григорьевна",
+      "Viktor Kučera",
+      "Mubashar Raza",
+      "Muzammil Hussain",
+      "Yanpeng Chen",
+      "Vinodhini Thiyagaraja",
+      "Deecksha Gomdola",
+      "Achala R. Rathnayaka",
+      "Asha Janadaree Dissanayake",
+      "Nakarin Suwannarach",
+      "Sinang Hongsanan",
+      "Sajeewa S. N. Maharachchikumbura",
+      "Lakmali S. Dissanayake",
+      "Nalin N. Wijayawardene",
+      "Rungtiwa Phookamsak",
+      "Saisamorn Lumyong",
+      "E.B. Gareth Jones",
+      "Neelamanie Yapa",
+      "Dhanushka N. Wanasinghe",
+      "Ning Xie"
+     ],
+     "year": 2023,
+     "venue": "Fungal Diversity",
+     "doi": "10.1007/s13225-023-00523-6",
+     "url": "https://doi.org/10.1007/s13225-023-00523-6",
+     "title_html": "Fungal diversity notes 1611–1716: taxonomic and phylogenetic contributions on fungal genera and species emphasis in south China"
+    },
+    {
+     "title": "Palm Fungi and Their Key Role in Biodiversity Surveys: A Review",
+     "authors": [
+      "Diana Santos Pereira",
+      "Alan J. L. Phillips"
+     ],
+     "year": 2023,
+     "venue": "Journal of Fungi",
+     "doi": "10.3390/jof9111121",
+     "url": "https://doi.org/10.3390/jof9111121",
+     "title_html": "Palm Fungi and Their Key Role in Biodiversity Surveys: A Review"
+    },
+    {
+     "title": "Fungal diversity notes 1387–1511: taxonomic and phylogenetic contributions on genera and species of fungal taxa",
+     "authors": [
+      "Saranyaphat Boonmee",
+      "Dhanushka N. Wanasinghe",
+      "Mark Seasat Calabon",
+      "Naruemon Huanraluek",
+      "S Chandrasiri",
+      "Gareth E. Jones",
+      "Walter Rossi",
+      "Marco Leonardi",
+      "Sanjay Kumar Singh",
+      "Shiwali Rana",
+      "Paras Nath Singh",
+      "Deepak Kumar Maurya",
+      "Ajay C. Lagashetti",
+      "Deepika Choudhary",
+      "Yu‐Cheng Dai",
+      "Changlin Zhao",
+      "Yan-Hong Mu",
+      "Hai‐Sheng Yuan",
+      "Shuang‐Hui He",
+      "Rungtiwa Phookamsak",
+      "Hong-Bo Jiang",
+      "María Paz Martín",
+      "Margarita Dueñas",
+      "María Teresa Telleria",
+      "Izabela Kałucka",
+      "Andrzej M. Jagodziński",
+      "Kare Liimatainen",
+      "Diana Santos Pereira",
+      "Alan J. L. Phillips",
+      "Nakarin Suwannarach",
+      "Jaturong Kumla",
+      "Surapong Khuna",
+      "Saisamorn Lumyong",
+      "Tarynn B. Potter",
+      "Roger Graham Shivas",
+      "Adam Sparks",
+      "Niloofar Vaghefi",
+      "Mohamed A. Abdel‐Wahab",
+      "Faten Awad Abdel-Aziz",
+      "Guojie Li",
+      "Wen-Fei Lin",
+      "Upendra Singh",
+      "R. P. Bhatt",
+      "Hyang Burm Lee",
+      "Thuong T. T. Nguyen",
+      "Paul M. Kirk",
+      "Arun Kumar Dutta",
+      "Krishnendu Acharya",
+      "Vemuri Venkateswara Sarma",
+      "Mekala Niranjan",
+      "Kunhiraman C. Rajeshkumar",
+      "Nikhil Ashtekar",
+      "Sneha S. Lad",
+      "Nalin N. Wijayawardene",
+      "Darbe J. Bhat",
+      "Rong-Ju Xu",
+      "Subodini Nuwanthika Wijesinghe",
+      "H. F. Shen",
+      "Zong-Long Luo",
+      "Jingyi Zhang",
+      "Phongeun Sysouphanthong",
+      "Naritsada Thongklang",
+      "Dan-Feng Bao",
+      "Janith V. S. Aluthmuhandiram",
+      "Jafar Abdollahzadeh",
+      "Alireza Javadi",
+      "Francesco Dovana",
+      "Muhammad Usman",
+      "Abdul Nasir Khalid",
+      "Asha Janadaree Dissanayake",
+      "Anusha Telagathoti",
+      "Maraike Probst",
+      "Ursula Peintner",
+      "Isaac Garrido‐Benavent",
+      "Lilla Bóna",
+      "Zsolt Merényi",
+      "Lajos Boros",
+      "Zoltán Bratek",
+      "J. Benjamin Stielow",
+      "Ning Jiang",
+      "Chengming Tian",
+      "Esmaeil Shams",
+      "Farzaneh Dehghanizadeh",
+      "Adel Pordel",
+      "Mohammad Javan-Nikkhah",
+      "Teodor T. Denchev",
+      "Cvetomir M. Denchev",
+      "Martin Kemler",
+      "Dominik Begerow",
+      "Chun-Ying Deng",
+      "Emma Harrower",
+      "Tohir A. Bozorov",
+      "T. N. Kholmuradova",
+      "Yusufjon Gafforov",
+      "Aziz Abdurazakov",
+      "Jianchu Xu",
+      "Peter E. Mortimer",
+      "Guang-Cong Ren",
+      "Rajesh Jeewon",
+      "Sajeewa S. N. Maharachchikumbura"
+     ],
+     "year": 2021,
+     "venue": "Fungal Diversity",
+     "doi": "10.1007/s13225-021-00489-3",
+     "url": "https://doi.org/10.1007/s13225-021-00489-3",
+     "title_html": "Fungal diversity notes 1387–1511: taxonomic and phylogenetic contributions on genera and species of fungal taxa"
+    },
+    {
+     "title": "Fungal diversity notes 1036–1150: taxonomic and phylogenetic contributions on genera and species of fungal taxa",
+     "authors": [
+      "Kevin D. Hyde",
+      "Danushka Sandaruwan Tennakoon",
+      "Rajesh Jeewon",
+      "Darbhe Jayarama Bhat",
+      "Sajeewa S. N. Maharachchikumbura",
+      "Walter Rossi",
+      "Marco Leonardi",
+      "Hyang Burm Lee",
+      "Hye Yeon Mun",
+      "Jos A. M. P. Houbraken",
+      "Thuong T. T. Nguyen",
+      "Sun Jeong Jeon",
+      "Jens C. Frisvad",
+      "Dhanushka N. Wanasinghe",
+      "Robert Lücking",
+      "André Aptroot",
+      "Marcela Eugênia da Silva Cáceres",
+      "Samantha C. Karunarathna",
+      "Sinang Hongsanan",
+      "Rungtiwa Phookamsak",
+      "Nimali Indeewari De Silva",
+      "Kasun Madhusanka Thambugala",
+      "Ruvishika S. Jayawardena",
+      "Indunil Chinthani Senanayake",
+      "Saranyaphat Boonmee",
+      "Jie Chen",
+      "Zong-Long Luo",
+      "Chayanard Phukhamsakda",
+      "Olinto Liparini Pereira",
+      "Vanessa Pereira de Abreu",
+      "André Wilson Campos Rosado",
+      "Bart Buyck",
+      "Émile Randrianjohany",
+      "Valérie Hofstetter",
+      "Tatiana Baptista Gibertoni",
+      "Adriene Mayra da Silva Soares",
+      "Helio Longoni Plautz",
+      "Helen Maria Pontes Sotão",
+      "William Kalhy Silva Xavier",
+      "Jadson Diogo Pereira Bezerra",
+      "Thays Gabrielle Lins de Oliveira",
+      "Cristina Maria de Souza‐Motta",
+      "Oliane Maria Correia Magalhães",
+      "Digvijayini Bundhun",
+      "Dulanjalee Lakmali Harishchandra",
+      "Ishara S. Manawasinghe",
+      "Wei Dong",
+      "Shengnan Zhang",
+      "Dan-Feng Bao",
+      "Milan C. Samarakoon",
+      "Dhandevi Pem",
+      "Anuruddha Karunarathna",
+      "Chuan-Gen Lin",
+      "Jing Yang",
+      "Rekhani H. Perera",
+      "Vinit Kumar",
+      "Shi-Ke Huang",
+      "Monika C. Dayarathne",
+      "Anusha H. Ekanayaka",
+      "Subashini C. Jayasiri",
+      "Yuan-Pin Xiao",
+      "Sirinapa Konta",
+      "Tuula Niskanen",
+      "Kare Liimatainen",
+      "Yu‐Cheng Dai",
+      "Xiao-Hong Ji",
+      "Xue-Mei Tian",
+      "Armin Mešić",
+      "Sanjay Kumar Singh",
+      "Kunthida Phutthacharoen",
+      "Lei Cai",
+      "Touny Sorvongxay",
+      "Vinodhini Thiyagaraja",
+      "Chada Norphanphoun",
+      "Napalai Chaiwan",
+      "Yong‐Zhong Lu",
+      "Hong-Bo Jiang",
+      "Jin-Feng Zhang",
+      "Pranami D. Abeywickrama",
+      "Janith V. S. Aluthmuhandiram",
+      "Rashika S. Brahmanage",
+      "Ming Zeng",
+      "Kandawatte W. Thilini Chethana",
+      "De-Ping Wei",
+      "Martina Réblová",
+      "Jacques Fournier",
+      "Jana Nekvindová",
+      "Renan do Nascimento Barbosa",
+      "José Ewerton Felinto dos Santos",
+      "Neiva Tinti de Oliveira",
+      "Guojie Li",
+      "Damien Ertz",
+      "Qiu-Ju Shang",
+      "Alan J. L. Phillips",
+      "Chang-Hsin Kuo",
+      "Erio Camporesi",
+      "Timur S. Bulgakov",
+      "Saisamorn Lumyong",
+      "E. B. Gareth Jones",
+      "Putarak Chomnunti"
+     ],
+     "year": 2019,
+     "venue": "Fungal Diversity",
+     "doi": "10.1007/s13225-019-00429-2",
+     "url": "https://doi.org/10.1007/s13225-019-00429-2",
+     "title_html": "Fungal diversity notes 1036–1150: taxonomic and phylogenetic contributions on genera and species of fungal taxa"
+    }
+   ]
+  },
+  "202001": {
+   "openalex": "W4366206390",
+   "works": [
+    {
+     "title": "Checklist, typification information, and nomenclature status of rust fungi originated in India",
+     "authors": [
+      "Shubhi Avasthi",
+      "Ajay Kumar Gautam",
+      "Rajnish Kumar Verma",
+      "Mekala Niranjan",
+      "Kunhiraman C. Rajeshkumar",
+      "Samantha C. Karunarathna"
+     ],
+     "year": 2025,
+     "venue": "Phytotaxa",
+     "doi": "10.11646/phytotaxa.713.1.1",
+     "url": "https://doi.org/10.11646/phytotaxa.713.1.1",
+     "title_html": "Checklist, typification information, and nomenclature status of rust fungi originated in India"
+    },
+    {
+     "title": "Le piante erbacee spontanee sui marciapiedi della città",
+     "authors": [
+      "Giovanni Segneri"
+     ],
+     "year": 2024,
+     "venue": "Rivista micologica romana. Bollettino dell’Associazione Micologica Ecologica Romana",
+     "doi": "",
+     "url": "https://www.ameronlus.it/ojs/index.php/rmr/article/view/333",
+     "title_html": "Le piante erbacee spontanee sui marciapiedi della città"
+    },
+    {
+     "title": "A Study of Diversity of Pathogenic Fungi on Herbaceous Flora of Kanglung, Trashigang",
+     "authors": [
+      "Chimey Tenzin Chimey Tenzin",
+      "Tshering Lhamo",
+      "Dawa Zangmo",
+      "Sadruddin"
+     ],
+     "year": 2023,
+     "venue": "Sherub Doenme The Research Journal of Sherubtse College",
+     "doi": "10.17102/sherubdoenme.16.2023.08",
+     "url": "http://dx.doi.org/10.17102/sherubdoenme.16.2023.08",
+     "title_html": "A Study of Diversity of Pathogenic Fungi on Herbaceous Flora of Kanglung, Trashigang"
+    },
+    {
+     "title": "Insights into Diversity, Distribution, and Systematics of Rust Genus Puccinia",
+     "authors": [
+      "Shubhi Avasthi",
+      "Ajay Kumar Gautam",
+      "Mekala Niranjan",
+      "Rajnish Kumar Verma",
+      "Samantha C. Karunarathna",
+      "Ashwani Kumar",
+      "Nakarin Suwannarach"
+     ],
+     "year": 2023,
+     "venue": "Journal of Fungi",
+     "doi": "10.3390/jof9060639",
+     "url": "https://doi.org/10.3390/jof9060639",
+     "title_html": "Insights into Diversity, Distribution, and Systematics of Rust Genus <i>Puccinia</i>"
+    },
+    {
+     "title": "Current status of research on Rust fungi (Pucciniales) in India",
+     "authors": [],
+     "year": 2021,
+     "venue": "Asian Journal of Mycology",
+     "doi": "10.5943/ajom/4/1/5",
+     "url": "https://doi.org/10.5943/ajom/4/1/5",
+     "title_html": "Current status of research on Rust fungi (Pucciniales) in India"
+    },
+    {
+     "title": "First report of rust caused by Puccinia oxalidis on Oxalis debilis in India",
+     "authors": [
+      "Nitika Bansal",
+      "Ratnaboli Bose",
+      "Amit Pandey",
+      "Maneesh S. Bhandari",
+      "Shailesh Pandey"
+     ],
+     "year": 2021,
+     "venue": "Journal of Plant Pathology",
+     "doi": "10.1007/s42161-021-01013-x",
+     "url": "https://doi.org/10.1007/s42161-021-01013-x",
+     "title_html": "First report of rust caused by <i>Puccinia oxalidis</i> on <i>Oxalis debilis</i> in India"
+    },
+    {
+     "title": "Neosporidesmium himachalense sp. nov. from India and Neosporidesmina gen. nov. to accommodate N. micheliae",
+     "authors": [
+      "Rajnish Kumar Verma",
+      "Indu Bhushan Prasher",
+      "Sushma Sushma",
+      "Ajay Kumar Gautam",
+      "Kunhiraman C. Rajeshkumar",
+      "Ashish Kumar",
+      "Rafael F. Castañeda-Ruíz"
+     ],
+     "year": 2021,
+     "venue": "Mycotaxon",
+     "doi": "10.5248/136.587",
+     "url": "https://doi.org/10.5248/136.587",
+     "title_html": "<i>Neosporidesmium himachalense</i> sp. nov. from India and <i>Neosporidesmina</i> gen. nov. to accommodate <i>N. micheliae</i>"
+    }
+   ]
+  },
+  "201901": {
+   "openalex": "W2996332907",
+   "works": []
+  }
+ }
+}

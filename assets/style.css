@@ -480,3 +480,7 @@ mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;bo
 }
 /* claret buttons on navy: faint light edge */
 .hero .btn-primary,.article-top .btn-primary{box-shadow:0 0 0 1px rgba(255,255,255,.22)}
+
+/* cited by */
+.art-kicker .cited-link{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.cited-src{color:var(--ink-3);margin-top:10px}

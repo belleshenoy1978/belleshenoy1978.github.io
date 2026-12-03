@@ -68,6 +68,11 @@ def load():
         a["references"] = x.get("references", [])
         ft = os.path.join(DATA, "fulltext", a["id"] + ".html")  # made by tools/fulltext.py from the final Word file
         a["fulltext"] = open(ft, encoding="utf-8").read() if os.path.exists(ft) else ""
+    cp = os.path.join(DATA, "cited_by.json")  # made by tools/fetch_cited_by.py (OpenAlex)
+    cited = json.load(open(cp, encoding="utf-8")) if os.path.exists(cp) else {}
+    for a in arts:
+        a["cited_by"] = cited.get("articles", {}).get(a["id"], {}).get("works", [])
+        a["cited_updated"] = cited.get("updated", "")
     pages = {}
     for f in os.listdir(os.path.join(DATA, "pages")):
         pages[f[:-5]] = open(os.path.join(DATA, "pages", f), encoding="utf-8").read()
@@ -397,6 +402,28 @@ def ref_html(r):
     return re.sub(r"https?://[^\s<]+|(?:doi:\s*|DOI:\s*)?\b10\.\d{4,9}/[^\s<]+", link, t)
 
 
+def cited_html(a):
+    """The "Cited by" section: works that cite this article, newest first, each with its DOI."""
+    items = []
+    for w in a["cited_by"]:
+        names = [n for n in w["authors"] if n]
+        who = ", ".join(names[:3]) + (" et al." if len(names) > 3 else "")
+        title = w.get("title_html") or esc(re.sub(r"<[^>]+>", "", w["title"]))  # italics come from tools/fetch_cited_by.py (GBIF)
+        bits = [esc(who) + (" (%s)" % w["year"] if w["year"] else ""), title + "."]
+        if w["venue"]:
+            bits.append("<i>%s</i>." % esc(w["venue"]))
+        if w["doi"]:
+            bits.append('<a href="https://doi.org/%s" rel="noopener">https://doi.org/%s</a>' % (esc(w["doi"]), esc(w["doi"])))
+        elif w.get("url"):
+            bits.append('<a href="%s" rel="noopener">View article</a> <span class="small">(no DOI)</span>' % esc(w["url"]))
+        items.append("<li>%s</li>" % " ".join(bits))
+    n = len(items)
+    src = 'Source: <a href="https://openalex.org" rel="noopener">OpenAlex</a>%s. Counts can differ from Google Scholar and other indexes.' % (
+        ", updated " + nice_date(a["cited_updated"], True) if a["cited_updated"] else "")
+    lst = ('<ol class="refs cited">%s</ol>' % "".join(items)) if n else "<p>No citing works have been found yet.</p>"
+    return '<section id="cited-by"><h2>Cited by <span class="count">%d</span></h2>%s<p class="small cited-src">%s</p></section>' % (n, lst, src)
+
+
 def build_article(a, prev, nxt, related):
     url = "%s/%s" % (BASE, a["id"])
     abstract = "".join("<p>%s</p>" % p for p in a["abstract"])
@@ -473,10 +500,12 @@ def build_article(a, prev, nxt, related):
     ft_html = ('<section id="fulltext" class="fulltext"><h2>Full text</h2>%s</section>' % a["fulltext"]) if a["fulltext"] else ""
     refs_html = ('<section id="references"><h2>References <span class="count">%d</span></h2><ol class="refs">%s</ol></section>' % (
         len(a["references"]), "".join("<li>%s</li>" % ref_html(r) for r in a["references"]))) if a["references"] else ""
+    cited_sec = cited_html(a)
+    n_cited = len(a["cited_by"])
     body = f"""
 <div class="article-top"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/articles">Articles</a><span>/</span><a href="/articles#y{a['year']}">{a['year']}</a></nav>
-  <div class="art-kicker"><span class="tag tag-oa">{OA_LOGO}Open access</span><span>MycoAsia {a['year']}/{a['number']:02d}</span><span class="dot">·</span><span>Published {nice_date(pub, True)}</span></div>
+  <div class="art-kicker"><span class="tag tag-oa">{OA_LOGO}Open access</span><span>MycoAsia {a['year']}/{a['number']:02d}</span><span class="dot">·</span><span>Published {nice_date(pub, True)}</span>{('<span class="dot">·</span><a class="cited-link" href="#cited-by">Cited by %d</a>' % n_cited) if n_cited else ''}</div>
   <h1 class="art-title">{a['title']}</h1>
   <ul class="art-authors">{authors_html}</ul>
   {affs_html}
@@ -499,6 +528,7 @@ def build_article(a, prev, nxt, related):
     </section>
     {ft_html}
     {refs_html}
+    {cited_sec}
     <section id="licence"><h2>Licence</h2>
       <p class="licence"><a href="https://creativecommons.org/licenses/by/4.0/" class="cc" aria-label="CC BY 4.0"><svg viewBox="0 0 88 31" aria-hidden="true"><rect width="88" height="31" rx="3" fill="currentColor"/><text x="44" y="21" font-size="13" font-family="Inter,Arial" font-weight="600" text-anchor="middle" fill="var(--paper)">CC BY 4.0</text></svg></a><span>© The Author(s) {a['year']}. This is an open-access article distributed under the terms of the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International Licence (CC BY 4.0)</a>, which permits unrestricted use, distribution and reproduction in any medium, provided the original work is properly cited.</span></p>
     </section>
@@ -510,7 +540,7 @@ def build_article(a, prev, nxt, related):
     </div>
     <div class="side-card"><h3>Article history</h3><ol class="timeline">{timeline}</ol></div>
     {'<div class="side-card"><h3>Peer review</h3><dl class="peer">' + peer + '</dl><p class="small">MycoAsia names handling editors and reviewers to recognise their work. <a href="/about-mycoasia/editorial-processes">How review works</a></p></div>' if peer else ''}
-    <div class="side-card"><h3>On this page</h3><ul class="toc"><li><a href="#abstract">Abstract</a></li>{'<li><a href="#summary">Plain language summary</a></li>' if pls else ''}{('<li><a href="#fulltext">Full text</a><ul>' + ft_toc + '</ul></li>') if ft_toc else ''}<li><a href="#cite">How to cite</a></li>{'<li><a href="#references">References</a></li>' if refs_html else ''}<li><a href="#licence">Licence</a></li></ul></div>
+    <div class="side-card"><h3>On this page</h3><ul class="toc"><li><a href="#abstract">Abstract</a></li>{'<li><a href="#summary">Plain language summary</a></li>' if pls else ''}{('<li><a href="#fulltext">Full text</a><ul>' + ft_toc + '</ul></li>') if ft_toc else ''}<li><a href="#cite">How to cite</a></li>{'<li><a href="#references">References</a></li>' if refs_html else ''}<li><a href="#cited-by">Cited by ({n_cited})</a></li><li><a href="#licence">Licence</a></li></ul></div>
     {'<div class="side-card"><h3>More from MycoAsia</h3><ul class="related">' + rel + '</ul></div>' if rel else ''}
   </aside>
 </div>
