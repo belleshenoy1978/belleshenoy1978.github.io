@@ -17,6 +17,7 @@ BASE = "https://www.mycoasia.org"
 SUBMIT = "https://www.mycoasia.in"
 ISSN = "2582-7278"
 GA_ID = "G-4WPR8FHKD0"  # Google Analytics 4 property, same one the Google Site used
+METRICOOL_HASH = "ad7eb544dbcecd5448932ddc36e70ee4"  # Metricool web tracking (brand: MycoAsia)
 sys.stdout.reconfigure(encoding="utf-8")
 
 esc = lambda s: html.escape(s or "", quote=True)
@@ -186,6 +187,7 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
 <link rel="stylesheet" href="/assets/style.css?v={asset_ver("style.css")}">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
+<script>function loadScript(a){{var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}}loadScript(function(){{beTracker.t({{hash:"{METRICOOL_HASH}"}})}});</script>
 {head_extra}
 </head>
 <body class="{body_class}">
