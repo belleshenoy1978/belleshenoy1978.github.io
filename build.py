@@ -232,7 +232,7 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
     </div>
   </div>
   <div class="wrap foot-base">
-    <span>© {year} MycoAsia. Articles are published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="/privacy">Privacy</a></span>
+    <span>© {year} MycoAsia. Articles are published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <span aria-hidden="true">·</span> <a href="/privacy">Privacy</a></span>
     <span>Indexed in DOAJ · ROAD · Google Scholar · OpenAlex · SUDOC · DOIs via Crossref</span>
     <a class="to-top" href="#main">Back to top <span aria-hidden="true">↑</span></a>
   </div>
