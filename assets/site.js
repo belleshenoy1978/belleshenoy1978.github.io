@@ -142,6 +142,28 @@
     run();
     if (year) { var el = document.getElementById("y" + year); if (el) setTimeout(function(){ el.scrollIntoView(); }, 0); }
   }
+  // ---- editorial board finder ----
+  var bq = $("#board-q");
+  if (bq) {
+    var people = $$(".person[data-hay]"), subs = $$(".board-sub"), bcount = $(".board-count"), bempty = $(".board-empty");
+    var brun = function () {
+      var terms = bq.value.toLowerCase().trim().split(/\s+/).filter(Boolean), shown = 0;
+      people.forEach(function (p) {
+        var ok = terms.every(function (t) { return p.getAttribute("data-hay").indexOf(t) !== -1; });
+        p.hidden = !ok; if (ok) shown++;
+      });
+      $$(".people").forEach(function (ul) {
+        var any = $$(".person", ul).some(function (p) { return !p.hidden; });
+        ul.hidden = !any;
+        var h = ul.previousElementSibling;
+        if (h && h.classList.contains("board-sub")) h.hidden = !any;
+      });
+      $$(".board-group").forEach(function (g) { g.hidden = !$$(".person", g).some(function (p) { return !p.hidden; }); });
+      bempty.hidden = shown > 0;
+      bcount.textContent = terms.length ? shown + " of " + people.length + " editors" : "";
+    };
+    bq.addEventListener("input", brun);
+  }
   // ---- polish: header shadow, reading progress, scroll reveal, new since last visit ----
   var sh = $(".site-head");
   var bar = null;

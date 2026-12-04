@@ -689,6 +689,7 @@ def build_board(frag):
                 i += 1
     out = []
     last_group = None
+    stats = {"people": 0, "countries": set(), "areas": []}
     for g, s, people in sections:
         if not people:
             continue
@@ -699,19 +700,34 @@ def build_board(frag):
             out.append('<div class="board-group%s"><h2>%s</h2>' % (" lead-group" if is_lead else "", esc(g or "")))
             last_group = g
         if s:
-            out.append('<h3 class="board-sub">%s</h3>' % esc(s))
+            sid = "area-" + re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+            stats["areas"].append((sid, s, len(people)))
+            out.append('<h3 class="board-sub" id="%s">%s</h3>' % (sid, esc(s)))
         cards = []
         for name, aff in people:
             m = re.search(r'href="([^"]+)"', name)
             nm = plain(name)
+            country = aff.rsplit(",", 1)[-1].strip() if "," in aff else ""
+            stats["people"] += 1
+            if country:
+                stats["countries"].add(country)
+            src = ""
+            if m:
+                host = m.group(1).lower()
+                label = next((v for k, v in (("scholar.google", "Google Scholar"), ("researchgate", "ResearchGate"), ("orcid.org", "ORCID"),
+                                             ("wikipedia", "Wikipedia"), ("linkedin", "LinkedIn")) if k in host), "Profile")
+                src = '<a class="p-src" href="%s" rel="noopener" aria-label="%s: %s">%s<span aria-hidden="true"> ↗</span></a>' % (m.group(1), esc(label), esc(nm), esc(label))
             ws = [w for w in re.sub(r"^(Dr|Prof|Mr|Ms|Mrs)\.?\s+", "", nm).replace("(", "").split() if w[:1].isalpha()]
             initials = (ws[0][0] + (ws[-1][0] if len(ws) > 1 else "")).upper() if ws else ""
             link = ('<a href="%s" rel="noopener">%s</a>' % (m.group(1), esc(nm))) if m else esc(nm)
-            cards.append('<li class="person"><span class="avatar av%d" aria-hidden="true">%s</span><div><p class="p-name">%s</p><p class="p-aff">%s</p></div></li>' % (sum(map(ord, nm)) % 5, initials, link, esc(aff)))
+            hay = " ".join([nm, aff, s or g or ""]).lower()
+            meta = ('<span class="p-country">%s</span>' % esc(country) if country else "") + src
+            cards.append('<li class="person" data-hay="%s"><span class="avatar av%d" aria-hidden="true">%s</span><div><p class="p-name">%s</p><p class="p-aff">%s</p>%s</div></li>' % (
+                esc(hay), sum(map(ord, nm)) % 5, initials, link, esc(aff), ('<p class="p-meta">%s</p>' % meta) if meta else ""))
         lead = ' lead' if g and (g.startswith("Editor-in-Chief") or g.startswith("Managing")) else ""
         out.append('<ul class="people%s">%s</ul>' % (lead, "".join(cards)))
     out.append("</div>")
-    return "".join(out)
+    return "".join(out), stats
 
 
 def prose_page(path, title, frag, active, lede=""):
@@ -825,13 +841,28 @@ def main():
         urls.append(write("/" + slug, page("/" + slug, title, prose_page("/" + slug, title, frag, "/" + slug, lede.get(slug, "")), "/" + slug,
                                            desc=seo_desc.get(slug, lede.get(slug, "")), head_extra=crumbs_ld(trail))))
 
-    board = build_board(pages["editorial-board"])
+    board, bstats = build_board(pages["editorial-board"])
+    area_chips = "".join('<a class="chip" href="#%s">%s <span>%d</span></a>' % (i, esc(t), n) for i, t, n in bstats["areas"])
     bbody = f"""
 <div class="page-head"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Editorial Board</span></nav>
   <h1>Editorial Board</h1><p class="lede">An international team of mycologists who handle manuscripts and guide the journal.</p>
+  <ul class="board-stats">
+    <li><b>{bstats["people"]}</b> editors</li><li><b>{len(bstats["countries"])}</b> countries</li><li><b>{len(bstats["areas"])}</b> subject areas</li>
+  </ul>
+  <div class="board-tools">
+    <label class="search-big"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="board-q" type="search" placeholder="Find an editor by name, institution, country or area" aria-label="Find an editor" autocomplete="off"></label>
+    <nav class="chips board-areas" aria-label="Subject areas">{area_chips}</nav>
+  </div>
+  <p class="board-count" aria-live="polite"></p>
 </div></div>
-<div class="wrap board">{board}</div>"""
+<div class="wrap board">{board}
+<p class="board-empty" hidden>No editor matches that search.</p>
+<section class="board-join" aria-labelledby="join-h">
+  <div><h2 id="join-h">Join MycoAsia's reviewers and editors</h2>
+  <p>We welcome mycologists from every country and career stage. Sign in to the submission system, then apply. The Editorial Office reviews every application.</p></div>
+  <div class="cta-row"><a class="btn btn-primary" href="{SUBMIT}/apply/reviewer">Apply to review</a><a class="btn btn-ghost" href="{SUBMIT}/apply/editor">Apply to join the board</a></div>
+</section></div>"""
     urls.append(write("/editorial-board", page("/editorial-board", "Editorial Board", bbody, "/editorial-board",
                                                desc="Meet the Editor-in-Chief, Managing Editor and international associate editors of MycoAsia, the diamond open-access journal of modern mycology.",
                                                head_extra=crumbs_ld([("Home", "/"), ("Editorial Board", "/editorial-board")]))))
