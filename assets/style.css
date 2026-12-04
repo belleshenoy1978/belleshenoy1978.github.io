@@ -725,19 +725,14 @@ html{scrollbar-color:color-mix(in srgb,var(--sky) 45%,transparent) transparent}
 .feature-doi:hover{color:var(--accent)!important}
 .feature-card .since-pill{background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
 
-/* footer */
-.site-foot{color:var(--ink-2);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300' fill='none' stroke='%2324538f' stroke-width='1' stroke-linecap='round'%3E%3Cg opacity='.13'%3E%3Cpath d='M0 250c70-20 110-70 180-66s110 52 180 26 90-100 170-94 70 40 90 30'/%3E%3Cpath d='M180 184c-10-40 6-80 46-100M360 210c20 30 64 40 104 32M530 116c6-40 36-64 70-70'/%3E%3Cpath d='M0 170c50 6 90-16 120-52s76-48 120-30M460 250c34-18 70-12 100 12'/%3E%3Cpath d='M226 84c24-12 36-36 30-66M100 120c-6-30 6-60 30-78'/%3E%3C/g%3E%3Cg fill='%230f6b66' stroke='none' opacity='.35'%3E%3Ccircle cx='180' cy='184' r='2.4'/%3E%3Ccircle cx='360' cy='210' r='2.4'/%3E%3Ccircle cx='530' cy='116' r='2'/%3E%3Ccircle cx='226' cy='84' r='2'/%3E%3Ccircle cx='120' cy='118' r='2'/%3E%3C/g%3E%3C/svg%3E") left -60px bottom -40px/760px auto no-repeat,radial-gradient(700px 300px at 100% 0%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 70%),var(--paper-2);border-top:1px solid var(--line)}
-.site-foot a{color:var(--forest-2)}
-.site-foot a:hover{color:var(--accent)}
-.site-foot h2,.site-foot h3{color:var(--ink)}
-.brand-foot{color:var(--ink)}
-.brand-foot .brand-sub{color:var(--ink-3)}
-.social a{border-color:var(--line);background:var(--card)}
-.social a:hover{background:var(--card)}
-.site-foot .social a:hover{border-color:var(--accent)}
-.foot-base{color:var(--ink-3);border-top-color:var(--line)}
-.to-top{color:var(--accent)!important}
-.to-top:hover{color:var(--forest)!important}
+/* footer: navy (the one dark band on the site; navy base rules above)
+   text #c3d2e6 on #081a33 ~ 11:1, links #e6edf6 ~ 15:1, mint #7fd1c7 ~ 9:1 */
+.site-foot{border-top:0}
+.site-foot a{color:#e6edf6}
+.site-foot a:hover{color:#7fd1c7}
+.site-foot .social a:hover{border-color:#7fd1c7}
+.to-top{color:#7fd1c7!important}
+.to-top:hover{color:#fff!important}
 
 /* beta notice banner on article pages */
 .site-alert{background:color-mix(in srgb,var(--accent) 10%,var(--paper));color:var(--ink-2);border-bottom:1px solid color-mix(in srgb,var(--accent) 25%,var(--line))}
