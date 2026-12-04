@@ -232,7 +232,7 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
     </div>
   </div>
   <div class="wrap foot-base">
-    <span>© {year} MycoAsia. Articles are published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span>
+    <span>© {year} MycoAsia. Articles are published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="/privacy">Privacy</a></span>
     <span>Indexed in DOAJ · ROAD · Google Scholar · OpenAlex · SUDOC · DOIs via Crossref</span>
     <a class="to-top" href="#main">Back to top <span aria-hidden="true">↑</span></a>
   </div>
@@ -792,6 +792,7 @@ def main():
         "about-mycoasia/guidelines-for-reviewers": "What we ask of the experts who review for MycoAsia.",
         "about-mycoasia/guidelines-for-editors": "Responsibilities of MycoAsia's handling editors.",
         "contact-us": "We welcome enquiries from authors, reviewers, readers and the wider mycology community.",
+        "privacy": "What information MycoAsia collects on this website and how it is used.",
     }
     titles = {
         "about-mycoasia/journal-information": "Journal Information",
@@ -801,6 +802,7 @@ def main():
         "about-mycoasia/guidelines-for-reviewers": "Guidelines for Reviewers",
         "about-mycoasia/guidelines-for-editors": "Guidelines for Editors",
         "contact-us": "Contact Us",
+        "privacy": "Privacy",
     }
     seo_desc = {
         "about-mycoasia/journal-information": "About MycoAsia, the diamond open-access journal of modern mycology: aims and scope, article types, peer review, open-access licence, indexing and publication policies.",
@@ -817,6 +819,8 @@ def main():
             frag = frag.replace("{{REVIEW_TIMES}}", review_times(arts))
         if slug == "contact-us":
             frag = re.sub(r"^\s*<h2>Contact Us</h2>\s*<p>.*?</p>", "", frag, flags=re.S)
+        if slug == "privacy":
+            frag = re.sub(r"^\s*<h2>Privacy</h2>\s*<p>.*?</p>", "", frag, flags=re.S)
         trail = [("Home", "/")] + ([("About", "/about-mycoasia/journal-information")] if slug.startswith("about-mycoasia") and slug != "about-mycoasia/journal-information" else []) + [(title, "/" + slug)]
         urls.append(write("/" + slug, page("/" + slug, title, prose_page("/" + slug, title, frag, "/" + slug, lede.get(slug, "")), "/" + slug,
                                            desc=seo_desc.get(slug, lede.get(slug, "")), head_extra=crumbs_ld(trail))))
