@@ -248,6 +248,15 @@ def visitors_page():
     return page("/visitors", "Visitors around the world", body,
                 desc="Where MycoAsia's readers come from: a world map of daily visitor counts by country.")
 
+
+def pdf_href(a, absolute=False):
+    """The article's PDF on this site (/pdf/mycoasia-YYYY-NN.pdf), so Google Scholar finds the full text on the
+    journal's own domain; falls back to the stored external link if the file is missing."""
+    name = "/pdf/mycoasia-%s-%s.pdf" % (a["id"][:4], a["id"][4:])
+    if os.path.exists(os.path.join(ROOT, name.lstrip("/"))):
+        return (BASE + name) if absolute else name
+    return a["pdf_url"]
+
 def page(path, title, body, active=None, desc="", head_extra="", canonical=None, body_class="", noindex=False):
     canonical = canonical or (BASE + (path if path != "/" else "/"))
     full_title = HOME_TITLE if title == "MycoAsia" else title + " | MycoAsia"  # short suffix: more of the title shows in search results
@@ -349,7 +358,7 @@ def art_card(a, show_year=True, cls="card"):
   <div class="card-meta"><span class="card-tags">{OA_LOGO}<span class="tag">MycoAsia {a['year']}/{a['number']:02d}</span></span><time datetime="{a.get('published','')}">{nice_date(a.get('published'))}</time></div>
   <h3><a href="/{a['id']}">{a['title']}</a></h3>
   <p class="card-authors">{esc(', '.join(a['authors'])) if len(a['authors'])<=4 else esc(', '.join(a['authors'][:4]))+' <span class="etal">+%d more</span>'%(len(a['authors'])-4)}</p>
-  <div class="card-links"><a href="https://doi.org/{a['doi']}" class="doi">doi.org/{a['doi']}</a><a href="{esc(a['pdf_url'])}" class="pdf-link" rel="noopener">PDF</a></div>
+  <div class="card-links"><a href="https://doi.org/{a['doi']}" class="doi">doi.org/{a['doi']}</a><a href="{esc(pdf_href(a))}" class="pdf-link" rel="noopener">PDF</a></div>
 </article>"""
 
 
@@ -382,7 +391,7 @@ def feature_card(a):
   <h3><a href="/{a['id']}">{a['title']}</a></h3>
   <p class="feature-authors">{authors_short(a, 5)}</p>
   <p class="feature-summary"><span>In brief</span>{summary_snippet(a)}</p>
-  <div class="feature-links"><span class="feature-read">Read the article <span aria-hidden="true">→</span></span><a href="{esc(a['pdf_url'])}" class="feature-pdf" rel="noopener">PDF</a><a href="https://doi.org/{a['doi']}" class="feature-doi">doi.org/{a['doi']}</a></div>
+  <div class="feature-links"><span class="feature-read">Read the article <span aria-hidden="true">→</span></span><a href="{esc(pdf_href(a))}" class="feature-pdf" rel="noopener">PDF</a><a href="https://doi.org/{a['doi']}" class="feature-doi">doi.org/{a['doi']}</a></div>
 </article>"""
 
 
@@ -391,7 +400,7 @@ def mini_card(a):
   <div class="card-meta"><span class="card-tags">{OA_LOGO}<span class="tag">MycoAsia {a['year']}/{a['number']:02d}</span></span><time datetime="{a.get('published','')}">{nice_date(a.get('published'))}</time></div>
   <h3><a href="/{a['id']}">{a['title']}</a></h3>
   <p class="card-authors">{authors_short(a)}</p>
-  <div class="card-links"><a href="https://doi.org/{a['doi']}" class="doi">doi.org/{a['doi']}</a><a href="{esc(a['pdf_url'])}" class="pdf-link" rel="noopener">PDF</a></div>
+  <div class="card-links"><a href="https://doi.org/{a['doi']}" class="doi">doi.org/{a['doi']}</a><a href="{esc(pdf_href(a))}" class="pdf-link" rel="noopener">PDF</a></div>
 </article>"""
 
 
@@ -602,7 +611,7 @@ def build_article(a, prev, nxt, related):
              '<meta name="citation_doi" content="%s">' % a["doi"],
              '<meta name="citation_firstpage" content="%s/%02d">' % (a["year"], a["number"]),
              '<meta name="citation_abstract_html_url" content="%s">' % url,
-             '<meta name="citation_pdf_url" content="%s">' % esc(a["pdf_url"]),
+             '<meta name="citation_pdf_url" content="%s">' % esc(pdf_href(a, absolute=True)),
              '<meta name="citation_language" content="en">',
              '<meta name="dc.identifier" content="doi:%s">' % a["doi"],
              '<meta property="og:type" content="article">',
@@ -666,7 +675,7 @@ def build_article(a, prev, nxt, related):
   <p class="art-journal">MycoAsia · e-ISSN {ISSN} · {a['year']}</p>
   <p class="art-doi"><a href="https://doi.org/{a['doi']}">https://doi.org/{a['doi']}</a><button class="copy" type="button" data-copy="https://doi.org/{a['doi']}">Copy DOI</button></p>
   <div class="art-actions">
-    <a class="btn btn-primary" href="{esc(a['pdf_url'])}" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Download PDF</a>
+    <a class="btn btn-primary" href="{esc(pdf_href(a))}" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Download PDF</a>
     {'<a class="btn btn-ghost" href="#fulltext">Read full text</a>' if a["fulltext"] else ''}
     <a class="btn btn-ghost" href="#cite">Cite</a>
     <button class="btn btn-ghost share" type="button" data-title="{esc(plain(a['title']))}" data-url="{url}">Share</button>
@@ -690,7 +699,7 @@ def build_article(a, prev, nxt, related):
   </article>
   <aside class="art-side">
     <div class="side-card side-actions">
-      <a class="btn btn-primary btn-block" href="{esc(a['pdf_url'])}" rel="noopener">Download PDF</a>{supp}
+      <a class="btn btn-primary btn-block" href="{esc(pdf_href(a))}" rel="noopener">Download PDF</a>{supp}
     </div>
     <div class="side-card"><h3>Article history</h3><ol class="timeline">{timeline}</ol></div>
     {'<div class="side-card"><h3>Peer review</h3><dl class="peer">' + peer + '</dl><p class="small">MycoAsia names handling editors and reviewers to recognise their work. <a href="/about-mycoasia/editorial-processes">How review works</a></p></div>' if peer else ''}
@@ -726,7 +735,7 @@ def build_archive(arts):
   <div class="arch-no">{OA_LOGO}<span>{a['year']}/{a['number']:02d}</span>{cite_badge(a)}</div>
   <div class="arch-main"><h3><a href="/{a['id']}">{a['title']}</a></h3>
   <p class="card-authors">{esc(', '.join(a['authors']))}</p>
-  <p class="arch-links"><time datetime="{a.get('published','')}">Published {nice_date(a.get('published'))}</time><a href="https://doi.org/{a['doi']}">doi.org/{a['doi']}</a><a href="{esc(a['pdf_url'])}" rel="noopener">PDF</a></p></div></li>""")
+  <p class="arch-links"><time datetime="{a.get('published','')}">Published {nice_date(a.get('published'))}</time><a href="https://doi.org/{a['doi']}">doi.org/{a['doi']}</a><a href="{esc(pdf_href(a))}" rel="noopener">PDF</a></p></div></li>""")
         groups.append('<section class="arch-year" id="y%d" data-year="%d"><h2>%d <span class="yr-count">%d article%s</span></h2><ol class="arch-list">%s</ol></section>' % (y, y, y, len(items), "" if len(items) == 1 else "s", "".join(items)))
     total_cites = sum(len(a["cited_by"]) for a in arts)
     n_cited = sum(1 for a in arts if a["cited_by"])
@@ -872,6 +881,8 @@ def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
+    if os.path.isdir(os.path.join(ROOT, "pdf")):  # article PDFs (version of record)
+        shutil.copytree(os.path.join(ROOT, "pdf"), os.path.join(OUT, "pdf"), dirs_exist_ok=True)
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"),
                     ignore=shutil.ignore_patterns("*-src.*"))
     urls = []
