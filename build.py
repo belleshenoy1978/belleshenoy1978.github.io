@@ -521,7 +521,7 @@ def build_home(arts, pages):
   <div>
     <p class="eyebrow">Editorial leadership</p>
     <h2>Led by working mycologists</h2>
-    <p>The journal is run by Editor-in-Chief <a href="https://scholar.google.com/citations?user=B3osF1IAAAAJ&amp;hl=en">Dr. Belle Damodara Shenoy</a> (CSIR-National Institute of Oceanography, India) with an international board of associate editors from more than a dozen countries.</p>
+    <p>The journal is run by Editor-in-Chief <a href="https://www.belleshenoy.in">Dr. Belle Damodara Shenoy</a> (CSIR-National Institute of Oceanography, India) with an international board of associate editors from more than a dozen countries.</p>
     <a class="btn btn-primary" href="/editorial-board">Meet the editorial board</a>
   </div>
   <div class="index-box">
@@ -638,7 +638,10 @@ def build_article(a, prev, nxt, related):
                        for lbl, k in (("Submitted", "submitted"), ("Accepted", "accepted"), ("Published", "published")) if a.get(k))
     peer = ""
     if a.get("handling_editor"):
-        peer += '<dt>Handling editor</dt><dd>%s</dd>' % esc(a["handling_editor"])
+        he = esc(a["handling_editor"])
+        if "Belle Damodara Shenoy" in a["handling_editor"]:
+            he = '<a href="https://www.belleshenoy.in">%s</a>' % he
+        peer += '<dt>Handling editor</dt><dd>%s</dd>' % he
     if a.get("reviewers"):
         peer += '<dt>Reviewers</dt><dd>%s</dd>' % "<br>".join(esc(r) for r in a["reviewers"])
     supp = ('<a class="btn btn-ghost btn-block" href="%s" rel="noopener">Supplementary material</a>' % esc(a["supplement_url"])) if a.get("supplement_url") else ""
