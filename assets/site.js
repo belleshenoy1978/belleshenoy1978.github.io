@@ -208,3 +208,14 @@
     }
   } catch (e) {}
 })();
+
+/* Footer visitor number: counted (once a day per visitor, no cookies) and returned by www.mycoasia.in */
+(function () {
+  var box = document.querySelector(".site-foot .visitors");
+  if (!box || !window.fetch || location.hostname.indexOf("mycoasia.org") < 0) return;
+  fetch("https://www.mycoasia.in/api/visits", { credentials: "omit", cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (d && d.visitors) { box.querySelector("b").textContent = d.visitors.toLocaleString("en-GB"); box.hidden = false; }
+    }).catch(function () {});
+})();
