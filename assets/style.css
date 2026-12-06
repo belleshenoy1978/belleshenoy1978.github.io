@@ -781,3 +781,18 @@ html{scrollbar-color:color-mix(in srgb,var(--sky) 45%,transparent) transparent}
 .visit-table td:nth-child(n+2),.visit-table th:nth-child(n+2){text-align:right}
 .visit-note{font-size:13px;color:var(--ink-3);max-width:760px}
 @media (prefers-color-scheme:dark){.world-map .land path{fill:#2a3d5c;stroke:#2a3d5c}.world-map .dots circle{stroke:#0f1b31}}
+/* Tighter spacing (user, 6 Dec 2026; same fix as www.belleshenoy.in and www.mycoindia.org) */
+.section{padding:40px 0}
+.section-head{margin-bottom:18px}
+.section-lead h2{margin:0 0 10px}
+.hero-grid{padding-top:56px;padding-bottom:56px}
+.page-head{padding:30px 0 24px}
+.prose-grid{padding-top:30px;padding-bottom:44px}
+.article-grid{padding-top:30px;padding-bottom:44px}
+.archive,.board{padding-bottom:44px}
+.prose h2{margin:30px 0 10px}
+.prose h2:first-child{margin-top:0}
+.prose h3{margin:22px 0 8px}
+.fulltext h2{margin:28px 0 10px}
+.foot-grid{padding-top:44px;padding-bottom:30px}
+@media (max-width:640px){.section{padding:30px 0}.hero-grid{padding-top:36px;padding-bottom:40px}.prose-grid,.archive,.board,.article-grid{padding-top:20px;padding-bottom:34px}}
