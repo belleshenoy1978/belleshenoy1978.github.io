@@ -796,3 +796,9 @@ html{scrollbar-color:color-mix(in srgb,var(--sky) 45%,transparent) transparent}
 .fulltext h2{margin:28px 0 10px}
 .foot-grid{padding-top:44px;padding-bottom:30px}
 @media (max-width:640px){.section{padding:30px 0}.hero-grid{padding-top:36px;padding-bottom:40px}.prose-grid,.archive,.board,.article-grid{padding-top:20px;padding-bottom:34px}}
+/* Home hero: mushroom illustration (6 Dec 2026), replaces the circular gill pattern */
+.hero-fungus{display:flex;align-items:center;justify-content:center}
+.hero-fungus img{width:min(420px,100%);height:auto;animation:fungus-float 7s ease-in-out infinite}
+@keyframes fungus-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.hero-fungus img{animation:none}}
+@media (max-width:960px){.hero-grid{grid-template-columns:1fr;gap:20px}.hero-fungus img{width:min(230px,60vw)}}

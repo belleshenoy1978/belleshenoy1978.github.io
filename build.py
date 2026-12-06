@@ -475,7 +475,7 @@ def build_home(arts, pages):
       <p class="lede">MycoAsia publishes rigorous, peer-reviewed research on fungal diversity, taxonomy, phylogeny, ecology and metabolites. No fees to publish. No barriers to read. Every paper comes with a plain-language summary.</p>
       <div class="cta-row"><a class="btn btn-primary" href="{SUBMIT}">Submit a manuscript</a><a class="btn btn-ghost" href="/articles">Browse all articles</a></div>
     </div>
-    {hero_art()}
+    <div class="hero-fungus" aria-hidden="true"><img src="/assets/fungus-hero.svg?v={asset_ver("fungus-hero.svg")}" width="440" height="440" alt=""></div>
   </div>
 </section>
 
