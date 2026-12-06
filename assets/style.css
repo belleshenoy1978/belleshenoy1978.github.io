@@ -762,3 +762,22 @@ html{scrollbar-color:color-mix(in srgb,var(--sky) 45%,transparent) transparent}
 .board-join p{margin:0;max-width:560px;color:var(--ink-2)}
 @media (max-width:700px){.board-join{padding:24px 20px}.board-stats b{font-size:22px}}
 .board [hidden],.board-group[hidden]{display:none!important}
+
+/* /visitors: borderless world map with a dot per country (same design as FungusGuru's) */
+.visit-wrap{padding-top:28px;padding-bottom:56px}
+.visit-periods{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.visit-periods button{font:500 14px var(--sans);padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);cursor:pointer}
+.visit-periods button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+.visit-summary{margin:0 0 12px;color:var(--ink-2)}
+.world-map{margin:0 0 24px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)}
+.world-map svg{display:block;width:100%;height:auto}
+.world-map .land path{fill:#c7d2e2;stroke:#c7d2e2;stroke-width:.6;stroke-linejoin:round}
+.world-map .dots circle{fill:var(--amber);fill-opacity:.82;stroke:#fff;stroke-width:1}
+.world-map .dots circle:hover{fill:var(--amber-deep)}
+.map-legend{margin-top:8px;font-size:13px;color:var(--ink-3)}
+.table-scroll{overflow-x:auto}
+.visit-table{border-collapse:collapse;min-width:320px;margin:0 0 20px}
+.visit-table th,.visit-table td{padding:7px 22px 7px 0;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
+.visit-table td:nth-child(n+2),.visit-table th:nth-child(n+2){text-align:right}
+.visit-note{font-size:13px;color:var(--ink-3);max-width:760px}
+@media (prefers-color-scheme:dark){.world-map .land path{fill:#2a3d5c;stroke:#2a3d5c}.world-map .dots circle{stroke:#0f1b31}}

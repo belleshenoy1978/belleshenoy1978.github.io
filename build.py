@@ -181,6 +181,64 @@ if(p.length>1&&/\/$/.test(p))go(p.replace(/\/+$/,''));
     return js.replace("@IDS@", json.dumps(ids)).replace("@SLUGS@", json.dumps(slugs)).replace("@FIRSTS@", json.dumps(firsts))
 
 
+
+def map_centres(world):
+    """Centre of each country's largest outline, in map coordinates (for the visitor dots)."""
+    out = {}
+    for iso, _name, d in world["countries"]:
+        best = None
+        for ring in re.findall(r"M([^Z]+)Z", d):
+            pts = [tuple(map(float, xy.split())) for xy in ring.split("L")]
+            a = cx = cy = 0.0
+            for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]):
+                cross = x1 * y2 - x2 * y1
+                a += cross
+                cx += (x1 + x2) * cross
+                cy += (y1 + y2) * cross
+            if a and (best is None or abs(a) > abs(best[0])):
+                best = (a, cx / (3 * a), cy / (3 * a))
+        if best:
+            out[iso] = [round(best[1], 1), round(best[2], 1)]
+    return out
+
+
+def visitors_page():
+    """/visitors: a borderless world map with a dot per country visitors came from. The counts come from
+    www.mycoasia.in/api/visitor-map in the browser (assets/visitors.js); this page carries only the map."""
+    world = json.load(open(os.path.join(ROOT, "data", "world_map.json"), encoding="utf-8"))
+    meta = {"centres": map_centres(world), "names": {iso: name for iso, name, _d in world["countries"]}}
+    land = "".join('<path d="%s"/>' % d for _iso, _name, d in world["countries"])
+    body = f"""
+<div class="page-head"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Visitors</span></nav>
+  <h1>Visitors around the world</h1>
+  <p class="lede">Where readers of MycoAsia come from. Each visitor is counted once a day.</p>
+</div></div>
+<div class="wrap visit-wrap">
+  <p class="visit-periods" role="group" aria-label="Period">
+    <button type="button" data-period="all" aria-pressed="true">Since the counter started</button>
+    <button type="button" data-period="365" aria-pressed="false">Last 12 months</button>
+    <button type="button" data-period="30" aria-pressed="false">Last 30 days</button>
+  </p>
+  <p class="visit-summary" aria-live="polite">Loading visitor numbers…</p>
+  <figure class="world-map">
+    <svg viewBox="0 0 {int(world['width'])} {int(world['height'])}" role="img" aria-labelledby="map-title">
+      <title id="map-title">World map with a dot for each country visitors came from</title>
+      <g class="land">{land}</g><g class="dots"></g>
+    </svg>
+    <figcaption class="map-legend">Each dot is a country visitors came from; bigger dots, more visitors.</figcaption>
+  </figure>
+  <div class="table-scroll"><table class="visit-table" hidden>
+    <thead><tr><th>Country</th><th>Visitors</th><th>Share</th></tr></thead><tbody></tbody>
+  </table></div>
+  <p class="visit-note">Visitors are counted by our submission system at www.mycoasia.in. Countries are looked up there from each visitor's network address, which is never stored; only daily counts per country are kept (see <a href="/privacy">Privacy</a>). Visitors on VPNs or mobile networks may appear in another country. Search-engine robots are not counted. <a href="https://db-ip.com" rel="noopener">IP Geolocation by DB-IP</a> (CC BY 4.0). Map: Natural Earth (public domain).</p>
+</div>
+<script type="application/json" id="map-meta">{json.dumps(meta, separators=(",", ":"))}</script>
+<script src="/assets/visitors.js?v={asset_ver('visitors.js')}" defer></script>
+"""
+    return page("/visitors", "Visitors around the world", body,
+                desc="Where MycoAsia's readers come from: a world map of daily visitor counts by country.")
+
 def page(path, title, body, active=None, desc="", head_extra="", canonical=None, body_class="", noindex=False):
     canonical = canonical or (BASE + (path if path != "/" else "/"))
     full_title = HOME_TITLE if title == "MycoAsia" else title + " | MycoAsia"  # short suffix: more of the title shows in search results
@@ -260,7 +318,7 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
     </div>
   </div>
   <div class="wrap foot-base">
-    <span>© {year} MycoAsia. Articles are published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <span aria-hidden="true">·</span> <a href="/privacy">Privacy</a><span class="visitors" hidden> <span aria-hidden="true">·</span> Visitors: <b></b></span></span>
+    <span>© {year} MycoAsia. Articles are published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <span aria-hidden="true">·</span> <a href="/privacy">Privacy</a><span class="visitors" hidden> <span aria-hidden="true">·</span> Visitors: <b></b> <span aria-hidden="true">·</span> <a href="/visitors">see them on the world map</a></span></span>
     <span>Indexed in DOAJ · ROAD · Google Scholar · OpenAlex · SUDOC · DOIs via Crossref</span>
     <a class="to-top" href="#main">Back to top <span aria-hidden="true">↑</span></a>
   </div>
@@ -897,6 +955,8 @@ def main():
 
     # About landing (Google Sites had no page here; give the folder a sensible target)
     write("/about-mycoasia/index", page("/about-mycoasia", "About MycoAsia", prose_page("/about-mycoasia/journal-information", "Journal Information", pages["about-mycoasia--journal-information"], "", lede["about-mycoasia/journal-information"]), "/about-mycoasia/journal-information", canonical=BASE + "/about-mycoasia/journal-information", desc=HOME_DESC))
+
+    write("/visitors", visitors_page())
 
     nf = """<div class="page-head"><div class="wrap"><h1>Page not found</h1><p class="lede">This page does not exist, or it has moved.</p>
 <div class="cta-row"><a class="btn btn-primary" href="/articles">Browse all articles</a><a class="btn btn-ghost" href="/">Home</a></div></div></div>"""
