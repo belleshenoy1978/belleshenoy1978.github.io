@@ -153,9 +153,37 @@ BETA_ALERT = '''<div class="site-alert" role="note"><div class="wrap"><span clas
 '''
 
 
+
+def old_link_redirect(arts):
+    """Script for the 404 page: send visitors arriving by an old WordPress link to the page that replaced it.
+    GitHub Pages cannot redirect, and a folder stub would break the slashless address, so this runs in the browser.
+    - old PDFs (/wp-content/uploads/.../Name-MycoAsia-2022-03.pdf) go to the article page /202203
+    - old article slugs (/smut-fungi-a-.../) go to the article whose title they spell
+    - any other address ending in / is retried without it (/editorial-board/ -> /editorial-board)"""
+    def slug(t):
+        return re.sub(r"[^a-z0-9]+", "-", re.sub(r"<[^>]+>", "", t).lower()).strip("-")
+    ids = sorted(a["id"] for a in arts)
+    slugs = {slug(a["title"]): a["id"] for a in arts}
+
+    def surname(a):
+        au = a["authors"][0] if isinstance(a["authors"], list) and a["authors"] else a["authors"]
+        name = (au.get("family") or au.get("name") or "") if isinstance(au, dict) else str(au)
+        return re.sub(r"[^a-z]", "", name.split()[-1].lower()) if name.split() else ""
+    firsts = [[a["id"], surname(a)] for a in arts if surname(a)]  # old PDF names start with the first author's surname
+    js = r"""<script>(function(){var p=location.pathname,m,ids=@IDS@,sl=@SLUGS@,fa=@FIRSTS@;
+function go(u){if(u&&u!==p)location.replace(u+location.hash);}
+if((m=p.match(/MycoAsia[-_ ]?(\d{4})[-_ ]?(\d{2})/i))){var id=m[1]+m[2],f=p.split('/').pop().toLowerCase();if(ids.indexOf(id)<0){id=null;for(var i=0;i<fa.length;i++){if(fa[i][0].indexOf(m[1])===0&&f.indexOf(fa[i][1])===0){id=fa[i][0];break;}}}return go(id?'/'+id:'/articles');}
+var s=p.replace(/^\/+|\/+$/g,'').toLowerCase();
+if(s.length>=12&&s.indexOf('/')<0){for(var k in sl){if(k.indexOf(s)===0||s.indexOf(k)===0)return go('/'+sl[k]);}}
+if(p.length>1&&/\/$/.test(p))go(p.replace(/\/+$/,''));
+})();</script>
+"""
+    return js.replace("@IDS@", json.dumps(ids)).replace("@SLUGS@", json.dumps(slugs)).replace("@FIRSTS@", json.dumps(firsts))
+
+
 def page(path, title, body, active=None, desc="", head_extra="", canonical=None, body_class="", noindex=False):
     canonical = canonical or (BASE + (path if path != "/" else "/"))
-    full_title = HOME_TITLE if title == "MycoAsia" else title + " | MycoAsia (e-ISSN " + ISSN + ")"
+    full_title = HOME_TITLE if title == "MycoAsia" else title + " | MycoAsia"  # short suffix: more of the title shows in search results
     desc = snippet(desc or HOME_DESC, 300)
     og_type = "" if "og:type" in head_extra else '<meta property="og:type" content="website">\n'
     robots = '<meta name="robots" content="noindex">\n' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large">\n'
@@ -872,7 +900,8 @@ def main():
 
     nf = """<div class="page-head"><div class="wrap"><h1>Page not found</h1><p class="lede">This page does not exist, or it has moved.</p>
 <div class="cta-row"><a class="btn btn-primary" href="/articles">Browse all articles</a><a class="btn btn-ghost" href="/">Home</a></div></div></div>"""
-    open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(page("/404", "Page not found", nf, noindex=True))
+    open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(
+        page("/404", "Page not found", nf, noindex=True, head_extra=old_link_redirect(arts)))
 
     today = datetime.date.today().isoformat()
     lastmod = {"/" + a["id"]: a.get("published", today) for a in arts}
