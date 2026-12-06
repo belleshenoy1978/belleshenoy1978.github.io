@@ -207,6 +207,15 @@ def visitors_page():
     www.mycoasia.in/api/visitor-map in the browser (assets/visitors.js); this page carries only the map."""
     world = json.load(open(os.path.join(ROOT, "data", "world_map.json"), encoding="utf-8"))
     meta = {"centres": map_centres(world), "names": {iso: name for iso, name, _d in world["countries"]}}
+    # Places too small for the 1:110m map get a dot at their longitude/latitude (same equirectangular projection)
+    small = {"SG": ("Singapore", 103.8, 1.35), "HK": ("Hong Kong", 114.17, 22.3), "MO": ("Macao", 113.54, 22.2),
+             "TW": ("Taiwan", 120.96, 23.7), "BH": ("Bahrain", 50.56, 26.07), "MV": ("Maldives", 73.22, 3.2),
+             "QA": ("Qatar", 51.2, 25.3), "MT": ("Malta", 14.4, 35.9), "MU": ("Mauritius", 57.55, -20.3),
+             "BN": ("Brunei", 114.7, 4.5), "XK": ("Kosovo", 20.9, 42.6), "PR": ("Puerto Rico", -66.5, 18.2),
+             "LU": ("Luxembourg", 6.13, 49.8)}
+    for iso, (name, lon, lat) in small.items():
+        meta["names"].setdefault(iso, name)
+        meta["centres"].setdefault(iso, [round((lon + 180) * 1000 / 360, 1), round(233.2 - lat * 1000 / 360, 1)])
     land = "".join('<path d="%s"/>' % d for _iso, _name, d in world["countries"])
     body = f"""
 <div class="page-head"><div class="wrap">
@@ -216,7 +225,7 @@ def visitors_page():
 </div></div>
 <div class="wrap visit-wrap">
   <p class="visit-periods" role="group" aria-label="Period">
-    <button type="button" data-period="all" aria-pressed="true">Since the counter started</button>
+    <button type="button" data-period="all" aria-pressed="true">All time</button>
     <button type="button" data-period="365" aria-pressed="false">Last 12 months</button>
     <button type="button" data-period="30" aria-pressed="false">Last 30 days</button>
   </p>
@@ -231,7 +240,7 @@ def visitors_page():
   <div class="table-scroll"><table class="visit-table" hidden>
     <thead><tr><th>Country</th><th>Visitors</th><th>Share</th></tr></thead><tbody></tbody>
   </table></div>
-  <p class="visit-note">Visitors are counted by our submission system at www.mycoasia.in. Countries are looked up there from each visitor's network address, which is never stored; only daily counts per country are kept (see <a href="/privacy">Privacy</a>). Visitors on VPNs or mobile networks may appear in another country. Search-engine robots are not counted. <a href="https://db-ip.com" rel="noopener">IP Geolocation by DB-IP</a> (CC BY 4.0). Map: Natural Earth (public domain).</p>
+  <p class="visit-note">Visitors are counted by our submission system at www.mycoasia.in. Countries are looked up there from each visitor's network address, which is never stored; only daily counts per country are kept (see <a href="/privacy">Privacy</a>). Visitors on VPNs or mobile networks may appear in another country. Search-engine robots are not counted. &ldquo;All time&rdquo; includes the visitors Google Analytics recorded on this website up to 5 December 2026, by country; the 12-month and 30-day views start on 6 December 2026, when our own counter began. <a href="https://db-ip.com" rel="noopener">IP Geolocation by DB-IP</a> (CC BY 4.0). Map: Natural Earth (public domain).</p>
 </div>
 <script type="application/json" id="map-meta">{json.dumps(meta, separators=(",", ":"))}</script>
 <script src="/assets/visitors.js?v={asset_ver('visitors.js')}" defer></script>
