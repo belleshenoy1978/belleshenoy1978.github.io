@@ -802,3 +802,45 @@ html{scrollbar-color:color-mix(in srgb,var(--sky) 45%,transparent) transparent}
 @keyframes fungus-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media (prefers-reduced-motion:reduce){.hero-fungus img{animation:none}}
 @media (max-width:960px){.hero-grid{grid-template-columns:1fr;gap:20px}.hero-fungus img{width:min(230px,60vw)}}
+
+/* ---------- content fitting (8 Dec 2026, user: "improve the content fitting ... all the pages") ---------- */
+/* short pages: the footer sits at the bottom of the window instead of leaving blank space under it */
+body{min-height:100vh;display:flex;flex-direction:column}
+body>main{flex:1 0 auto}
+/* pages with an "On this page" box: text column and box sit together, no wide empty gap between them */
+@media (min-width:1001px){
+  .prose-grid.has-toc{grid-template-columns:minmax(0,760px) 260px;justify-content:space-between;column-gap:48px}
+  .prose{max-width:760px}
+}
+@media (min-width:1001px) and (max-width:1180px){.prose-grid.has-toc{grid-template-columns:minmax(0,1fr) 240px}}
+/* long words, URLs and DOIs never push past the column */
+.prose,.art-body,.side-card,.arch-item,.feature-card,.card,.person,.why{overflow-wrap:anywhere}
+.prose a,.art-body a{overflow-wrap:anywhere}
+.side-card a{word-break:break-word}
+/* evenly filled card grids */
+.why-grid>*,.card-grid>*{height:100%;box-sizing:border-box}
+@media (max-width:640px){
+  /* chip rows (About tabs, year filters, subject areas): one tidy swipeable row instead of 3-4 wrapped rows */
+  .page-head .subnav,.page-head .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    margin-left:-16px;margin-right:-16px;padding:2px 16px 6px;scroll-padding-left:16px;
+    mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent 100%)}
+  .page-head .subnav::-webkit-scrollbar,.page-head .chips::-webkit-scrollbar{display:none}
+  .page-head .subnav a,.page-head .chip{flex:none;white-space:nowrap}
+  /* "Why publish" cards: icon beside the heading, less empty space */
+  .why{padding:20px 18px 20px;display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:start}
+  .why .why-ico{width:44px;height:44px;border-radius:12px;margin:0;grid-row:span 2}
+  .why .why-ico svg{width:22px;height:22px}
+  .why h3{font-size:19px;margin:2px 0 6px;padding-right:44px}
+  .why p{grid-column:2}
+  .why-num{font-size:34px;right:14px;top:12px}
+  .why-grid{gap:12px}
+  /* Aims & scope topics: smaller pills, so short topics share a line */
+  .scope-list{gap:8px}
+  .scope-list li{padding:7px 12px;font-size:14px}
+  /* indexing logos: two per row so none is squeezed */
+  .index-logos{grid-template-columns:repeat(2,1fr)}
+  /* headings wrap evenly */
+  .page-head h1,.section h2,.prose h2,.art-title{text-wrap:balance}
+  /* tables in full text: readable cell width, scroll sideways inside the frame */
+  .tbl-wrap th,.tbl-wrap td{min-width:7.5em}
+}
