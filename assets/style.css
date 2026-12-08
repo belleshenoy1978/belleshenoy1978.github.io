@@ -844,3 +844,24 @@ body>main{flex:1 0 auto}
   /* tables in full text: readable cell width, scroll sideways inside the frame */
   .tbl-wrap th,.tbl-wrap td{min-width:7.5em}
 }
+
+/* ---------- wide content fitting (8 Dec 2026, user: "why the mycoasia.org pages are not wide like www.mycoasia.in?")
+   Same page width as www.mycoasia.in (1440 px); text columns fill the space beside the sidebars. */
+:root{--wrap:1440px}
+.wrap{padding-left:32px;padding-right:32px}
+@media (min-width:1001px){
+  .prose-grid.has-toc{grid-template-columns:minmax(0,1fr) 280px;justify-content:stretch;column-gap:48px}
+  .prose{max-width:none}
+}
+@media (min-width:1001px) and (max-width:1180px){.prose-grid.has-toc{grid-template-columns:minmax(0,1fr) 240px}}
+@media (min-width:1101px){.article-grid{grid-template-columns:minmax(0,1fr) 320px;gap:48px}}
+.art-body{max-width:none}
+.prose-grid:not(.has-toc) .prose{max-width:1100px}
+.art-title,.art-affs ol{max-width:1100px}
+.lede{max-width:84ch}
+.lead-grid p{max-width:none}
+.hero-solo .hero-copy{max-width:1000px}
+.search-big{max-width:860px}
+.board-tools,.visit-note{max-width:none}
+.why-intro{max-width:600px}
+@media (max-width:640px){.wrap{padding-left:16px;padding-right:16px}}
