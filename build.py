@@ -342,6 +342,7 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
   </div>
 </footer>
 <script src="/assets/site.js?v={asset_ver("site.js")}" defer></script>
+<script src="/assets/help.js?v={asset_ver("help.js")}" defer></script>
 </body>
 </html>
 """

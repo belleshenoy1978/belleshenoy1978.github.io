@@ -865,3 +865,36 @@ body>main{flex:1 0 auto}
 .board-tools,.visit-note{max-width:none}
 .why-intro{max-width:600px}
 @media (max-width:640px){.wrap{padding-left:16px;padding-right:16px}}
+
+/* Help chat (assets/help.js; answers from www.mycoasia.in/api/help) */
+.help-dock{position:fixed;right:20px;bottom:20px;z-index:90}
+.help-open{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:9px 16px;background:var(--forest);color:#fff;font:600 15px/1 var(--sans);cursor:pointer;box-shadow:var(--shadow)}
+.help-open:hover{background:var(--forest-2)}
+.help-box{position:fixed;right:20px;bottom:72px;z-index:91;width:370px;max-height:min(600px,calc(100vh - 100px));display:flex;flex-direction:column;overflow:hidden;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);font:15px/1.45 var(--sans)}
+.help-box[hidden]{display:none}
+.help-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--forest);color:#fff}
+.help-x{background:transparent;border:0;color:#fff;font-size:24px;line-height:1;padding:0 4px;cursor:pointer}
+.help-roles{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+.help-roles button,.help-chips button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink);border-radius:14px;padding:3px 10px;cursor:pointer;text-align:left}
+.help-roles button.on{background:var(--forest);border-color:var(--forest);color:#fff}
+.help-log{flex:1;overflow-y:auto;padding:10px 14px;display:flex;flex-direction:column;gap:8px;min-height:120px}
+.help-msg{padding:8px 11px;border-radius:10px;max-width:92%;overflow-wrap:anywhere}
+.help-msg p,.help-msg ul{margin:0 0 6px}.help-msg ul{padding-left:18px}.help-msg>:last-child{margin-bottom:0}
+.help-msg.bot{background:var(--paper-2);align-self:flex-start}
+.help-msg.me{background:var(--forest);color:#fff;align-self:flex-end}
+.help-q{font-weight:700}
+.help-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}
+.help-chips:empty{display:none}
+.help-chips button{color:var(--link)}
+.help-form{display:flex;gap:6px;padding:8px 14px;border-top:1px solid var(--line);margin:0}
+.help-form input{flex:1;min-width:0;font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.help-form button{font:600 14px var(--sans);border:0;border-radius:8px;padding:7px 14px;background:var(--forest);color:#fff;cursor:pointer}
+.help-foot{padding:6px 14px 10px;font-size:13px;color:var(--ink-3)}
+@media (prefers-color-scheme:dark){.help-open,.help-head,.help-msg.me,.help-roles button.on,.help-form button{background:#24538f;border-color:#24538f}}
+@media (max-width:640px){
+  .help-dock{right:12px;bottom:12px}
+  .help-open{width:52px;height:52px;padding:0;justify-content:center;border-radius:50%}
+  .help-open span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .help-box{right:8px;left:8px;bottom:72px;width:auto;max-height:calc(100vh - 90px)}
+}
+@media print{.help-dock,.help-box{display:none!important}}
