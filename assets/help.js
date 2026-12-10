@@ -81,7 +81,7 @@
   function open(on) {
     box.hidden = !on;
     openBtn.setAttribute("aria-expanded", on);
-    if (on) { form.q.focus(); if (!chips.children.length) starters(); }
+    if (on) { form.elements.q.focus(); if (!chips.children.length) starters(); }
   }
   openBtn.onclick = function () { open(box.hidden); };
   box.querySelector(".help-x").onclick = function () { open(false); openBtn.focus(); };
@@ -95,9 +95,9 @@
   });
   form.onsubmit = function (e) {
     e.preventDefault();
-    var t = form.q.value.trim();
+    var t = form.elements.q.value.trim();
     if (!t) return;
-    form.q.value = "";
+    form.elements.q.value = "";
     ask(t);
   };
 })();
