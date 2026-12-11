@@ -12,6 +12,20 @@ import html, json, os, re, shutil, sys, datetime, urllib.parse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "site")
+
+
+def last_updated():
+    """Footer "Last updated": time of the latest commit (each push publishes the site), in IST."""
+    import subprocess
+    try:
+        ts = int(subprocess.check_output(["git", "log", "-1", "--format=%ct"], cwd=ROOT, text=True).strip())
+    except Exception:
+        ts = int(datetime.datetime.now().timestamp())
+    t = datetime.datetime.fromtimestamp(ts, datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
+    return f"{t.day} {t:%B %Y}, {t.hour % 12 or 12}:{t:%M} {t:%p} IST"
+
+
+LAST_UPDATED = last_updated()
 DATA = os.path.join(ROOT, "data")
 BASE = "https://www.mycoasia.org"
 SUBMIT = "https://www.mycoasia.in"
@@ -336,7 +350,7 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
     </div>
   </div>
   <div class="wrap foot-base">
-    <span>© {year} MycoAsia. Articles are published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <span aria-hidden="true">·</span> <a href="/privacy">Privacy</a><span class="visitors" hidden> <span aria-hidden="true">·</span> Visitors: <b></b> <span aria-hidden="true">·</span> <a href="/visitors">see them on the world map</a></span></span>
+    <span>© {year} MycoAsia. Articles are published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <span aria-hidden="true">·</span> <a href="/privacy">Privacy</a> <span aria-hidden="true">·</span> Last updated: {LAST_UPDATED}<span class="visitors" hidden> <span aria-hidden="true">·</span> Visitors: <b></b> <span aria-hidden="true">·</span> <a href="/visitors">see them on the world map</a></span></span>
     <span>Indexed in DOAJ · ROAD · Google Scholar · OpenAlex · SUDOC · DOIs via Crossref</span>
     <a class="to-top" href="#main">Back to top <span aria-hidden="true">↑</span></a>
   </div>
