@@ -1,4 +1,66 @@
 {
+ "202605": {
+  "keywords": [
+   "<i>Colletotrichum</i>",
+   "dark taxa",
+   "environmental DNA",
+   "sequence-based nomenclature",
+   "species delimitation"
+  ],
+  "affiliations": [
+   "CSIR–National Institute of Oceanography Regional Centre, 177/1, Opposite Radisson Blu Resort, Rushikonda, Visakhapatnam – 530 054, Andhra Pradesh, India"
+  ],
+  "author_affs": [
+   [
+    1
+   ]
+  ],
+  "orcids": [
+   "0000-0002-4146-5176"
+  ],
+  "references": [
+   "Aime, M. C., Kõljalg, U., May, T. W., Bensch, K., Bradshaw, M., Cardinali, G., Crous, P. W., Groenewald, J. Z., Guzmán-Dávalos, L., Hawksworth, D. L., Hernández-Restrepo, M., Hibbett, D. S., Hyde, K. D., Malosso, E., Nilsson, R. H., Rosling, A., Schoutteten, N., Stadler, M., Vasco-Palacios, A. M., … Lücking, R. (2026). How to name dark fungal taxa outside the Code: The International Standard to Catalogue Dark Fungal Taxa (ISCDFT) [Preprint]. <i>ARPHA Preprints</i>. https://doi.org/10.3897/arphapreprints.e221892",
+   "Aime, M. C., Miller, A. N., Aoki, T., Bensch, K., Cai, L., Crous, P. W., Hawksworth, D. L., Hyde, K. D., Kirk, P. M., Lücking, R., May, T. W., Malosso, E., Redhead, S. A., Rossman, A. Y., Stadler, M., Thines, M., Yurkov, A. M., Zhang, N., & Schoch, C. L. (2021). How to publish a new fungal species, or name, version 3.0. <i>IMA Fungus</i>, <i>12</i>, 11. https://doi.org/10.1186/s43008-021-00063-1",
+   "Camacho, C., Coulouris, G., Avagyan, V., Ma, N., Papadopoulos, J., Bealer, K., & Madden, T. L. (2009). BLAST+: Architecture and applications. <i>BMC Bioinformatics</i>, <i>10</i>, 421. https://doi.org/10.1186/1471-2105-10-421",
+   "Cantino, P. D., & de Queiroz, K. (2020). <i>International code of phylogenetic nomenclature (PhyloCode): A phylogenetic code of biological nomenclature</i>. CRC Press. https://doi.org/ 10.1201/9780429446320",
+   "Crous, P. W., Gams, W., Stalpers, J. A., Robert, V., & Stegehuis, G. (2004). MycoBank: An online initiative to launch mycology into the 21st century. <i>Studies in Mycology</i>, <i>50</i>, 19–22.",
+   "Damm, U., Woudenberg, J. H. C., Cannon, P. F., & Crous, P. W. (2009). <i>Colletotrichum</i> species with curved conidia from herbaceous hosts. <i>Fungal Diversity</i>, <i>39</i>, 45–87.",
+   "Dayarathne, M. C., Boonmee, S., Braun, U., Crous, P. W., Daranagama, D. A., Dissanayake, A. J., Ekanayaka, H., Jayawardena, R., Jones, E. B. G., Maharachchikumbura, S. S. N., Perera, R. H., Phillips, A. J. L., Stadler, M., Thambugala, K. M., Wanasinghe, D. N., Zhao, Q., Hyde, K. D., & Jeewon, R. (2016). Taxonomic utility of old names in current fungal classification and nomenclature: Conflicts, confusion & clarifications. <i>Mycosphere</i>, <i>7</i>(11), 1622–1648. https://doi.org/10.5943/mycosphere/7/11/2",
+   "Dayrat, B. (2005). Towards integrative taxonomy. <i>Biological Journal of the Linnean Society</i>, <i>85</i>(3), 407–415. https://doi.org/10.1111/j.1095-8312.2005.00503.x",
+   "Hawksworth, D. L. (2011). A new dawn for the naming of fungi: Impacts of decisions made in Melbourne in July 2011 on the future publication and regulation of fungal names. <i>IMA Fungus</i>, <i>2</i>(2), 155–162. https://doi.org/10.5598/imafungus.2011.02.02.06",
+   "Hawksworth, D. L., & Lücking, R. (2017). Fungal diversity revisited: 2.2 to 3.8 million species. <i>Microbiology Spectrum</i>, <i>5</i>(4), FUNK-0052-2016. https://doi.org/10.1128/microbiolspec. FUNK-0052-2016",
+   "Hibbett, D. (2016). The invisible dimension of fungal diversity. <i>Science</i>, <i>351</i>(6278), 1150–1151. https://doi.org/10.1126/science.aae0380",
+   "Isaac, N. J. B., Mallet, J., & Mace, G. M. (2004). Taxonomic inflation: Its influence on macroecology and conservation. <i>Trends in Ecology & Evolution</i>, <i>19</i>(9), 464–469. https://doi.org/10.1016/j.tree.2004.06.004",
+   "Katoh, K., & Standley, D. M. (2013). MAFFT multiple sequence alignment software version 7: Improvements in performance and usability. <i>Molecular Biology and Evolution</i>, <i>30</i>(4), 772–780. https://doi.org/10.1093/molbev/mst010",
+   "Kõljalg, U., Nilsson, R. H., Abarenkov, K., Tedersoo, L., Taylor, A. F. S., Bahram, M., Bates, S. T., Bruns, T. D., Bengtsson-Palme, J., Callaghan, T. M., Douglas, B., Drenkhan, T., Eberhardt, U., Dueñas, M., Grebenc, T., Griffith, G. W., Hartmann, M., Kirk, P. M., Kohout, P., … Larsson, K.-H. (2013). Towards a unified paradigm for sequence-based identification of fungi. <i>Molecular Ecology</i>, <i>22</i>(21), 5271–5277. https://doi.org/10.1111/mec.12481",
+   "Linnaeus, C. (1753). <i>Species plantarum</i>. Impensis Laurentii Salvii.",
+   "Liu, F., Wang, M., Damm, U., Crous, P. W., & Cai, L. (2016). Species boundaries in plant pathogenic fungi: A <i>Colletotrichum</i> case study. <i>BMC Evolutionary Biology</i>, <i>16</i>, 81. https://doi.org/10.1186/s12862-016-0649-5",
+   "Lücking, R., Aime, M. C., Robbertse, B., Miller, A. N., Aoki, T., Ariyawansa, H. A., Cardinali, G., Crous, P. W., Druzhinina, I. S., Geiser, D. M., Hawksworth, D. L., Hyde, K. D., Irinyi, L., Jeewon, R., Johnston, P. R., Kirk, P. M., Malosso, E., May, T. W., Meyer, W., … Schoch, C. L. (2021). Fungal taxonomy and sequence-based nomenclature. <i>Nature Microbiology</i>, <i>6</i>(5), 540–548. https://doi.org/10.1038/s41564-021-00888-x",
+   "Lücking, R., & Hawksworth, D. L. (2018). Formal description of sequence-based voucherless Fungi: Promises and pitfalls, and how to resolve them. <i>IMA Fungus</i>, <i>9</i>(1), 143–165. https://doi.org/10.5598/imafungus.2018.09.01.09",
+   "May, T. W., & Bensch, K. (2024). Synopsis of proposals on fungal nomenclature: A review of the proposals concerning Chapter F of the International Code of Nomenclature for algae, fungi, and plants submitted to the XII International Mycological Congress, 2024. <i>IMA Fungus</i>, <i>15</i>(1). https://doi.org/10.1186/s43008-024-00151-y",
+   "May, T. W., & Bensch, K. (2026). Procedures and timetable for proposals to amend Chapter F of the International Code of Nomenclature for algae, fungi, and plants. <i>IMA Fungus</i>, <i>17</i>, e195573. https://doi.org/10.3897/imafungus.17.195573",
+   "May, T. W., Bensch, K., Groenewald, J. Z., Houbraken, J., Lombard, L., & Redhead, S. A. (2024). XII International Mycological Congress: Report of Congress action on nomenclature proposals relating to fungi. <i>IMA Fungus</i>, <i>15</i>(1). https://doi.org/10.1186/s43008-024-00169-2",
+   "Minh, B. Q., Schmidt, H. A., Chernomor, O., Schrempf, D., Woodhams, M. D., von Haeseler, A., & Lanfear, R. (2020). IQ-TREE 2: New models and efficient methods for phylogenetic inference in the genomic era. <i>Molecular Biology and Evolution</i>, <i>37</i>(5), 1530–1534. https://doi.org/10.1093/molbev/msaa015",
+   "Nilsson, R. H., Anslan, S., Bahram, M., Wurzbacher, C., Baldrian, P., & Tedersoo, L. (2019). Mycobiome diversity: High-throughput sequencing and identification of fungi. <i>Nature Reviews Microbiology</i>, <i>17</i>(2), 95–109. https://doi.org/10.1038/s41579-018-0116-y",
+   "Nilsson, R. H., Ryberg, M., Kristiansson, E., Abarenkov, K., Larsson, K.-H., & Kõljalg, U. (2006). Taxonomic reliability of DNA sequences in public sequence databases: A fungal perspective. <i>PLoS ONE</i>, <i>1</i>(1), e59. https://doi.org/10.1371/journal.pone.0000059",
+   "Ryberg, M., & Nilsson, R. H. (2018). New light on names and naming of dark taxa. <i>MycoKeys</i>, <i>30</i>, 31–39. https://doi.org/10.3897/mycokeys.30.24376",
+   "Schoch, C. L., Seifert, K. A., Huhndorf, S., Robert, V., Spouge, J. L., Levesque, C. A., Chen, W., & Fungal Barcoding Consortium. (2012). Nuclear ribosomal internal transcribed spacer (ITS) region as a universal DNA barcode marker for Fungi. <i>Proceedings of the National Academy of Sciences of the United States of America</i>, <i>109</i>(16), 6241–6246. https://doi.org/10.1073/ pnas.1117018109",
+   "Sharma, G., Pinnaka, A. K., & Shenoy, B. D. (2015). Resolving the <i>Colletotrichum siamense</i> species complex using <i>ApMat</i> marker. <i>Fungal Diversity</i>, <i>71</i>(1), 247–264. https://doi.org/10.1007/s13225-014-0312-7",
+   "Shenoy, B. D. (2026). <i>FungusGuru: A database-grounded AI question-and-answer platform for mycology</i> [Manuscript submitted for publication]. MycoAsia – Journal of Modern Mycology.",
+   "Shenoy, B. D., Jeewon, R., Wu, W. P., Bhat, D. J., & Hyde, K. D. (2006). Ribosomal and <i>RPB2</i> DNA sequence analyses suggest that <i>Sporidesmium</i> and morphologically similar genera are polyphyletic. <i>Mycological Research</i>, <i>110</i>(8), 916–928. https://doi.org/10.1016/j.mycres. 2006.06.004",
+   "Shenoy, B. D., Jeewon, R., & Hyde, K. D. (2007a). Impact of DNA sequence-data on the taxonomy of anamorphic fungi. <i>Fungal Diversity</i>, <i>26</i>, 1–54.",
+   "Shenoy, B. D., Jeewon, R., Lam, W. H., Bhat, D. J., Than, P. P., Taylor, P. W. J., & Hyde, K. D. (2007b). Morpho-molecular characterisation and epitypification of <i>Colletotrichum capsici</i> (<i>Glomerellaceae</i>, <i>Sordariomycetes</i>), the causative agent of anthracnose in chilli. <i>Fungal Diversity</i>, <i>27</i>, 197–211.",
+   "Taylor, J. W., Jacobson, D. J., Kroken, S., Kasuga, T., Geiser, D. M., Hibbett, D. S., & Fisher, M. C. (2000). Phylogenetic species recognition and species concepts in fungi. <i>Fungal Genetics and Biology</i>, <i>31</i>(1), 21–32. https://doi.org/10.1006/fgbi.2000.1228",
+   "Tedersoo, L., Bahram, M., Põlme, S., Kõljalg, U., Yorou, N. S., Wijesundera, R., Villarreal Ruiz, L., Vasco-Palacios, A. M., Thu, P. Q., Suija, A., Smith, M. E., Sharp, C., Saluveer, E., Saitta, A., Rosas, M., Riit, T., Ratkowsky, D., Pritsch, K., Põldmaa, K., … Abarenkov, K. (2014). Global diversity and geography of soil fungi. <i>Science</i>, <i>346</i>(6213), 1256688. https://doi.org/ 10.1126/science.1256688",
+   "Thines, M., Crous, P. W., Aime, M. C., Aoki, T., Cai, L., Hyde, K. D., Miller, A. N., Zhang, N., & Stadler, M. (2018). Ten reasons why a sequence-based nomenclature is not useful for fungi anytime soon. <i>IMA Fungus</i>, <i>9</i>(1), 177–183. https://doi.org/10.5598/imafungus.2018.09.01.11",
+   "Turland, N. J., Álvarez, I., Knapp, S., Monro, A. M., & Wiersema, J. H. (2024). XX International Botanical Congress, Madrid 2024: Report of Congress action on nomenclature proposals. <i>TAXON</i>, <i>73</i>(5), 1308–1323. https://doi.org/10.1002/tax.13258",
+   "Turland, N. J., Wiersema, J. H., Barrie, F. R., Gandhi, K. N., Gravendyck, J., Greuter, W., Hawksworth, D. L., Herendeen, P. S., Klopper, R. R., Knapp, S., Kusber, W.-H., Li, D.-Z., May, T. W., Monro, A. M., Prado, J., Price, M. J., Smith, G. F., & Zamora Señoret, J. C. (Eds.). (2025). <i>International Code of Nomenclature for algae, fungi, and plants (Madrid Code) accepted by the Twentieth International Botanical Congress, Madrid, Spain, July 2024</i> (Regnum Vegetabile 162). University of Chicago Press. https://doi.org/10.7208/chicago/ 9780226839479.001.0001",
+   "Wang, F., Wang, K., Cai, L., Zhao, M., Kirk, P. M., Fan, G., Sun, Q., Li, B., Wang, S., Yu, Z., Han, D., Ma, J., Wu, L., & Yao, Y. (2023). Fungal Names: A comprehensive nomenclatural repository and knowledge base for fungal taxonomy. <i>Nucleic Acids Research</i>, <i>51</i>(D1), D708–D716. https://doi.org/10.1093/nar/gkac926",
+   "White, T. J., Bruns, T., Lee, S., & Taylor, J. (1990). Amplification and direct sequencing of fungal ribosomal RNA genes for phylogenetics. In M. A. Innis, D. H. Gelfand, J. J. Sninsky, & T. J. White (Eds.), <i>PCR protocols: A guide to methods and applications</i> (pp. 315–322). Academic Press. https://doi.org/10.1016/B978-0-12-372180-8.50042-1",
+   "Wilson, K. L. (2026). Report of the General Committee: 33. <i>TAXON</i>, <i>75</i>(2), e70152. https://doi.org/10.1002/tax.70152",
+   "Yang, Z., & Rannala, B. (2010). Bayesian species delimitation using multilocus sequence data. <i>Proceedings of the National Academy of Sciences of the United States of America</i>, <i>107</i>(20), 9264–9269. https://doi.org/10.1073/pnas.0913022107"
+  ]
+ },
  "202604": {
   "keywords": [
    "manglicolous yeast",

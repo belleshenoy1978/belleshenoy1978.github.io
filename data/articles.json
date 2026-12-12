@@ -1,5 +1,31 @@
 [
  {
+  "id": "202605",
+  "year": 2026,
+  "number": 5,
+  "doi": "10.59265/mycoasia.2026-05",
+  "title": "Is the Linnaean tradition slowing down fungal taxonomy?",
+  "authors": [
+   "Belle Damodara Shenoy"
+  ],
+  "submitted": "2026-11-13",
+  "accepted": "2026-12-12",
+  "published": "2026-12-12",
+  "handling_editor": "Dr. Nalin Wijayawardene",
+  "reviewers": [
+   "Dr. Dhanushka Wanasinghe",
+   "Dr. Rajesh Jeewon"
+  ],
+  "pdf_url": "https://www.mycoasia.org/pdf/mycoasia-2026-05.pdf",
+  "abstract": [
+   "Fungi have been named under the Linnaean system for more than 250 years, and its rules have kept fungal names stable. DNA sequencing, especially of environmental samples, now detects fungi much faster than taxonomists can describe and name them under the present rules. This short communication asks whether the Linnaean tradition causes this gap. Four examples from my own research, on <i>Sporidesmium</i>, dual nomenclature, <i>Colletotrichum capsici</i> and the <i>C. siamense</i> complex, show that ranks, binomial names and priority are not the problem. Two other factors are. First, every name needs a physical type, so fungi known only from DNA cannot be named. Second, and more serious, there is no agreed standard for deciding when the evidence is enough to recognise a species. Proposals to name fungi with a DNA sequence as the type were not adopted in 2024, but a community standard for naming such ‘dark taxa’ outside the Code has since been proposed. A free tool, Fungi known from sequences only (https://www.fungusguru.com/fungi-known-from-sequences), shows the gap in practice. I propose five changes that would help description keep pace with detection while keeping the evidence that types provide."
+  ],
+  "plain_summary": [
+   "Every fungus that receives a scientific name must be linked to a physical specimen or culture, a rule that has kept names stable for centuries. DNA taken from soil, water and air now reveals far more fungi than anyone has collected, and these cannot be named because there is no specimen. Drawing on four examples from the author’s own research, the article argues that two-word names and the rules for choosing between competing names are not the problem. What slows progress is the need for a physical specimen, and, more seriously, the lack of an agreed standard for deciding when the evidence is enough to call something a new species. The author describes a free online tool that shows whether a fungal DNA sequence matches a fungus known so far only from environmental DNA, and proposes five practical changes: provisional labels for fungi known only from DNA, clearly stated criteria for new species, repeatable analyses, funded re-collection of old type material, and less emphasis on counting new species."
+  ],
+  "citation_as_published": "Shenoy, B.D. (2026). Is the Linnaean tradition slowing down fungal taxonomy? MycoAsia 2026/05. https://doi.org/10.59265/mycoasia.2026-05"
+ },
+ {
   "id": "202604",
   "year": 2026,
   "number": 4,
