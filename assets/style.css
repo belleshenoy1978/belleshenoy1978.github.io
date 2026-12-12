@@ -58,7 +58,7 @@ nav#nav>ul>li>a,nav#nav>ul>li>button{white-space:nowrap}
 .brand .mark{width:52px;height:52px;flex:none;border-radius:50%;background:#fff;display:block}
 .brand-text{display:flex;flex-direction:column;line-height:1.1}
 .brand-name{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em}
-.brand-sub{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-top:3px}
+.brand-sub{font-size:12.5px;letter-spacing:.02em;color:var(--ink-3);margin-top:3px}
 nav#nav{margin-left:auto;display:flex;align-items:center;gap:16px}
 nav#nav>ul{display:flex;list-style:none;margin:0;padding:0;gap:2px}
 nav#nav>ul>li{position:relative}
@@ -429,7 +429,7 @@ mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;bo
   .brand .mark{width:38px;height:38px}
   .brand-name{font-size:19px}
   .brand-foot .brand-name{font-size:21px}
-  .brand-sub{font-size:10px}
+  .brand-sub{font-size:11px}
   .hero-grid{padding-top:48px;padding-bottom:56px}
   .lede{font-size:17px}
   .stats-grid{grid-template-columns:1fr 1fr}
