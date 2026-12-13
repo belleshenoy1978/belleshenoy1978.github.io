@@ -778,6 +778,9 @@ def build_archive(arts):
     return body
 
 
+BOARD_EMAILS = {"Dr. Belle Damodara Shenoy": "contact@mycoasia.org"}
+
+
 def build_board(frag):
     """Turn the Google Sites board (h2 headings, name/affiliation paragraphs) into cards."""
     parts = re.split(r"(<h[23]>.*?</h[23]>)", frag)
@@ -844,6 +847,8 @@ def build_board(frag):
             link = ('<a href="%s" rel="noopener">%s</a>' % (m.group(1), esc(nm))) if m else esc(nm)
             hay = " ".join([nm, aff, s or g or ""]).lower()
             meta = ('<span class="p-country">%s</span>' % esc(country) if country else "") + src
+            if nm in BOARD_EMAILS:  # email shown on the card (user, 13 Dec 2026)
+                meta += '<a class="p-src p-mail" href="mailto:%s">%s</a>' % (BOARD_EMAILS[nm], BOARD_EMAILS[nm])
             cards.append('<li class="person" data-hay="%s"><span class="avatar av%d" aria-hidden="true">%s</span><div><p class="p-name">%s</p><p class="p-aff">%s</p>%s</div></li>' % (
                 esc(hay), sum(map(ord, nm)) % 5, initials, link, esc(aff), ('<p class="p-meta">%s</p>' % meta) if meta else ""))
         lead = ' lead' if g and (g.startswith("Editor-in-Chief") or g.startswith("Managing")) else ""
