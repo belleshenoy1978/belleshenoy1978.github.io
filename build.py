@@ -350,7 +350,7 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
     </div>
   </div>
   <div class="wrap foot-base">
-    <span>© {year} MycoAsia. Articles are published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <span aria-hidden="true">·</span> <a href="/privacy">Privacy</a> <span aria-hidden="true">·</span> Last updated: {LAST_UPDATED}<span class="visitors" hidden> <span aria-hidden="true">·</span> Visitors: <b></b> <span aria-hidden="true">·</span> <a href="/visitors">see them on the world map</a></span></span>
+    <span>© {year} MycoAsia. Editor-in-Chief: <a href="https://www.belleshenoy.in" target="_blank" rel="noopener">Belle Damodara Shenoy</a>. Articles are published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <span aria-hidden="true">·</span> <a href="/privacy">Privacy</a> <span aria-hidden="true">·</span> Last updated: {LAST_UPDATED}<span class="visitors" hidden> <span aria-hidden="true">·</span> Visitors: <b></b> <span aria-hidden="true">·</span> <a href="/visitors">see them on the world map</a></span></span>
     <span>Indexed in DOAJ · ROAD · Google Scholar · OpenAlex · SUDOC · DOIs via Crossref</span>
     <a class="to-top" href="#main">Back to top <span aria-hidden="true">↑</span></a>
   </div>
