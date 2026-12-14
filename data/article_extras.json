@@ -1,4 +1,101 @@
 {
+ "202606": {
+  "keywords": [
+   "Marine fungi",
+   "ITS1 amplicon sequencing",
+   "oxygen minimum zone",
+   "FUNGuild",
+   "Indian Ocean"
+  ],
+  "affiliations": [
+   "CSIR-National Institute of Oceanography Regional Centre, 177/1, Opposite Radisson Blu Resort, Rushikonda, Visakhapatnam 530054, Andhra Pradesh, India"
+  ],
+  "author_affs": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "orcids": [
+   "0009-0005-3528-5805",
+   "0000-0002-4146-5176",
+   "0000-0003-3434-6993"
+  ],
+  "references": [
+   "Abarenkov, K., Nilsson, R. H., Larsson, K.-H., Taylor, A. F. S., May, T. W., Frøslev, T. G., Pawlowska, J., Lindahl, B., Põldmaa, K., Truong, C., Vu, D., Hosoya, T., Niskanen, T., Piirmann, T., Ivanov, F., Zirk, A., Peterson, M., Cheeke, T. E., Ishigami, Y., . . . Kõljalg, U. (2024). The UNITE database for molecular identification and taxonomic communication of fungi and other eukaryotes: Sequences, taxa and classifications reconsidered. <i>Nucleic Acids Research</i>, <i>52</i>(D1), D791–D797. https://doi.org/10.1093/nar/gkad1039",
+   "Al Azhar, M., Lachkar, Z., Lévy, M., & Smith, S. (2017). Oxygen minimum zone contrasts between the Arabian Sea and the Bay of Bengal implied by differences in remineralization depth. <i>Geophysical Research Letters</i>, <i>44</i>(21), 11106–11114. https://doi.org/10.1002/2017GL075157",
+   "Amend, A., Burgaud, G., Cunliffe, M., Edgcomb, V. P., Ettinger, C. L., Gutiérrez, M. H., Heitman, J., Hom, E. F. Y., Ianiri, G., Jones, A. C., Kagami, M., Picard, K. T., Quandt, C. A., Raghukumar, S., Riquelme, M., Stajich, J., Vargas-Muñiz, J., Walker, A. K., Yarden, O., & Gladfelter, A. S. (2019). Fungi in the marine environment: Open questions and unsolved problems. <i>mBio</i>, <i>10</i>(2), e01189-18. https://doi.org/10.1128/mBio.01189-18",
+   "Barone, G., Varrella, S., Tangherlini, M., Rastelli, E., Dell’Anno, A., Danovaro, R., & Corinaldesi, C. (2019). Marine fungi: Biotechnological perspectives from deep-hypersaline anoxic basins. <i>Diversity</i>, <i>11</i>(7), 113. https://doi.org/10.3390/d11070113",
+   "Bass, D., Howe, A., Brown, N., Barton, H., Demidova, M., Michelle, H., Li, L., Sanders, H., Watkinson, S. C., Willcock, S., & Richards, T. A. (2007). Yeast forms dominate fungal diversity in the deep oceans. <i>Proceedings of the Royal Society B: Biological Sciences</i>, <i>274</i>(1629), 3069–3077. https://doi.org/10.1098/rspb.2007.1067",
+   "Beng, K. C., & Corlett, R. T. (2020). Applications of environmental DNA (eDNA) in ecology and conservation: Opportunities, challenges and prospects. <i>Biodiversity and Conservation</i>, <i>29</i>(7), 2089–2121. https://doi.org/10.1007/s10531-020-01980-0",
+   "Bokulich, N. A., Kaehler, B. D., Rideout, J. R., Dillon, M., Bolyen, E., Knight, R., Huttley, G. A., & Caporaso, J. G. (2018). Optimizing taxonomic classification of marker-gene amplicon sequences with QIIME 2’s q2-feature-classifier plugin. <i>Microbiome</i>, <i>6</i>, 90. https://doi.org/10.1186/s40168-018-0470-z",
+   "Bolyen, E., Rideout, J. R., Dillon, M. R., Bokulich, N. A., Abnet, C. C., Al-Ghalith, G. A., Alexander, H., Alm, E. J., Arumugam, M., Asnicar, F., Bai, Y., Bisanz, J. E., Bittinger, K., Brejnrod, A., Brislawn, C. J., Brown, C. T., Callahan, B. J., Caraballo-Rodríguez, A. M., Chase, J., . . . Caporaso, J. G. (2019). Reproducible, interactive, scalable and extensible microbiome data science using QIIME 2. <i>Nature Biotechnology</i>, <i>37</i>(8), 852–857. https://doi.org/10.1038/s41587-019-0209-9",
+   "Bristow, L. A., Callbeck, C. M., Larsen, M., Altabet, M. A., Dekaezemacker, J., Forth, M., Gauns, M., Glud, R. N., Kuypers, M. M. M., Lavik, G., Milucka, J., Naqvi, S. W. A., Pratihary, A., Revsbech, N. P., Thamdrup, B., Treusch, A. H., & Canfield, D. E. (2017). N₂ production rates limited by nitrite availability in the Bay of Bengal oxygen minimum zone. <i>Nature Geoscience</i>, <i>10</i>(1), 24–29. https://doi.org/10.1038/ngeo2847 https://doi.org/10.59265/mycoasia.2026-06",
+   "Callahan, B. J., McMurdie, P. J., Rosen, M. J., Han, A. W., Johnson, A. J. A., & Holmes, S. P. (2016). DADA2: High-resolution sample inference from Illumina amplicon data. <i>Nature Methods</i>, <i>13</i>(7), 581–583. https://doi.org/10.1038/nmeth.3869",
+   "Camacho, C., Coulouris, G., Avagyan, V., Ma, N., Papadopoulos, J., Bealer, K., & Madden, T. L. (2009). BLAST+: Architecture and applications. <i>BMC Bioinformatics</i>, <i>10</i>, 421. https://doi.org/10.1186/1471-2105-10-421",
+   "Cathrine, S. J., & Raghukumar, C. (2009). Anaerobic denitrification in fungi from the coastal marine sediments off Goa, India. <i>Mycological Research</i>, <i>113</i>(1), 100–109. https://doi.org/10.1016/j.mycres.2008.08.009",
+   "Chopra, M., Behera, S., Jagadeesan, L., Rachuri, V., & Shenoy, B. D. (2024). Exploring fungal diversity and their ecological roles in the coastal waters of Ramakrishna Beach, Visakhapatnam, India. <i>MycoAsia</i>, 2024/01. https://doi.org/10.59265/mycoasia.2024-01",
+   "Dang, Q., Wang, Y., Xiong, S., Yu, H., Zhao, X., Tan, W., Cui, D., & Xi, B. (2021). Untangling the response of fungal community structure, composition and function in soil aggregate fractions to food waste compost addition. <i>Science of the Total Environment</i>, <i>769</i>, 145248. https://doi.org/10.1016/j.scitotenv.2021.145248",
+   "Das, S., Lyla, P. S., & Khan, S. A. (2009). Filamentous fungal population and species diversity from the continental slope of Bay of Bengal, India. <i>Acta Oecologica</i>, <i>35</i>(2), 269–279. https://doi.org/10.1016/j.actao.2008.11.003",
+   "De Leo, F., Lo Giudice, A., Alaimo, C., De Carlo, G., Rappazzo, A. C., Graziano, M., De Domenico, E., & Urzì, C. (2019). Occurrence of the black yeast <i>Hortaea werneckii</i> in the Mediterranean Sea. <i>Extremophiles</i>, <i>23</i>(1), 9–17. https://doi.org/10.1007/s00792-018-1056-1",
+   "Edgar, R. C. (2016a). UNOISE2: Improved error-correction for Illumina 16S and ITS amplicon sequencing. <i>bioRxiv</i>, 081257. https://doi.org/10.1101/081257",
+   "Edgar, R. C. (2016b). UCHIME2: Improved chimera prediction for amplicon sequencing. <i>bioRxiv</i>, 074252. https://doi.org/10.1101/074252",
+   "Elsayis, A., Hassan, S. W. M., Ghanem, K. M., & Khairy, H. (2022). Optimization of melanin pigment production from the halotolerant black yeast <i>Hortaea werneckii</i> AS1 isolated from solar salter in Alexandria. <i>BMC Microbiology</i>, <i>22</i>, 92. https://doi.org/10.1186/s12866-022-02505-1",
+   "Farouk, N. I., Sabry, S. M., Elhosainy, A. M., & El-Meleigy, M. A. (2025). Adaptation strategies in haloalkaliphilic fungi: <i>Aspergillus salinarum</i>, <i>Cladosporium sphaerospermum</i>, and <i>Penicillium camemberti</i>. <i>BMC Microbiology</i>, <i>25</i>(1), 160. https://doi.org/10.1186/s12866-025-03848-1",
+   "Fell, J. W. (1967). Distribution of yeasts in the Indian Ocean. <i>Bulletin of Marine Science</i>, <i>17</i>, 454–470.",
+   "Fernandes, G. L., Shenoy, B. D., & Damare, S. R. (2020). Diversity of bacterial community in the oxygen minimum zones of Arabian Sea and Bay of Bengal as deduced by Illumina sequencing. <i>Frontiers in Microbiology</i>, <i>10</i>, 3153. https://doi.org/10.3389/fmicb.2019.03153",
+   "Gao, M., Liu, B., Li, J., Deng, Y., Zhang, Y., Zhang, N., Li, F., Li, C., Huang, X., & Hu, Z. (2024). Diversity and distribution of fungi in the marine sediments of Zhanjiang Bay, China. <i>Journal of Fungi</i>, <i>10</i>(12), 867. https://doi.org/10.3390/jof10120867",
+   "Gardes, M., & Bruns, T. D. (1993). ITS primers with enhanced specificity for basidiomycetes – application to the identification of mycorrhizae and rusts. <i>Molecular Ecology</i>, <i>2</i>(2), 113–118. https://doi.org/10.1111/j.1365-294X.1993.tb00005.x https://doi.org/10.59265/mycoasia.2026-06",
+   "Gladfelter, A. S., James, T. Y., & Amend, A. S. (2019). Marine fungi. <i>Current Biology</i>, <i>29</i>(6), R191–R195. https://doi.org/10.1016/j.cub.2019.02.009",
+   "González-Martínez, S., Galindo-Sánchez, C., López-Landavery, E., Paniagua-Chávez, C., & Portillo-López, A. (2019). <i>Aspergillus loretoensis</i>, a single isolate from marine sediment of Loreto Bay, Baja California Sur, México resulting as a new obligate halophile species. <i>Extremophiles</i>, <i>23</i>(5), 557–568. https://doi.org/10.1007/s00792-019-01107-6",
+   "Gostinčar, C., Stajich, J. E., & Gunde-Cimerman, N. (2023). Extremophilic and extremotolerant fungi. <i>Current Biology</i>, <i>33</i>(14), R752–R756. https://doi.org/10.1016/j.cub.2023.06.011",
+   "Grasshoff, K., Ehrhardt, M., & Kremling, K. (Eds.). (1983). <i>Methods of seawater analysis</i> (2nd ed.). Verlag Chemie.",
+   "Greiner, K., Peršoh, D., Weig, A., & Rambold, G. (2014). <i>Phialosimplex salinarum</i>, a new species of Eurotiomycetes from a hypersaline habitat. <i>IMA Fungus</i>, <i>5</i>(2), 161–172. https://doi.org/10.5598/imafungus.2014.05.02.01",
+   "Index Fungorum. (2025). <i>Aspergillus salinarum</i> record details. Royal Botanic Gardens, Kew. https://www.indexfungorum.org/names/NamesRecord.asp?RecordID=823688",
+   "Jones, E. B. G., Pang, K. L., Abdel-Wahab, M. A., Scholz, B., Hyde, K. D., Boekhout, T., Ebel, R., Rateb, M. E., Henderson, L., Sakayaroj, J., Suetrong, S., Dayarathne, M. C., Kumar, V., Raghukumar, S., Sridhar, K. R., Bahkali, A. H. A., Gleason, F. H., & Norphanphoun, C. (2019). An online resource for marine fungi. <i>Fungal Diversity</i>, <i>96</i>(1), 347–433. https://doi.org/10.1007/s13225-019-00426-5",
+   "Jones, E. B. G., Ramakrishna, S., Vikineswary, S., Das, D., Bahkali, A. H., Guo, S. Y., & Pang, K. L. (2022). How do fungi survive in the sea and respond to climate change? <i>Journal of Fungi</i>, <i>8</i>(3), 291. https://doi.org/10.3390/jof8030291",
+   "Kutty, S. N., Lawman, D., Singh, I. S. B., & Philip, R. (2013). Black yeasts from the slope sediments of Bay of Bengal: Phylogenetic and functional characterization. <i>Mycosphere</i>, <i>4</i>(3), 346–361. https://doi.org/10.5943/mycosphere/4/3/1",
+   "Li, H. J., & Chi, Z. M. (2025). Biosynthesis and bioactivity of melanin from the deep-sea hydrothermal vent yeast <i>Hortaea werneckii</i> Mo34. <i>Journal of Marine Science and Engineering</i>, <i>13</i>(6), 1004. https://doi.org/10.3390/jmse13061004",
+   "Li, W., Wang, M., Burgaud, G., Yu, H., & Cai, L. (2019). Fungal community composition and potential depth-related driving factors impacting distribution pattern and trophic modes from epi- to abyssopelagic zones of the Western Pacific Ocean. <i>Microbial Ecology</i>, <i>78</i>(4), 820–831. https://doi.org/10.1007/s00248-019-01374-y",
+   "Marimuthu, J., Rangamaran, V. R., Subramanian, S. H. S., Balachandran, K. R. S., Kulasekaran, N. T., Vasudevan, D., Lee, J.-K., Ramalingam, K., & Gopal, D. (2022). Deep-sea sediment metagenome from Bay of Bengal reveals distinct microbial diversity and functional significance. <i>Genomics</i>, <i>114</i>(6), 110524. https://doi.org/10.1016/j.ygeno.2022.110524",
+   "Naqvi, S. W. A., Naik, H., Jayakumar, D. A., Shailaja, M. S., & Narvekar, P. V. (2006). Seasonal oxygen deficiency over the western continental shelf of India. In L. N. Neretin (Ed.), <i>Past and present water column anoxia</i> (pp. 195–224). Springer. https://doi.org/10.1007/1-4020-4297-3_08",
+   "Nguyen, N. H., Song, Z., Bates, S. T., Branco, S., Tedersoo, L., Menke, J., Schilling, J. S., & Kennedy, P. G. (2016). FUNGuild: An open annotation tool for parsing fungal community datasets by ecological guild. <i>Fungal Ecology</i>, <i>20</i>, 241–248. https://doi.org/10.1016/j.funeco.2015.06.006 https://doi.org/10.59265/mycoasia.2026-06",
+   "Peng, X., Amend, A. S., Baltar, F., Blanco-Bercial, L., Breyer, E., Burgaud, G., Cunliffe, M., Edgcomb, V. P., Grossart, H.-P., Mara, P., Masigol, H., Pang, K.-L., Retter, A., Roberts, C., van Bleijswijk, J., Walker, A. K., & Whitner, S. (2024). Planktonic marine fungi: A review. <i>Journal of Geophysical Research: Biogeosciences</i>, <i>129</i>(3), e2023JG007887. https://doi.org/10.1029/2023JG007887",
+   "Peng, X., & Valentine, D. L. (2021). Diversity and N₂O production potential of fungi in an oceanic oxygen minimum zone. <i>Journal of Fungi</i>, <i>7</i>(3), 218. https://doi.org/10.3390/jof7030218",
+   "Raghukumar, C., Raghukumar, S., Sharma, S., & Chandramohan, D. (1992). Endolithic fungi from deep-sea calcareous substrata: Isolation and laboratory studies. In B. N. Desai (Ed.), <i>Oceanography of the Indian Ocean</i> (pp. 3–9). Oxford & IBH.",
+   "Raghukumar, C., & Raghukumar, S. (1998). Barotolerance of fungi isolated from deep-sea sediments of the Indian Ocean. <i>Aquatic Microbial Ecology</i>, <i>15</i>, 153–163. https://doi.org/10.3354/ame015153",
+   "Raghukumar, S. (2017). Extreme marine environments. In <i>Fungi in coastal and oceanic marine ecosystems</i> (pp. 219–263). Springer. https://doi.org/10.1007/978-3-319-54304-8_12",
+   "Rajpathak, S. N., Banerjee, R., Mishra, P. G., Khedkar, A. M., Patil, Y. M., Joshi, S. R., & Deobagkar, D. D. (2018). An exploration of microbial and associated functional diversity in the OMZ and non-OMZ areas in the Bay of Bengal. <i>Journal of Biosciences</i>, <i>43</i>(4), 635–648. https://doi.org/10.1007/s12038-018-9781-2",
+   "Richards, T. A., Leonard, G., Mahé, F., Del Campo, J., Romac, S., Jones, M. D. M., Maguire, F., Dunthorn, M., De Vargas, C., Massana, R., & Chambouvet, A. (2015). Molecular diversity and distribution of marine fungi across 130 European environmental samples. <i>Proceedings of the Royal Society B: Biological Sciences</i>, <i>282</i>(1819), 20152243. https://doi.org/10.1098/rspb.2015.2243",
+   "Robinson, C. (2019). Microbial respiration, the engine of ocean deoxygenation. <i>Frontiers in Marine Science</i>, <i>5</i>, 533. https://doi.org/10.3389/fmars.2018.00533",
+   "Rognes, T., Flouri, T., Nichols, B., Quince, C., & Mahé, F. (2016). VSEARCH: A versatile open source tool for metagenomics. <i>PeerJ</i>, <i>4</i>, e2584. https://doi.org/10.7717/peerj.2584",
+   "Roth, F. J., Ahearn, D. G., Fell, J. W., Meyers, S. P., & Meyer, S. A. (1962). Ecology and taxonomy of yeasts isolated from various marine substrates. <i>Limnology and Oceanography</i>, <i>7</i>(2), 178–185. https://doi.org/10.4319/lo.1962.7.2.0178",
+   "Salter, S. J., Cox, M. J., Turek, E. M., Calus, S. T., Cookson, W. O., Moffatt, M. F., Turner, P., Parkhill, J., Loman, N. J., & Walker, A. W. (2014). Reagent and laboratory contamination can critically impact sequence-based microbiome analyses. <i>BMC Biology</i>, <i>12</i>, 87. https://doi.org/10.1186/s12915-014-0087-z",
+   "Sarma, V. V. S. S. (2022). Biogeochemistry of carbon, nitrogen and oxygen in the Bay of Bengal: New insights through re-analysis of data. <i>Journal of Earth System Science</i>, <i>131</i>(3), 166. https://doi.org/10.1007/s12040-022-01915-z",
+   "Schoch, C. L., Seifert, K. A., Huhndorf, S., Robert, V., Spouge, J. L., Levesque, C. A., Chen, W., & Fungal Barcoding Consortium. (2012). Nuclear ribosomal internal transcribed spacer (ITS) region as a universal DNA barcode marker for Fungi. <i>Proceedings of the National Academy of Sciences of the United States of America</i>, <i>109</i>(16), 6241–6246. https://doi.org/10.1073/pnas.1117018109 https://doi.org/10.59265/mycoasia.2026-06",
+   "Schoch, C. L., Robbertse, B., Robert, V., Vu, D., Cardinali, G., Irinyi, L., Meyer, W., Nilsson, R. H., Hughes, K., Miller, A. N., Kirk, P. M., Abarenkov, K., Aime, M. C., Ariyawansa, H. A., Bidartondo, M., Boekhout, T., Buyck, B., Cai, Q., Chen, J., . . . Federhen, S. (2014). Finding needles in haystacks: Linking scientific names, reference specimens and molecular data for Fungi. <i>Database</i>, <i>2014</i>, bau061. https://doi.org/10.1093/database/bau061",
+   "Sen, K., Sen, B., & Wang, G. (2022). Diversity, abundance, and ecological roles of planktonic fungi in marine environments. <i>Journal of Fungi</i>, <i>8</i>(5), 491. https://doi.org/10.3390/jof8050491",
+   "Shenoy, B. D. (2026). FungusGuru: A database-grounded AI question-and-answer platform for mycology. <i>MycoAsia</i> (under review). https://www.fungusguru.com/",
+   "Sridevi, B., & Sarma, V. V. S. S. (2020). A revisit to the regulation of oxygen minimum zone in the Bay of Bengal. <i>Journal of Earth System Science</i>, <i>129</i>, 107. https://doi.org/10.1007/s12040-020-1376-2",
+   "Steensels, J., Daenen, L., Malcorps, P., Derdelinckx, G., Verachtert, H., & Verstrepen, K. J. (2015). <i>Brettanomyces</i> yeasts — From spoilage organisms to valuable contributors to industrial fermentations. <i>International Journal of Food Microbiology</i>, <i>206</i>, 24–38. https://doi.org/10.1016/j.ijfoodmicro.2015.04.005",
+   "The Galaxy Community. (2024). The Galaxy platform for accessible, reproducible, and collaborative data analyses: 2024 update. <i>Nucleic Acids Research</i>, <i>52</i>(W1), W83–W94. https://doi.org/10.1093/nar/gkae410",
+   "Tian, Y., Qin, X., Lin, X., Kaliyaperumal, K., Zhou, X., Liu, J., Ju, Z., Tu, Z., & Liu, Y. (2015). Sydoxanthone C and acremolin B produced by deep-sea-derived fungus <i>Aspergillus</i> sp. SCSIO Ind09F01. <i>Journal of Antibiotics</i>, <i>68</i>(11), 703–706. https://doi.org/10.1038/ja.2015.",
+   "Vargas-Gastélum, L., & Riquelme, M. (2020). The mycobiota of the deep sea: What omics can offer. <i>Life</i>, <i>10</i>(11), 292. https://doi.org/10.3390/life10110292",
+   "Verma, P., Pandey, V., Seleyi, S. C., Alagarsamy, A., & Dharani, G. (2024). Exploring the hidden treasures: Deep-sea bacterial community structure in the Bay of Bengal and their metabolic profile. <i>Frontiers in Marine Science</i>, <i>10</i>, 1308953. https://doi.org/10.3389/fmars.2023.1308953",
+   "Vijayan, J., Kumar, V. N., & Ammini, P. (2020). Comparison of bacterial community structure in coastal and offshore waters of the Bay of Bengal, India. <i>Regional Studies in Marine Science</i>, <i>39</i>, 101414. https://doi.org/10.1016/j.rsma.2020.101414",
+   "Vu, D., Groenewald, M., de Vries, M., Gehrmann, T., Stielow, B., Eberhardt, U., Al-Hatmi, A., Groenewald, J. Z., Cardinali, G., Houbraken, J., Boekhout, T., Crous, P. W., Robert, V., & Verkley, G. J. M. (2019). Large-scale generation and analysis of filamentous fungal DNA barcodes boosts coverage for kingdom fungi and reveals thresholds for fungal species and higher taxon delimitation. <i>Studies in Mycology</i>, <i>92</i>, 135–154. https://doi.org/10.1016/j.simyco.2018.05.001",
+   "Wang, X., Zain Ul Arifeen, M., Hou, S., & Zheng, Q. (2024). Depth-dependent microbial metagenomes sampled in the northeastern Indian Ocean. <i>Scientific Data</i>, <i>11</i>, 213. https://doi.org/10.1038/s41597-024-02939-4",
+   "Wang, Z. P., Liu, Z. Z., Wang, Y. L., Bi, W. H., Liu, L., Wang, H. Y., Zheng, Y., Zhang, L. L., Hu, S. G., Xu, S. S., & Zhang, P. (2019). Fungal community analysis in seawater of the Mariana Trench as estimated by Illumina HiSeq. <i>RSC Advances</i>, <i>9</i>(12), 6956–6964. https://doi.org/10.1039/c8ra10142f https://doi.org/10.59265/mycoasia.2026-06",
+   "White, T. J., Bruns, T., Lee, S., & Taylor, J. (1990). Amplification and direct sequencing of fungal ribosomal RNA genes for phylogenetics. In M. A. Innis, D. H. Gelfand, J. J. Sninsky, & T. J. White (Eds.), <i>PCR protocols: A guide to methods and applications</i> (pp. 315–322). Academic Press. https://doi.org/10.1016/B978-0-12-372180-8.50042-1",
+   "Xu, W., Pang, K. L., & Luo, Z. H. (2014). High fungal diversity and abundance recovered in the deep-sea sediments of the Pacific Ocean. <i>Microbial Ecology</i>, <i>68</i>(4), 688–698. https://doi.org/10.1007/s00248-014-0448-8",
+   "Youssef, D. T. A., Alqarni, A. S., Shaala, L. A., Bagalagel, A. A., Fadil, S. A., Omar, A. M., & Rateb, M. E. (2025). Two decades of research on marine-derived <i>Alternaria</i>: Structural diversity, biomedical potential, and applications. <i>Marine Drugs</i>, <i>23</i>(11), 431. https://doi.org/10.3390/md23110431"
+  ]
+ },
  "202605": {
   "keywords": [
    "<i>Colletotrichum</i>",
