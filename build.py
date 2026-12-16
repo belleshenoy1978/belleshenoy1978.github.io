@@ -150,6 +150,28 @@ def snippet(text, n=200):
     return text[:n].rsplit(" ", 1)[0].rstrip(",;:.–- ") + "…"
 
 
+def meta_desc(text, n=160):
+    """The meta description for search results (SEO, 16 Dec 2026): Google shows about 155-160 characters, so
+    whole sentences up to n, or the first sentence cut at a word. Link previews keep the longer snippet."""
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= n:
+        return text
+    out = ""
+    for s in re.split(r"(?<=[.!?])\s+(?=[A-Z])", text):
+        if len(out) + len(s) + 1 > n:
+            break
+        out = (out + " " + s).strip()
+    return out if len(out) >= 70 else snippet(text, n - 1)
+
+
+INDEXNOW_KEY = "7c1f0e9a4b6d43c58e2a91d06b3f5c27"  # public by design: proves submissions come from this site
+
+# <title>s too short to say what the page is (SEO, 16 Dec 2026); headings and link previews keep the short name
+LONGER_TITLES = {"Articles": "All articles: open-access mycology research",
+                 "Contact Us": "Contact the MycoAsia editorial office",
+                 "Privacy": "Privacy notice"}
+
+
 def crumbs_ld(items):
     """items: [(name, path), ...] -> BreadcrumbList JSON-LD script"""
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -273,8 +295,9 @@ def pdf_href(a, absolute=False):
 
 def page(path, title, body, active=None, desc="", head_extra="", canonical=None, body_class="", noindex=False):
     canonical = canonical or (BASE + (path if path != "/" else "/"))
-    full_title = HOME_TITLE if title == "MycoAsia" else title + " | MycoAsia"  # short suffix: more of the title shows in search results
+    full_title = HOME_TITLE if title == "MycoAsia" else LONGER_TITLES.get(title, title) + " | MycoAsia"  # short suffix: more of the title shows in search results
     desc = snippet(desc or HOME_DESC, 300)
+    short_desc = meta_desc(desc)
     og_type = "" if "og:type" in head_extra else '<meta property="og:type" content="website">\n'
     robots = '<meta name="robots" content="noindex">\n' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large">\n'
     year = datetime.date.today().year
@@ -284,7 +307,7 @@ def page(path, title, body, active=None, desc="", head_extra="", canonical=None,
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full_title)}</title>
-<meta name="description" content="{esc(desc)}">
+<meta name="description" content="{esc(short_desc)}">
 {robots}<link rel="canonical" href="{canonical}">
 {og_type}<meta property="og:site_name" content="MycoAsia">
 <meta property="og:locale" content="en_GB">
@@ -1009,12 +1032,19 @@ def main():
     today = datetime.date.today().isoformat()
     lastmod = {"/" + a["id"]: a.get("published", today) for a in arts}
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for a in arts:  # the article PDFs too (SEO, 16 Dec 2026): versions of record, with title metadata
+        for name in ("mycoasia-%s-%s.pdf" % (a["id"][:4], a["id"][4:]), "mycoasia-%s-%s-supplementary.pdf" % (a["id"][:4], a["id"][4:])):
+            if os.path.exists(os.path.join(ROOT, "pdf", name)):
+                urls.append("/pdf/" + name)
+                lastmod["/pdf/" + name] = a.get("published", today)
     for u in urls:
         sm.append("<url><loc>%s%s</loc><lastmod>%s</lastmod></url>" % (BASE, u, lastmod.get(u, today)))
     sm.append("</urlset>")
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm))
     shutil.copy(os.path.join(ROOT, "assets", "favicon.ico"), os.path.join(OUT, "favicon.ico"))  # browsers ask for /favicon.ico
     open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % BASE)
+    # IndexNow (Bing, Yandex): the public key, served at the site root (tools/indexnow_submit.py; SEO, 16 Dec 2026)
+    open(os.path.join(OUT, INDEXNOW_KEY + ".txt"), "w", encoding="utf-8").write(INDEXNOW_KEY)
 
     items = []
     for a in arts[:20]:
