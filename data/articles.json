@@ -1,5 +1,32 @@
 [
  {
+  "id": "202607",
+  "year": 2026,
+  "number": 7,
+  "doi": "10.59265/mycoasia.2026-07",
+  "title": "Yeasts as emerging biostimulants: mechanisms of abiotic stress alleviation and prospects for sustainable agriculture",
+  "authors": [
+   "Ashly Augustine",
+   "Kozhikotte Manjusha"
+  ],
+  "submitted": "2026-12-02",
+  "accepted": "2026-12-18",
+  "published": "2026-12-18",
+  "handling_editor": "Dr. Belle Damodara Shenoy",
+  "reviewers": [
+   "Dr. Yamini Agrawal",
+   "Dr. Samantha Karunarathna"
+  ],
+  "pdf_url": "https://www.mycoasia.org/pdf/mycoasia-2026-07.pdf",
+  "abstract": [
+   "Crop productivity is increasingly affected by climate change and escalating environmental stresses. Abiotic factors such as drought, salinity, extreme temperature and soil toxicity pose serious threats to global agricultural output and food security. In this context, apart from their traditional role in fermentation and industrial biotechnology, yeasts have emerged in a new role as plant growth-promoting biostimulants. This review therefore examines this new role of yeasts as biostimulants, specifically in combating the adverse effects of abiotic stress. The review gives an overview of the diverse genera of yeasts reported to enhance plant growth under abiotic stress, viz. <i>Saccharomyces</i>, <i>Rhodotorula</i> and <i>Candida</i>, along with their sources of isolation. Of these, <i>Saccharomyces cerevisiae</i>, applied in diverse forms, is the most extensively investigated for alleviating stresses like salinity, drought, temperature and nutrient deficiency. As biostimulants, yeast-based formulations mitigate abiotic stress through diverse mechanisms such as phytohormone-mediated regulation, antioxidant defenses, production of exopolysaccharides, nutrient acquisition, and cellular protection and osmotic adjustment. These mechanisms are interconnected and may work independently or synergistically to improve crop growth. A major limitation of the findings on the use of yeast-based biostimulants in mitigating abiotic stress is that the reports are not uniform across stresses and are often based on combined formulations or experimental conditions, which limits attribution to yeast alone and field-level conclusions. Research gaps that need to be addressed include field-level validation, yeast-only comparisons and investigations on underexplored stresses, before yeast-based biostimulants can be established as a sustainable strategy for climate-resilient agriculture."
+  ],
+  "plain_summary": [
+   "Droughts, salty soils, extreme heat or cold, toxic metals and poor soils cut crop yields, and climate change is making these stresses more frequent. This review gathers studies showing that yeasts, best known for baking and brewing, can help crops cope with such stress when applied as live cells, dried yeast or yeast extracts, often sprayed on the leaves or added to seeds and soil. The yeast most studied is baker’s yeast, <i>Saccharomyces cerevisiae</i>, but other yeasts such as <i>Rhodotorula</i> and <i>Candida</i> have also helped plants. The yeasts appear to work in several linked ways: they influence plant hormones, strengthen the plant’s defenses against damaging oxygen compounds, make sticky sugars that hold water around roots, release nutrients such as phosphorus and iron, and help plant cells keep their water balance. The authors point out that many studies mixed yeast with other products or were done only in pots or laboratories, so the benefit of yeast alone, and its effect in real fields, is not yet clear. They call for field trials at several sites, tests of yeast on its own, safety studies, and research on stresses that have been studied little."
+  ],
+  "citation_as_published": "Augustine, A., Manjusha, K. (2026). Yeasts as emerging biostimulants: mechanisms of abiotic stress alleviation and prospects for sustainable agriculture. MycoAsia 2026/07. https://doi.org/10.59265/mycoasia.2026-07"
+ },
+ {
   "id": "202606",
   "year": 2026,
   "number": 6,
