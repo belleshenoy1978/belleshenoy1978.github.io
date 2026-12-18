@@ -171,6 +171,9 @@ def main(art_id, docx, supps=()):
         else:
             body += "<h2>Supplementary material</h2>" + supp_html
 
+    # An image in a bold/italic run (Word's paragraph formatting) is still a figure: drop the wrapper
+    body = re.sub(r'<(strong|em)>\s*((?:<img [^>]+>\s*)+)</\1>', r'\2', body)
+
     # Figures: an image paragraph followed by its caption becomes <figure>
     IMGP = r'<p(?: class="img")?>\s*(?:<img [^>]+>\s*)+</p>\s*'
 
