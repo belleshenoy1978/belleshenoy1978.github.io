@@ -1,5 +1,32 @@
 [
  {
+  "id": "202608",
+  "year": 2026,
+  "number": 8,
+  "doi": "10.59265/mycoasia.2026-08",
+  "title": "An annotated checklist of <i>Crepidotus</i> (Crepidotaceae, Agaricales) in India: species and distribution",
+  "authors": [
+   "Manoj Kumar A.",
+   "C. K. Pradeep"
+  ],
+  "submitted": "2026-12-07",
+  "accepted": "2026-12-21",
+  "published": "2026-12-21",
+  "handling_editor": "Dr. Belle Damodara Shenoy",
+  "reviewers": [
+   "Dr. Entaj Tarafder",
+   "Dr. T. K. Arunkumar"
+  ],
+  "pdf_url": "https://www.mycoasia.org/pdf/mycoasia-2026-08.pdf",
+  "abstract": [
+   "<i>Crepidotus</i> (Fr.) Staude (Crepidotaceae, Agaricales) is a cosmopolitan genus of saprotrophic, mostly lignicolous agarics. Indian records of the genus are scattered across earlier published taxonomic works, state and regional checklists, macrofungal inventories and recent specimen-based studies. We compiled an annotated checklist of <i>Crepidotus</i> in India from published literature, bibliographic databases and online nomenclatural resources, searched up to December 2026, and checked names and author citations against <i>Index Fungorum</i> and <i>Species Fungorum</i>. The checklist comprises 39 taxon names (38 species and one variety) reported from 15 Indian states. Nine species were described in detail from Indian collections, eight of them from Keralam, and are supported by type specimens, MycoBank registrations and DNA sequence data; seven established species were reported as new to India or Asia; and 23 names without descriptions are known mainly from published records and regional inventories. Most specimen-based records come from Keralam in the Western Ghats, whereas the Himalaya, northeastern and central India and the Eastern Ghats remain under-sampled. <i>C.</i> <i>mollis</i> is the most widely reported name, with records from nine states. Several previously recorded names have been treated as synonyms in later literature, for example <i>C.</i> <i>nephrodes</i> under <i>C.</i> <i>crocophyllus</i>, and these are annotated in the checklist. <i>Conchomyces</i> <i>bursiformis</i>, once considered a possible <i>Crepidotus</i>, is excluded. The checklist provides a baseline for herbarium re-examination, targeted field surveys and multilocus phylogenetic study of Indian <i>Crepidotus</i>."
+  ],
+  "plain_summary": [
+   "<i>Crepidotus</i> is a genus of small, mostly shelf-like, brown-spored mushrooms that grow on dead wood and plant debris. Records of these fungi from India are scattered across old regional lists, mushroom surveys and recent taxonomic papers. This checklist brings them together: 39 names (38 species and one variety) from 15 Indian states, each with the places where it was found, who reported it, the herbarium specimens and DNA sequences available, and notes on synonyms and spelling. Nine species were described as new from Indian material, eight of them from Keralam, and seven known species were reported for the first time from India or Asia. The remaining 23 names come mainly from inventories without descriptions, so some still need checking against specimens. Most well-documented records come from the Western Ghats in Keralam, while the Himalaya, northeastern and central India and the Eastern Ghats remain poorly explored. The authors call for re-examining herbarium specimens, a national specimen-linked database, DNA sequencing beyond a single gene region and new collecting in under-sampled regions."
+  ],
+  "citation_as_published": "Kumar, A. M., Pradeep, C. K. (2026). An annotated checklist of Crepidotus (Crepidotaceae, Agaricales) in India: species and distribution. MycoAsia 2026/08. https://doi.org/10.59265/mycoasia.2026-08"
+ },
+ {
   "id": "202607",
   "year": 2026,
   "number": 7,
