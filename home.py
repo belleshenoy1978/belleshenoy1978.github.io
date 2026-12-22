@@ -1,7 +1,6 @@
 """Body of the home page. build.py calls home_body(); everything here follows data/ except PHOTOS."""
 import html
 import re
-import statistics
 from datetime import date
 
 esc = html.escape
@@ -78,10 +77,6 @@ def home_body(arts, submit, issn, ver):
     """arts: newest first, each with "cited_by". ver(name) gives the cache-busting version of a file in assets/."""
     lead, recent = arts[0], arts[1:5]
     cited = sorted((a for a in arts if a.get("cited_by")), key=lambda a: (-len(a["cited_by"]), -int(a["id"])))[:5]
-    n_auth = len({x for a in arts for x in a["authors"]})
-    d = date.fromisoformat
-    weeks = round(statistics.median((d(a["accepted"]) - d(a["submitted"])).days
-                                    for a in arts if a.get("submitted") and a.get("accepted")) / 7)
     rows = "".join('<li data-pub="%s"><p class="hm-when">%s, %s</p><h3><a href="/%s">%s</a></h3><p class="hm-by">%s</p></li>' % (
         a["published"], issue(a), day(a["published"]), a["id"], a["title"], names(a)) for a in recent)
     top = "".join('<li><span class="hm-n"><b>%d</b> citations</span><div><h3><a href="/%s">%s</a></h3><p class="hm-by">%s, %s</p></div></li>' % (
@@ -111,13 +106,6 @@ def home_body(arts, submit, issn, ver):
     <ol class="hm-list">{rows}</ol>
   </div>
 </div></section>
-
-<section class="hm-facts"><div class="wrap"><dl>
-  <div><dt>articles published</dt><dd>{len(arts)}</dd></div>
-  <div><dt>authors</dt><dd>{n_auth}</dd></div>
-  <div><dt>to publish or to read</dt><dd>₹0 / $0</dd></div>
-  <div><dt>median time from submission to acceptance</dt><dd>{weeks} weeks</dd></div>
-</dl></div></section>
 
 <section class="hm-sec"><div class="wrap">
   <div class="hm-head"><h2>Fungi from our articles</h2><p>Photographs from published figures, CC BY 4.0. Select one to read the paper.</p></div>
