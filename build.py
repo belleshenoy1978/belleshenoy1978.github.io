@@ -564,9 +564,21 @@ def corresponding_html(a):
     """The "Correspondence" line under the authors: each corresponding author with the email printed in the PDF."""
     who = []
     for c in a["corresponding"]:
-        mails = ", ".join('<a href="mailto:%s">%s</a>' % (esc(m), esc(m)) for m in c["emails"])
-        who.append((esc(c["author"]) + ": " if c["author"] else "") + mails)
-    return '<p class="art-corr"><span>Correspondence</span> %s</p>' % "; ".join(who) if who else ""
+        mails = "".join('<a class="rec-mail" href="mailto:%s">%s</a>' % (esc(m), esc(m)) for m in c["emails"])
+        who.append('<dd>%s%s</dd>' % ("<b>%s</b>" % esc(c["author"]) if c["author"] else "", mails))
+    return '<div class="rec-who"><dt>Corresponding author%s</dt>%s</div>' % ("s" if len(who) > 1 else "", "".join(who)) if who else ""
+
+
+def record_html(a):
+    """The article record under the authors: corresponding author, DOI, citations and licence."""
+    n = len(a["cited_by"])
+    doi = "https://doi.org/" + a["doi"]
+    cited = '<div><dt>Cited by</dt><dd><b>%d</b><a href="#cited-by">%s</a></dd></div>' % (
+        n, "Citing article" if n == 1 else "Citing articles") if n else ""
+    return ('<dl class="art-rec">%s<div class="rec-doi"><dt>DOI</dt><dd><a href="%s">%s</a>'
+            '<button class="copy" type="button" data-copy="%s">Copy link</button></dd></div>%s'
+            '<div><dt>Licence</dt><dd><b>CC BY 4.0</b><a href="#licence">Free to share and reuse</a></dd></div></dl>') % (
+        corresponding_html(a), doi, doi, doi, cited)
 
 
 def build_article(a, prev, nxt, related):
@@ -653,11 +665,11 @@ def build_article(a, prev, nxt, related):
     body = f"""
 <div class="article-top"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/articles">Articles</a><span>/</span><a href="/articles#y{a['year']}">{a['year']}</a></nav>
-  <div class="art-kicker"><span class="tag tag-oa">{OA_LOGO}Open access</span><span>MycoAsia – Journal of Modern Mycology</span><span class="dot">·</span><span>{a['year']}/{a['number']:02d}</span><span class="dot">·</span><span>Published {nice_date(pub, True)}</span>{('<span class="dot">·</span><a class="cited-link" href="#cited-by">Cited by %d</a>' % n_cited) if n_cited else ''}</div>
+  <div class="art-kicker"><span class="tag tag-oa">{OA_LOGO}Open access</span><span>MycoAsia – Journal of Modern Mycology</span><span class="dot">·</span><span>{a['year']}/{a['number']:02d}</span><span class="dot">·</span><span>Published {nice_date(pub, True)}</span></div>
   <h1 class="art-title">{a['title']}</h1>
   <ul class="art-authors">{authors_html}</ul>
   {affs_html}
-  <div class="art-meta">{corresponding_html(a)}<p class="art-link"><span>DOI</span><a href="https://doi.org/{a['doi']}">https://doi.org/{a['doi']}</a><button class="copy" type="button" data-copy="https://doi.org/{a['doi']}">Copy DOI</button></p></div>
+  {record_html(a)}
   <div class="art-actions">
     <a class="btn btn-primary" href="{esc(pdf_href(a))}" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Download PDF</a>
     {'<a class="btn btn-ghost" href="#fulltext">Read full text</a>' if a["fulltext"] else ''}
