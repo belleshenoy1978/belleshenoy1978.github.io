@@ -7,8 +7,8 @@ esc = html.escape
 
 # Photographs cropped from figures in MycoAsia articles (CC BY 4.0), in assets/home/. The first one is the top of the page.
 PHOTOS = [
-    ("trogia", 620, 776, "<i>Trogia infundibuliformis</i>", "First report of the genus from Nepal", "202509"),
-    ("astraeus", 470, 470, "<i>Astraeus hygrometricus</i>", "An earthstar recorded in Afghanistan", "202302"),
+    ("astraeus", 1008, 616, "<i>Astraeus hygrometricus</i>", "An earthstar recorded in Afghanistan", "202302"),
+    ("trichia", 502, 502, "<i>Trichia verrucosa</i>", "A slime mold from Macquarie Island", "202402"),
     ("macrocybe", 655, 655, "<i>Macrocybe gigantea</i>", "First successful cultivation in Sri Lanka", "202207"),
     ("aspergillus", 420, 420, "<i>Aspergillus terreus</i>", "Germinating conidia, stained with calcofluor", "201901"),
     ("helicosporium", 260, 260, "<i>Helicosporium griseum</i>", "A coiled conidium from damp woody litter", "202007"),
@@ -75,7 +75,7 @@ def photo(p, ver, first=False):
 
 def home_body(arts, submit, issn, ver):
     """arts: newest first, each with "cited_by". ver(name) gives the cache-busting version of a file in assets/."""
-    lead, recent = arts[0], arts[1:5]
+    lead, recent = arts[0], arts[1:3]
     cited = sorted((a for a in arts if a.get("cited_by")), key=lambda a: (-len(a["cited_by"]), -int(a["id"])))[:5]
     rows = "".join('<li data-pub="%s"><p class="hm-when">%s, %s</p><h3><a href="/%s">%s</a></h3><p class="hm-by">%s</p></li>' % (
         a["published"], issue(a), day(a["published"]), a["id"], a["title"], names(a)) for a in recent)

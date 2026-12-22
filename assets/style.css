@@ -1032,7 +1032,7 @@ body.home{--crimson:#0f2c52;--crimson-dk:#1d4275}
 .hm-cap b{font:500 19px/1.25 var(--display)}
 .hm-cap small{font-size:13px;color:#d3dceb}
 .hm-hero .hm-photo{min-height:430px}
-.hm-hero .hm-photo img{position:absolute;inset:0;object-position:50% 42%}
+.hm-hero .hm-photo img{position:absolute;inset:0;object-position:50% 40%}
 .hm-sec{padding:60px 0}
 .hm-tint{background:color-mix(in srgb,var(--paper-2) 55%,var(--paper))}
 .hm-sec h2{font-size:clamp(27px,2.6vw,36px);line-height:1.15;margin:0}
