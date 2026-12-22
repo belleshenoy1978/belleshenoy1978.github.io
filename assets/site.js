@@ -110,10 +110,30 @@
     tocLinks.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (e.isIntersecting) { tocLinks.forEach(function (a) { a.classList.remove("on"); }); var a = map[e.target.id]; if (a) a.classList.add("on"); }
+        if (e.isIntersecting) { tocLinks.forEach(function (a) { a.classList.remove("on"); }); var a = map[e.target.id]; if (a) { a.classList.add("on"); var box = a.closest(".art-toc"); if (box && box.scrollHeight > box.clientHeight) box.scrollTop = a.offsetTop - box.clientHeight / 2; } }
       });
     }, { rootMargin: "-20% 0px -70% 0px" });
     Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+
+  // article contents: folded on small screens, where the list comes before the text
+  var tocBox = $(".art-toc details");
+  if (tocBox && window.matchMedia("(max-width: 1000px)").matches) tocBox.removeAttribute("open");
+
+  // figures open full size (click, or Enter from the keyboard); any click or Esc closes
+  var figs = $$(".ft-fig img");
+  if (figs.length && window.HTMLDialogElement) {
+    var dlg = document.createElement("dialog"), big = document.createElement("img");
+    dlg.className = "fig-zoom"; dlg.setAttribute("aria-label", "Figure, full size");
+    dlg.appendChild(big); document.body.appendChild(dlg);
+    dlg.addEventListener("click", function () { dlg.close(); });
+    figs.forEach(function (im) {
+      if (im.closest("a")) return;
+      im.tabIndex = 0; im.setAttribute("role", "button"); im.title = "Open full size";
+      var open = function () { big.src = im.currentSrc || im.src; big.alt = im.alt; dlg.showModal(); };
+      im.addEventListener("click", open);
+      im.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    });
   }
 
   // archive search + year filter
