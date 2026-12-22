@@ -502,78 +502,8 @@ def review_times(arts):
 
 # ---------------------------------------------------------------- pages
 def build_home(arts, pages):
-    latest = arts[:3]
-    n_auth = len({x for a in arts for x in a["authors"]})
-    body = f"""
-<section class="hero">
-  <div class="hero-bg" aria-hidden="true"><svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
-  <path d="M-20 420C120 380 180 300 300 310s200 90 320 40 160-170 300-160 210 90 300 60"/><path d="M300 310c-20-60 10-120 70-150M620 350c30 50 100 70 170 60M920 190c10-60 60-100 120-110"/>
-  <path d="M-20 300c90 10 150-30 200-90s130-80 210-50M780 410c60-30 120-20 170 20s120 50 270 10"/><path d="M370 160c40-20 60-60 50-110M180 210c-10-50 10-100 50-130M1040 80c40 10 90 0 130-30"/>
-  <path d="M500 380c-20 40-10 90 30 120M620 350c-60-10-110 20-150 70M140 400c40 20 60 60 50 100"/></g>
-  <g fill="currentColor"><circle cx="300" cy="310" r="3"/><circle cx="620" cy="350" r="3"/><circle cx="920" cy="190" r="3"/><circle cx="370" cy="160" r="2.5"/><circle cx="180" cy="210" r="2.5"/><circle cx="780" cy="410" r="2.5"/><circle cx="1040" cy="80" r="2.5"/></g></svg></div>
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <h1>MycoAsia – Journal of Modern Mycology</h1>
-      <p class="hero-issn"><a href="https://portal.issn.org/resource/ISSN/{ISSN}">e-ISSN: {ISSN}</a></p>
-      <p class="lede">MycoAsia publishes rigorous, peer-reviewed research on fungal diversity, taxonomy, phylogeny, ecology and metabolites. No fees to publish. No barriers to read. Every paper comes with a plain-language summary.</p>
-      <div class="cta-row"><a class="btn btn-primary" href="{SUBMIT}">Submit a manuscript</a><a class="btn btn-ghost" href="/articles">Browse all articles</a></div>
-    </div>
-    <div class="hero-fungus" aria-hidden="true"><img src="/assets/fungus-hero.svg?v={asset_ver("fungus-hero.svg")}" width="440" height="440" alt=""></div>
-  </div>
-</section>
-
-<section class="stats"><div class="wrap stats-grid">
-  <div><strong>{len(arts)}</strong><span>articles published</span></div>
-  <div><strong>{n_auth}+</strong><span>authors worldwide</span></div>
-  <div><strong>₹0 / $0</strong><span>to publish or to read</span></div>
-  <div><strong>CC BY 4.0</strong><span>authors keep copyright</span></div>
-</div></section>
-
-<section class="section"><div class="wrap">
-  <div class="section-head"><h2>Latest articles</h2><a class="arrow-link" href="/articles">All {len(arts)} articles <span aria-hidden="true">→</span></a></div>
-  <div class="card-grid">{''.join(mini_card(a) for a in latest)}</div>
-</div></section>
-
-<section class="section section-tint"><div class="wrap">
-  <div class="section-head why-head"><div><p class="eyebrow">For authors</p><h2>Why publish with MycoAsia</h2></div><p class="why-intro">A journal run by mycologists, for mycologists: no fees, no paywalls, and careful editing from submission to DOI.</p></div>
-  <div class="why-grid">
-    <div class="why"><span class="why-num" aria-hidden="true">01</span>{why_ico('diamond')}<h3>Diamond open access</h3><p>No article processing charges and no subscriptions. Every article is free to publish and free to read.</p></div>
-    <div class="why"><span class="why-num" aria-hidden="true">02</span>{why_ico('rights')}<h3>You keep your rights</h3><p>Authors keep full copyright. Articles are published under CC BY 4.0 and can be shared and reused freely.</p></div>
-    <div class="why"><span class="why-num" aria-hidden="true">03</span>{why_ico('review')}<h3>Rigorous peer review</h3><p>Single-blind review by at least two independent experts, overseen by an international editorial board.</p></div>
-    <div class="why"><span class="why-num" aria-hidden="true">04</span>{why_ico('continuous')}<h3>Continuous publication</h3><p>Papers go online the moment they are ready, with a Crossref DOI, so your work is citable straight away.</p></div>
-    <div class="why"><span class="why-num" aria-hidden="true">05</span>{why_ico('summary')}<h3>Plain-language summaries</h3><p>Every paper carries a short summary written for students, journalists, educators and policymakers.</p></div>
-    <div class="why"><span class="why-num" aria-hidden="true">06</span>{why_ico('discover')}<h3>Discoverable everywhere</h3><p>Indexed in DOAJ, ROAD, Google Scholar, OpenAlex and SUDOC, and linked into the scholarly record through Crossref.</p></div>
-  </div>
-</div></section>
-
-<section class="section"><div class="wrap scope-grid">
-  <div>
-    <p class="eyebrow">Aims &amp; scope</p>
-    <h2 class="h-big">Modern mycology, with Asia's fungal diversity at its heart.</h2>
-    <p>We publish research articles, short communications, checklists and monographs, and letters and opinions. Review articles are by invitation. Preference is given to work from the under-explored terrestrial, aquatic and atmospheric habitats of Asia.</p>
-    <a class="arrow-link" href="/about-mycoasia/journal-information">Journal information <span aria-hidden="true">→</span></a>
-  </div>
-  <ul class="scope-list">
-    <li>Fungal diversity, taxonomy &amp; phylogeny</li><li>Discovery, cultivation &amp; characterisation</li>
-    <li>Fungal ecology &amp; metabolites</li><li>Nomenclature</li><li>Lichens &amp; lichenicolous fungi</li>
-    <li>Marine, mangrove &amp; aquatic fungi</li><li>Myxomycetes</li><li>Applied &amp; medical mycology</li>
-  </ul>
-</div></section>
-
-<section class="section section-tint section-lead"><div class="wrap lead-grid">
-  <div>
-    <p class="eyebrow">Editorial leadership</p>
-    <h2>Led by working mycologists</h2>
-    <p>The journal is run by Editor-in-Chief <a href="https://www.belleshenoy.in">Dr. Belle Damodara Shenoy</a> (CSIR-National Institute of Oceanography, India) with an international board of associate editors from more than a dozen countries.</p>
-    <a class="btn btn-primary" href="/editorial-board">Meet the editorial board</a>
-  </div>
-  <div class="index-box">
-    <p class="eyebrow">Indexed &amp; registered in</p>
-    <div class="index-logos"><a class="ix-logo" href="https://doaj.org/toc/2582-7278" rel="noopener" title="DOAJ: Directory of Open Access Journals"><img src="/assets/logos/doaj.svg" width="185" height="40" alt="DOAJ: Directory of Open Access Journals" loading="lazy"></a><a class="ix-logo" href="https://portal.issn.org/resource/ISSN/2582-7278" rel="noopener" title="ROAD: Directory of Open Access Scholarly Resources"><img src="/assets/logos/road.png" width="199" height="93" alt="ROAD: Directory of Open Access Scholarly Resources" loading="lazy"></a><a class="ix-logo" href="https://scholar.google.com/scholar?q=%22MycoAsia%22" rel="noopener" title="Google Scholar"><img src="/assets/logos/google-scholar.png" width="189" height="30" alt="Google Scholar" loading="lazy"></a><a class="ix-logo" href="https://openalex.org" rel="noopener" title="OpenAlex"><img src="/assets/logos/openalex.png" width="600" height="109" alt="OpenAlex" loading="lazy"></a><a class="ix-logo" href="https://www.sudoc.fr/268861528" rel="noopener" title="Sudoc"><img src="/assets/logos/sudoc.svg" width="355" height="300" alt="Sudoc" loading="lazy"></a><a class="ix-logo ix-badge" href="https://www.crossref.org" rel="noopener" title="Crossref"><img src="https://assets.crossref.org/logo/member-badges/member-badge-member.svg" width="200" height="200" alt="Crossref Member Badge"></a></div>
-  </div>
-</div></section>
-
-"""
+    from home import home_body  # the page itself is in home.py
+    body = home_body(arts, SUBMIT, ISSN, asset_ver)
     org = {"@type": "Organization", "@id": BASE + "/#org", "name": "MycoAsia", "url": BASE + "/",
            "logo": {"@type": "ImageObject", "url": BASE + "/assets/logo-512.png", "width": 512, "height": 512},
            "contactPoint": {"@type": "ContactPoint", "contactType": "editorial office", "url": BASE + "/contact-us"},
