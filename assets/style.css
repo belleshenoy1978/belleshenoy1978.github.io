@@ -286,7 +286,7 @@ math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math}
 .cc svg{width:88px;height:31px;display:block;margin-top:3px}
 .art-side{display:flex;flex-direction:column;gap:18px}
 .side-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
-.card,.why,.side-card,.person{box-shadow:0 1px 2px rgba(15,44,82,.07),0 2px 8px -4px rgba(15,44,82,.10)}
+.card,.why,.side-card{box-shadow:0 1px 2px rgba(15,44,82,.07),0 2px 8px -4px rgba(15,44,82,.10)}
 .side-card h3{font:600 12.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 14px}
 .side-actions{display:flex;flex-direction:column;gap:10px}
 .timeline{list-style:none;margin:0;padding:0;position:relative}
@@ -351,9 +351,9 @@ mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;bo
 .lead-group .p-name{font-size:19px}
 .board-group h2{font-size:32px;margin:44px 0 18px}
 .board-sub{font:600 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--sky);margin:28px 0 12px}
-.people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
-.person{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
-.people.lead .person{padding:24px;border-color:color-mix(in srgb,var(--sky) 50%,var(--line))}
+.people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:0 40px}
+.person{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line)}
+.people.lead .person{padding:16px 0}
 .avatar{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0f2c52,#2f63a3);color:#fff;font:600 15px var(--sans);letter-spacing:.02em}
 .p-name{margin:0 0 4px;font:500 17px/1.3 var(--display)}
 .p-name a{color:var(--ink);text-decoration:none}
@@ -584,14 +584,14 @@ html{scrollbar-color:color-mix(in srgb,var(--sky) 45%,transparent) transparent}
 /* editorial board */
 .board-sub{display:flex;align-items:center;gap:12px;color:var(--accent)}
 .board-sub:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 40%,var(--line)),transparent)}
-.person{transition:transform .18s,box-shadow .18s,border-color .18s}
-.person:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.person{transition:none}
+.person:hover{border-top-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
 .avatar{box-shadow:0 0 0 3px var(--card),0 0 0 4px color-mix(in srgb,var(--sky) 30%,transparent)}
 .avatar.av1{background:linear-gradient(135deg,#163d70,#0f6b66)}
 .avatar.av2{background:linear-gradient(135deg,#0b524e,#2a8a83)}
 .avatar.av3{background:linear-gradient(135deg,#1c2f63,#4a68b0)}
 .avatar.av4{background:linear-gradient(135deg,#0f2c52,#1f6f8b)}
-.people.lead .person{background:linear-gradient(135deg,color-mix(in srgb,var(--sky) 7%,var(--card)),var(--card))}
+.people.lead .person{background:none}
 
 /* footer */
 .site-foot{position:relative;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300' fill='none' stroke='%23ffffff' stroke-width='1' stroke-linecap='round'%3E%3Cg opacity='.13'%3E%3Cpath d='M0 250c70-20 110-70 180-66s110 52 180 26 90-100 170-94 70 40 90 30'/%3E%3Cpath d='M180 184c-10-40 6-80 46-100M360 210c20 30 64 40 104 32M530 116c6-40 36-64 70-70'/%3E%3Cpath d='M0 170c50 6 90-16 120-52s76-48 120-30M460 250c34-18 70-12 100 12'/%3E%3Cpath d='M226 84c24-12 36-36 30-66M100 120c-6-30 6-60 30-78'/%3E%3C/g%3E%3Cg fill='%237fd1c7' stroke='none' opacity='.35'%3E%3Ccircle cx='180' cy='184' r='2.4'/%3E%3Ccircle cx='360' cy='210' r='2.4'/%3E%3Ccircle cx='530' cy='116' r='2'/%3E%3Ccircle cx='226' cy='84' r='2'/%3E%3Ccircle cx='120' cy='118' r='2'/%3E%3C/g%3E%3C/svg%3E") left -60px bottom -40px/760px auto no-repeat,radial-gradient(700px 300px at 100% 0%,rgba(15,107,102,.22),transparent 70%),#081a33}
@@ -735,15 +735,15 @@ html{scrollbar-color:color-mix(in srgb,var(--sky) 45%,transparent) transparent}
 .board-count{font:400 14px var(--sans);color:var(--ink-3);margin:10px 0 0;min-height:1em}
 .board-sub{scroll-margin-top:96px}
 .p-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:8px 0 0;font:500 12px var(--sans)}
-.p-country{padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent) 9%,var(--card));color:var(--accent);letter-spacing:.02em}
+.p-country{color:var(--accent);letter-spacing:.02em}
 .p-src{color:var(--ink-3);text-decoration:none}
 .p-src:hover{color:var(--accent);text-decoration:underline}
 .board-empty{grid-column:1/-1;font:400 16px var(--sans);color:var(--ink-2);margin:28px 0}
-.board-join{grid-column:1/-1;margin-top:56px;padding:30px 32px;border-radius:var(--radius);border:1px solid var(--line);
-  background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 8%,var(--card)),var(--card));display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.board-join{grid-column:1/-1;margin-top:48px;padding:28px 0 0;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
 .board-join h2{font-size:26px;margin:0 0 8px}
 .board-join p{margin:0;max-width:560px;color:var(--ink-2)}
-@media (max-width:700px){.board-join{padding:24px 20px}}
+@media (max-width:700px){.board-join{padding-top:22px}}
 .board [hidden],.board-group[hidden]{display:none!important}
 
 /* /visitors: borderless world map with a dot per country (same design as FungusGuru's) */
