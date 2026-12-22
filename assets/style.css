@@ -902,11 +902,11 @@ body>main{flex:1 0 auto}
 /* ---------- article pages, redesigned (22 Dec 2026): contents left, reading column centre, record right ---------- */
 .article-top{padding:28px 0 36px}
 .art-kicker{margin:26px 0 16px;font-size:14.5px}
-.art-title{font-size:clamp(27px,3vw,42px);line-height:1.14;letter-spacing:-.022em;max-width:1040px;margin:0 0 22px}
-.art-authors{font-size:18px;line-height:1.6;max-width:1040px;margin-bottom:10px}
+.art-title{font-size:clamp(27px,3vw,42px);line-height:1.14;letter-spacing:-.022em;max-width:none;margin:0 0 22px;text-wrap:pretty}
+.art-authors{font-size:18px;line-height:1.6;max-width:none;margin-bottom:10px}
 .art-affs{margin:0 0 22px;font-size:14.5px}
 .art-affs ol{gap:6px;margin-top:10px;line-height:1.5}
-.art-meta{display:flex;flex-wrap:wrap;gap:16px 48px;margin:0 0 26px;padding:18px 0 0;border-top:1px solid var(--line);max-width:1040px}
+.art-meta{display:flex;flex-wrap:wrap;gap:16px 48px;margin:0 0 26px;padding:18px 0 0;border-top:1px solid var(--line);max-width:none}
 .art-meta p{margin:0;font-size:15px;line-height:1.55;display:block;overflow-wrap:anywhere}
 .art-meta p>span{display:block;font-size:13px;font-weight:500;color:var(--ink-3);margin-bottom:2px}
 .art-meta a{color:var(--forest-2);font-weight:500;text-decoration:none}
