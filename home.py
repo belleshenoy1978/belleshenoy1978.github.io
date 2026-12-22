@@ -76,7 +76,7 @@ def photo(p, ver, first=False):
 def home_body(arts, submit, issn, ver):
     """arts: newest first, each with "cited_by". ver(name) gives the cache-busting version of a file in assets/."""
     lead, recent = arts[0], arts[1:3]
-    cited = sorted((a for a in arts if a.get("cited_by")), key=lambda a: (-len(a["cited_by"]), -int(a["id"])))[:5]
+    cited = sorted((a for a in arts if a.get("cited_by")), key=lambda a: (-len(a["cited_by"]), -int(a["id"])))[:3]
     rows = "".join('<li data-pub="%s"><p class="hm-when">%s, %s</p><h3><a href="/%s">%s</a></h3><p class="hm-by">%s</p></li>' % (
         a["published"], issue(a), day(a["published"]), a["id"], a["title"], names(a)) for a in recent)
     top = "".join('<li><span class="hm-n"><b>%d</b> citations</span><div><h3><a href="/%s">%s</a></h3><p class="hm-by">%s, %s</p></div></li>' % (
