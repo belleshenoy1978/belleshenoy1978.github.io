@@ -560,28 +560,8 @@ def cited_html(a):
     return '<section id="cited-by"><h2>Cited by <span class="count">%d</span></h2>%s<p class="small cited-src">%s</p></section>' % (n, lst, src)
 
 
-def corresponding_html(a):
-    """The "Correspondence" line under the authors: each corresponding author with the email printed in the PDF."""
-    who = []
-    for c in a["corresponding"]:
-        mails = "".join('<a class="rec-mail" href="mailto:%s">%s</a>' % (esc(m), esc(m)) for m in c["emails"])
-        who.append('<dd>%s%s</dd>' % ("<b>%s</b>" % esc(c["author"]) if c["author"] else "", mails))
-    return '<div class="rec-who"><dt>Corresponding author%s</dt>%s</div>' % ("s" if len(who) > 1 else "", "".join(who)) if who else ""
-
-
-def record_html(a):
-    """The article record under the authors: corresponding author, DOI, citations and licence."""
-    n = len(a["cited_by"])
-    doi = "https://doi.org/" + a["doi"]
-    cited = '<div><dt>Cited by</dt><dd><b>%d</b><a href="#cited-by">%s</a></dd></div>' % (
-        n, "Citing article" if n == 1 else "Citing articles") if n else ""
-    return ('<dl class="art-rec">%s<div class="rec-doi"><dt>DOI</dt><dd><a href="%s">%s</a>'
-            '<button class="copy" type="button" data-copy="%s">Copy link</button></dd></div>%s'
-            '<div><dt>Licence</dt><dd><b>CC BY 4.0</b><a href="#licence">Free to share and reuse</a></dd></div></dl>') % (
-        corresponding_html(a), doi, doi, doi, cited)
-
-
 def build_article(a, prev, nxt, related):
+    from article_head import article_head, mail_mark  # title, authors, correspondence and the navy bar
     url = "%s/%s" % (BASE, a["id"])
     abstract = "".join("<p>%s</p>" % p for p in a["abstract"])
     pls = "".join("<p>%s</p>" % p for p in a.get("plain_summary", []))
@@ -638,7 +618,6 @@ def build_article(a, prev, nxt, related):
         peer += '<dt>Handling editor</dt><dd>%s</dd>' % he
     if a.get("reviewers"):
         peer += '<dt>Reviewers</dt><dd>%s</dd>' % "<br>".join(esc(r) for r in a["reviewers"])
-    supp = ('<a class="btn btn-ghost" href="%s" rel="noopener">Supplementary material</a>' % esc(a["supplement_url"])) if a.get("supplement_url") else ""
     rel = "".join('<li><a href="/%s">%s</a><span>%s · %s</span></li>' % (r["id"], r["title"], esc(r["authors"][0] + (" et al." if len(r["authors"]) > 1 else "")), r["year"]) for r in related)
     pn = ""
     if prev or nxt:
@@ -647,9 +626,9 @@ def build_article(a, prev, nxt, related):
         pn += ('<a class="pn-next" href="/%s"><span>Older →</span>%s</a>' % (nxt["id"], nxt["title"])) if nxt else "<span></span>"
         pn += "</nav>"
     multi = len(a["affiliations"]) > 1
-    authors_html = "".join('<li>%s%s%s</li>' % (
+    authors_html = "".join('<li>%s%s%s%s</li>' % (
         esc(n), ('<sup>%s</sup>' % ",".join(str(k) for k in nums)) if multi and nums else "",
-        ('<a class="orcid-link" href="https://orcid.org/%s" rel="noopener" title="ORCID iD %s" aria-label="ORCID iD of %s">%s</a>' % (orc, orc, esc(n), ORCID_SVG)) if orc else "")
+        ('<a class="orcid-link" href="https://orcid.org/%s" rel="noopener" title="ORCID iD %s" aria-label="ORCID iD of %s">%s</a>' % (orc, orc, esc(n), ORCID_SVG)) if orc else "", mail_mark(a, n))
         for n, nums, orc in zip(a["authors"], a["author_affs"], a["orcids"]))
     affs_html = ""
     if a["affiliations"]:
@@ -662,22 +641,7 @@ def build_article(a, prev, nxt, related):
         len(a["references"]), "".join("<li>%s</li>" % ref_html(r) for r in a["references"]))) if a["references"] else ""
     cited_sec = cited_html(a)
     n_cited = len(a["cited_by"])
-    body = f"""
-<div class="article-top"><div class="wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/articles">Articles</a><span>/</span><a href="/articles#y{a['year']}">{a['year']}</a></nav>
-  <div class="art-kicker"><span class="tag tag-oa">{OA_LOGO}Open access</span><span>MycoAsia – Journal of Modern Mycology</span><span class="dot">·</span><span>{a['year']}/{a['number']:02d}</span><span class="dot">·</span><span>Published {nice_date(pub, True)}</span></div>
-  <h1 class="art-title">{a['title']}</h1>
-  <ul class="art-authors">{authors_html}</ul>
-  {affs_html}
-  {record_html(a)}
-  <div class="art-actions">
-    <a class="btn btn-primary" href="{esc(pdf_href(a))}" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Download PDF</a>
-    {'<a class="btn btn-ghost" href="#fulltext">Read full text</a>' if a["fulltext"] else ''}
-    {supp}
-    <a class="btn btn-ghost" href="#cite">Cite</a>
-    <button class="btn btn-ghost share" type="button" data-title="{esc(plain(a['title']))}" data-url="{url}">Share</button>
-  </div>
-</div></div>
+    body = f"""{article_head(a, url, plain(a['title']), authors_html, affs_html, pdf_href(a), OA_LOGO)}
 <div class="wrap article-grid">
   <nav class="art-toc" aria-label="On this page"><details open><summary>On this page</summary><ul class="toc"><li><a href="#abstract">Abstract</a></li>{'<li><a href="#summary">Plain language summary</a></li>' if pls else ''}{ft_toc or ('<li><a href="#fulltext">Full text</a></li>' if a["fulltext"] else '')}{'<li><a href="#references">References</a></li>' if refs_html else ''}<li><a href="#cite">How to cite</a></li><li><a href="#cited-by">Cited by ({n_cited})</a></li><li><a href="#licence">Licence</a></li></ul></details></nav>
   <article class="art-body">
