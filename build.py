@@ -83,6 +83,11 @@ def load():
         a["references"] = x.get("references", [])
         ft = os.path.join(DATA, "fulltext", a["id"] + ".html")  # made by tools/fulltext.py from the final Word file
         a["fulltext"] = open(ft, encoding="utf-8").read() if os.path.exists(ft) else ""
+    corr = json.load(open(os.path.join(DATA, "corresponding.json"), encoding="utf-8"))  # corresponding authors and emails
+    for a in arts:
+        a["corresponding"] = corr.get(a["id"], [])
+        if not a["corresponding"]:
+            print("WARNING: no corresponding author email for %s: add it to data/corresponding.json" % a["id"])
     cp = os.path.join(DATA, "cited_by.json")  # made by tools/fetch_cited_by.py (OpenAlex)
     cited = json.load(open(cp, encoding="utf-8")) if os.path.exists(cp) else {}
     for a in arts:
@@ -625,6 +630,15 @@ def cited_html(a):
     return '<section id="cited-by"><h2>Cited by <span class="count">%d</span></h2>%s<p class="small cited-src">%s</p></section>' % (n, lst, src)
 
 
+def corresponding_html(a):
+    """The "Correspondence" line under the authors: each corresponding author with the email printed in the PDF."""
+    who = []
+    for c in a["corresponding"]:
+        mails = ", ".join('<a href="mailto:%s">%s</a>' % (esc(m), esc(m)) for m in c["emails"])
+        who.append((esc(c["author"]) + ": " if c["author"] else "") + mails)
+    return '<p class="art-corr"><span>Correspondence</span> %s</p>' % "; ".join(who) if who else ""
+
+
 def build_article(a, prev, nxt, related):
     url = "%s/%s" % (BASE, a["id"])
     abstract = "".join("<p>%s</p>" % p for p in a["abstract"])
@@ -709,11 +723,11 @@ def build_article(a, prev, nxt, related):
     body = f"""
 <div class="article-top"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/articles">Articles</a><span>/</span><a href="/articles#y{a['year']}">{a['year']}</a></nav>
-  <div class="art-kicker"><span class="tag tag-oa">{OA_LOGO}Open access</span><span>MycoAsia {a['year']}/{a['number']:02d}</span><span class="dot">·</span><span>Published {nice_date(pub, True)}</span>{('<span class="dot">·</span><a class="cited-link" href="#cited-by">Cited by %d</a>' % n_cited) if n_cited else ''}</div>
+  <div class="art-kicker"><span class="tag tag-oa">{OA_LOGO}Open access</span><span>MycoAsia – Journal of Modern Mycology</span><span class="dot">·</span><span>{a['year']}/{a['number']:02d}</span><span class="dot">·</span><span>Published {nice_date(pub, True)}</span>{('<span class="dot">·</span><a class="cited-link" href="#cited-by">Cited by %d</a>' % n_cited) if n_cited else ''}</div>
   <h1 class="art-title">{a['title']}</h1>
   <ul class="art-authors">{authors_html}</ul>
   {affs_html}
-  <p class="art-journal">MycoAsia · e-ISSN {ISSN} · {a['year']}</p>
+  {corresponding_html(a)}
   <p class="art-doi"><a href="https://doi.org/{a['doi']}">https://doi.org/{a['doi']}</a><button class="copy" type="button" data-copy="https://doi.org/{a['doi']}">Copy DOI</button></p>
   <div class="art-actions">
     <a class="btn btn-primary" href="{esc(pdf_href(a))}" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Download PDF</a>
