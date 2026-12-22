@@ -64,7 +64,7 @@ nav#nav>ul{display:flex;list-style:none;margin:0;padding:0;gap:2px}
 nav#nav>ul>li{position:relative}
 nav#nav>ul>li>a,nav#nav>ul>li>button{display:flex;align-items:center;gap:4px;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font:500 15px var(--sans);background:none;border:0;cursor:pointer}
 nav#nav>ul>li>a:hover,nav#nav>ul>li>button:hover{background:var(--paper-2)}
-nav#nav>ul>li>a.on,nav#nav>ul>li>button.on{color:var(--forest-2);box-shadow:inset 0 -2px 0 var(--crimson)}
+nav#nav>ul>li>a.on,nav#nav>ul>li>button.on{color:var(--forest-2);background:linear-gradient(var(--crimson),var(--crimson)) 12px calc(100% - 3px)/calc(100% - 24px) 2px no-repeat}
 nav#nav button svg{width:12px;height:12px}
 .sub{list-style:none;margin:0;padding:8px;position:absolute;left:0;top:calc(100% + 6px);min-width:250px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(-4px);transition:.15s}
 .has-sub:hover .sub,.has-sub:focus-within .sub,.has-sub.open .sub{opacity:1;visibility:visible;transform:none}
@@ -411,6 +411,7 @@ mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;bo
   body.nav-open{overflow:hidden}
   nav#nav>ul{flex-direction:column}
   nav#nav>ul>li>a,nav#nav>ul>li>button{font-size:18px;padding:14px 8px;width:100%;justify-content:space-between}
+  nav#nav>ul>li>a.on,nav#nav>ul>li>button.on{background:none}
   .sub{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;padding:0 0 8px 12px;display:none;background:none}
   .has-sub.open .sub{display:block}
   .nav-search{display:block}
