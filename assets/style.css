@@ -1044,9 +1044,9 @@ body.home{--crimson:#0f2c52;--crimson-dk:#1d4275}
 .hm-when,.hm-by{margin:0;font-size:14px;color:var(--ink-3)}
 .hm-by{margin-top:6px}
 .hm-latest{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px}
-.hm-lead h3{font-size:clamp(25px,2.7vw,38px);line-height:1.16;letter-spacing:-.015em;margin:14px 0 12px}
-.hm-lead .hm-by{font-size:16px}
-.hm-brief{font:400 18px/1.65 var(--serif);color:var(--ink-2);margin:18px 0 26px;max-width:40em}
+.hm-lead h3{font-size:clamp(21px,1.8vw,26px);line-height:1.25;letter-spacing:-.01em;margin:14px 0 12px}
+.hm-lead .hm-by{font-size:15px}
+.hm-brief{font:400 17px/1.6 var(--serif);color:var(--ink-2);margin:14px 0 22px;max-width:40em}
 .hm-new,.hm-flash b{display:inline-block;margin-right:12px;padding:3px 13px;border-radius:999px;background:#0f2c52;color:#fff;font:700 14px/1.5 var(--sans)}
 .hm-list{list-style:none;margin:0;padding:0}
 .hm-list li{padding:17px 0;border-top:1px solid var(--line)}
