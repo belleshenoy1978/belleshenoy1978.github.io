@@ -25,7 +25,7 @@ REASONS = [
 
 SCOPE = ["Fungal diversity, taxonomy and phylogeny", "Discovery, cultivation and characterisation",
          "Fungal ecology and metabolites", "Nomenclature", "Lichens and lichenicolous fungi",
-         "Marine, mangrove and aquatic fungi", "Myxomycetes", "Applied and medical mycology"]
+         "Marine, mangrove and aquatic fungi", "Applied and medical mycology"]
 
 LOGOS = [
     ("https://doaj.org/toc/2582-7278", "DOAJ: Directory of Open Access Journals", "/assets/logos/doaj.svg", 185, 40),
