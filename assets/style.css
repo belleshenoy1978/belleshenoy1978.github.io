@@ -483,13 +483,6 @@ mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;bo
 /* cited by */
 .art-kicker .cited-link{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .cited-src{color:var(--ink-3);margin-top:10px}
-.arch-cites{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:16px 0 22px;color:#d9e3f1;font-size:15px}
-.arch-cites .tot{font-weight:400}
-.arch-cites strong{font:600 30px/1 var(--display);color:#fff;margin-right:4px}
-.arch-cites span{padding-left:14px;border-left:1px solid rgba(255,255,255,.25)}
-.arch-cites .src{font-size:13px;color:#a9c6ea}
-.arch-cites .src a{color:#c9d8ee}
-@media (max-width:640px){.arch-cites{flex-direction:column;align-items:flex-start;gap:4px}.arch-cites span{padding-left:0;border-left:0}}
 .cite-badge{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--paper-2);color:var(--forest-2);font:600 12px/1.6 var(--sans);text-decoration:none;white-space:nowrap;border:1px solid var(--line)}
 a.cite-badge:hover{background:var(--forest-2);border-color:var(--forest-2);color:#fff}
 .cite-badge.zero{background:none;color:var(--ink-3);font-weight:500}
@@ -699,9 +692,6 @@ html{scrollbar-color:color-mix(in srgb,var(--sky) 45%,transparent) transparent}
 .page-head .chip span{color:var(--ink-3)}
 .page-head .chip.on span{color:#d6f1ed}
 .page-head .search-big{border-color:var(--line)}
-.arch-cites{color:var(--ink-2)}
-.arch-cites strong{color:var(--forest-2)}
-.arch-cites a{color:var(--forest-2)}
 
 /* featured latest article */
 .feature-card{color:var(--ink-2);background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 55%),var(--paper-2);border:1px solid color-mix(in srgb,var(--sky) 30%,var(--line));box-shadow:0 14px 34px -22px rgba(15,44,82,.45)}
@@ -737,14 +727,9 @@ html{scrollbar-color:color-mix(in srgb,var(--sky) 45%,transparent) transparent}
 .site-alert .alert-link{border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--accent)}
 .site-alert .alert-link:hover{background:var(--card);border-color:var(--accent);color:var(--accent)}
 .alert-text{color:var(--ink-2)}
-.arch-cites span{border-left-color:var(--line)}
-.arch-cites .src{color:var(--ink-3)}
-.arch-cites .src a{color:var(--forest-2)}
 .section-lead{background:var(--paper)}
 
 /* ---- editorial board: stats, finder, area links, country tags, join ---- */
-.board-stats{list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px;padding:0;margin:18px 0 0;font:400 15px var(--sans);color:var(--ink-2)}
-.board-stats b{font:500 26px var(--display);color:var(--ink);margin-right:6px}
 .board-tools{display:grid;gap:14px;margin-top:22px;max-width:760px}
 .board-areas .chip{text-decoration:none}
 .board-count{font:400 14px var(--sans);color:var(--ink-3);margin:10px 0 0;min-height:1em}
@@ -758,7 +743,7 @@ html{scrollbar-color:color-mix(in srgb,var(--sky) 45%,transparent) transparent}
   background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 8%,var(--card)),var(--card));display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
 .board-join h2{font-size:26px;margin:0 0 8px}
 .board-join p{margin:0;max-width:560px;color:var(--ink-2)}
-@media (max-width:700px){.board-join{padding:24px 20px}.board-stats b{font-size:22px}}
+@media (max-width:700px){.board-join{padding:24px 20px}}
 .board [hidden],.board-group[hidden]{display:none!important}
 
 /* /visitors: borderless world map with a dot per country (same design as FungusGuru's) */
