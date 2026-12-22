@@ -633,7 +633,7 @@ def build_article(a, prev, nxt, related):
     affs_html = ""
     if a["affiliations"]:
         items = "".join('<li>%s%s</li>' % (('<sup>%d</sup>' % (k + 1)) if multi else "", esc(t)) for k, t in enumerate(a["affiliations"]))
-        affs_html = '<details class="art-affs"><summary>Affiliation%s</summary><ol>%s</ol></details>' % ("s" if multi else "", items)
+        affs_html = '<details class="art-affs" open><summary>Affiliation%s</summary><ol>%s</ol></details>' % ("s" if multi else "", items)
     kw_html = ('<p class="kw"><span>Keywords</span>%s</p>' % "".join('<a href="/articles?q=%s">%s</a>' % (urllib.parse.quote(k), re.sub(r"&lt;(/?)i&gt;", r"<\1i>", esc(kh))) for k, kh in zip(a["keywords"], a["keywords_html"]))) if a["keywords"] else ""
     ft_toc = "".join('<li><a href="#%s">%s</a></li>' % (i, t) for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', a["fulltext"]))
     ft_html = ('<section id="fulltext" class="fulltext"><h2 class="sr">Full text</h2>%s</section>' % a["fulltext"]) if a["fulltext"] else ""

@@ -98,7 +98,7 @@ def home_body(arts, submit, issn, ver):
   {photo(PHOTOS[0], ver, True)}
 </section>
 
-<section class="hm-sec hm-navy" id="whats-new"><div class="wrap">
+<section class="hm-sec hm-fresh" id="whats-new"><div class="wrap">
   <div class="hm-head"><h2>What’s new</h2><a class="arrow-link" href="/articles">All {len(arts)} articles <span aria-hidden="true">→</span></a></div>
   <div class="hm-latest">
     <article class="hm-lead" data-pub="{lead['published']}">
@@ -106,7 +106,7 @@ def home_body(arts, submit, issn, ver):
       <h3><a href="/{lead['id']}">{lead['title']}</a></h3>
       <p class="hm-by">{names(lead, 6)}</p>
       <p class="hm-brief">{brief(lead)}</p>
-      <div class="cta-row"><a class="btn btn-light" href="/{lead['id']}">Read the article</a><a class="btn btn-line" href="/pdf/mycoasia-{lead['id'][:4]}-{lead['id'][4:]}.pdf">Download PDF</a></div>
+      <div class="cta-row"><a class="btn btn-primary" href="/{lead['id']}">Read the article</a><a class="btn btn-ghost" href="/pdf/mycoasia-{lead['id'][:4]}-{lead['id'][4:]}.pdf">Download PDF</a></div>
     </article>
     <ol class="hm-list">{rows}</ol>
   </div>

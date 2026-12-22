@@ -915,6 +915,7 @@ body>main{flex:1 0 auto}
 .art-to span+span:before{content:"and ";margin-left:2px}
 .art-to a{color:var(--accent);overflow-wrap:anywhere}
 .art-top .art-affs{margin:0;font-size:15px}
+.art-top .art-affs ol{max-width:none}
 .art-bar{background:#0f2c52;color:#fff;font:500 15.5px/1.4 var(--sans)}
 .art-bar .wrap,.bar-do,.bar-id,.bar-doi{display:flex;flex-wrap:wrap;align-items:center}
 .art-bar .wrap{justify-content:space-between;gap:12px 40px;padding-top:14px;padding-bottom:14px}
@@ -1008,12 +1009,20 @@ body>main{flex:1 0 auto}
 @media print{.art-toc,.fig-zoom{display:none!important}}
 
 /* ---- home page, redesigned (22 Dec 2026); markup in home.py ---- */
-.hm-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--paper-2)}
+/* one colour, navy: the user's choice (22 Dec 2026) */
+body.home{--crimson:#0f2c52;--crimson-dk:#1d4275}
+@media (prefers-color-scheme:light){body.home{--accent:#163d70;--line:#d5dce7}}
+@media (prefers-color-scheme:dark){body.home{--crimson:#24538f;--crimson-dk:#2f66ad}}
+.hm-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:#0f2c52;color:#fff}
+.hm-hero .btn-primary{background:#fff;color:#0f2c52}
+.hm-hero .btn-primary:hover{background:#dbe6f5;color:#0f2c52}
+.hm-hero .btn-ghost{background:none;border-color:rgba(255,255,255,.5);color:#fff}
+.hm-hero .btn-ghost:hover{background:rgba(255,255,255,.12);border-color:#fff;color:#fff}
 .hm-copy{padding:48px 56px 48px max(32px,calc((100vw - var(--wrap))/2 + 32px));align-self:center}
-.hm-copy h1{font-size:clamp(34px,4vw,58px);line-height:1.06;letter-spacing:-.025em;margin:0 0 18px;max-width:13em}
-.hm-lede{font-size:18.5px;line-height:1.6;color:var(--ink-2);max-width:36em;margin:0 0 26px}
+.hm-copy h1{font-size:clamp(34px,4vw,58px);line-height:1.06;letter-spacing:-.025em;margin:0 0 18px;max-width:13em;color:#fff}
+.hm-lede{font-size:18.5px;line-height:1.6;color:#d6e0ef;max-width:36em;margin:0 0 26px}
 .hm-issn{margin:22px 0 0;font-size:14px}
-.hm-issn a{color:var(--ink-3)}
+.hm-issn a,.hm-issn a:hover{color:#b9c9e0}
 .hm-flash{display:none}
 .hm-photo{position:relative;display:block;overflow:hidden;background:#14201c;color:#fff;text-decoration:none}
 .hm-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
@@ -1025,7 +1034,7 @@ body>main{flex:1 0 auto}
 .hm-hero .hm-photo{min-height:430px}
 .hm-hero .hm-photo img{position:absolute;inset:0;object-position:50% 42%}
 .hm-sec{padding:60px 0}
-.hm-tint{background:var(--paper-2)}
+.hm-tint{background:color-mix(in srgb,var(--paper-2) 55%,var(--paper))}
 .hm-sec h2{font-size:clamp(27px,2.6vw,36px);line-height:1.15;margin:0}
 .hm-sec h3{margin:0;font:500 19px/1.35 var(--display)}
 .hm-sec h3 a{color:inherit;text-decoration:none}
@@ -1034,24 +1043,16 @@ body>main{flex:1 0 auto}
 .hm-head p{margin:0;color:var(--ink-2);max-width:46em}
 .hm-when,.hm-by{margin:0;font-size:14px;color:var(--ink-3)}
 .hm-by{margin-top:6px}
-.hm-navy{background:#0f2c52;color:#fff;padding:44px 0 56px}
-.hm-navy h2,.hm-navy h3,.hm-navy .arrow-link{color:#fff}
-.hm-navy .hm-when,.hm-navy .hm-by{color:#c3d2e8}
 .hm-latest{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px}
 .hm-lead h3{font-size:clamp(25px,2.7vw,38px);line-height:1.16;letter-spacing:-.015em;margin:14px 0 12px}
 .hm-lead .hm-by{font-size:16px}
-.hm-brief{font:400 18px/1.65 var(--serif);color:#e3eaf5;margin:18px 0 26px;max-width:40em}
-.hm-new,.hm-flash b{display:inline-block;margin-right:12px;padding:3px 13px;border-radius:999px;background:#d49a3a;color:#1d1400;font:700 14px/1.5 var(--sans)}
+.hm-brief{font:400 18px/1.65 var(--serif);color:var(--ink-2);margin:18px 0 26px;max-width:40em}
+.hm-new,.hm-flash b{display:inline-block;margin-right:12px;padding:3px 13px;border-radius:999px;background:#0f2c52;color:#fff;font:700 14px/1.5 var(--sans)}
 .hm-list{list-style:none;margin:0;padding:0}
-.hm-list li{padding:17px 0;border-top:1px solid rgba(255,255,255,.22)}
+.hm-list li{padding:17px 0;border-top:1px solid var(--line)}
 .hm-list li:first-child{padding-top:0;border-top:0}
 .hm-list h3{margin-top:5px}
-.hm-navy .since-pill{background:none;border-color:#7fd1c7;color:#7fd1c7;margin-top:8px}
-.hm-navy .btn-light{background:#fff;color:#0f2c52!important}
-.hm-navy .btn-light:hover{background:#dbe6f5}
-.hm-navy .btn-line{border:1px solid rgba(255,255,255,.5);color:#fff!important}
-.hm-navy .btn-line:hover{background:rgba(255,255,255,.12)}
-.hm-facts{border-bottom:1px solid var(--line)}
+.hm-facts{border-block:1px solid var(--line)}
 .hm-facts dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0;padding:30px 0}
 .hm-facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
 .hm-facts dd{margin:0;font:500 32px/1.15 var(--display);color:var(--ink)}
@@ -1083,7 +1084,7 @@ body>main{flex:1 0 auto}
 .hm-logos a:last-child img{max-height:72px}
 @media (max-width:1000px){
   .hm-latest,.hm-two{grid-template-columns:minmax(0,1fr);gap:40px}
-  .hm-list li:first-child{padding-top:17px;border-top:1px solid rgba(255,255,255,.22)}
+  .hm-list li:first-child{padding-top:17px;border-top:1px solid var(--line)}
   .hm-gallery,.hm-why{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hm-logos{grid-template-columns:repeat(3,minmax(0,1fr))}
   .hm-facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1091,7 +1092,7 @@ body>main{flex:1 0 auto}
 @media (max-width:760px){
   .hm-hero{grid-template-columns:minmax(0,1fr)}
   .hm-copy{padding:20px 16px 28px}
-  .hm-flash{display:flex;align-items:center;gap:10px;margin:0 0 22px;padding:10px 14px;border-radius:8px;background:#0f2c52;color:#fff;font-size:14.5px;line-height:1.4;text-decoration:none}
+  .hm-flash{display:flex;align-items:center;gap:10px;margin:0 0 22px;padding:10px 14px;border-radius:8px;background:#fff;color:#0f2c52;font-size:14.5px;line-height:1.4;text-decoration:none}
   .hm-flash b{flex:none;margin:0;padding:2px 10px;font-size:13px}
   .hm-flash span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .hm-lede{font-size:17px}
@@ -1111,3 +1112,8 @@ body>main{flex:1 0 auto}
   .hm-logos{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){.hm-photo img{transition:none}}
+@media (prefers-color-scheme:dark){.hm-new{background:#24538f}}
+/* the Submit button in the header is navy on every page */
+.nav-submit,.top-submit{background:#0f2c52}
+.nav-submit:hover,.top-submit:hover{background:#1d4275}
+@media (prefers-color-scheme:dark){.nav-submit,.top-submit{background:#24538f}}
