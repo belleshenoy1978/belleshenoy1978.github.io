@@ -115,7 +115,7 @@ def home_body(arts, submit, issn, ver):
 <section class="hm-sec hm-tint"><div class="wrap hm-two">
   <div>
     <h2>Modern mycology, with Asia’s fungal diversity at its heart</h2>
-    <p>We publish research articles, short communications, checklists and monographs, and letters and opinions. Review articles are by invitation. Preference is given to work from the under-explored terrestrial, aquatic and atmospheric habitats of Asia.</p>
+    <p>We publish research articles, short communications, resource articles, checklists and monographs, and letters and opinions. Review articles are by invitation. Preference is given to work from the under-explored terrestrial, aquatic and atmospheric habitats of Asia.</p>
     <ul class="hm-scope">{''.join('<li>%s</li>' % s for s in SCOPE)}</ul>
     <a class="arrow-link" href="/about-mycoasia/journal-information">Journal information <span aria-hidden="true">→</span></a>
   </div>
