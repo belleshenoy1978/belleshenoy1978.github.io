@@ -638,7 +638,7 @@ def build_article(a, prev, nxt, related):
     ft_toc = "".join('<li><a href="#%s">%s</a></li>' % (i, t) for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', a["fulltext"]))
     ft_html = ('<section id="fulltext" class="fulltext"><h2 class="sr">Full text</h2>%s</section>' % a["fulltext"]) if a["fulltext"] else ""
     refs_html = ('<section id="references"><h2>References <span class="count">%d</span></h2><ol class="refs">%s</ol></section>' % (
-        len(a["references"]), "".join("<li>%s</li>" % ref_html(r) for r in a["references"]))) if a["references"] else ""
+        len(a["references"]), "".join('<li id="ref-%d">%s</li>' % (n, ref_html(r)) for n, r in enumerate(a["references"], 1)))) if a["references"] else ""
     cited_sec = cited_html(a)
     n_cited = len(a["cited_by"])
     body = f"""{article_head(a, url, plain(a['title']), authors_html, affs_html, pdf_href(a), OA_LOGO)}
