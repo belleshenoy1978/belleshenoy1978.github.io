@@ -1,5 +1,34 @@
 [
  {
+  "id": "202609",
+  "year": 2026,
+  "number": 9,
+  "doi": "10.59265/mycoasia.2026-09",
+  "title": "FungusGuru: a database-grounded AI question-and-answer platform for mycology",
+  "authors": [
+   "Belle Damodara Shenoy"
+  ],
+  "submitted": "2026-12-11",
+  "accepted": "2026-12-23",
+  "published": "2026-12-23",
+  "handling_editor": "Dr. Samantha C. Karunarathna",
+  "reviewers": [
+   "Dr. K. Manjusha",
+   "Dr. Iman Hidayat",
+   "Dr. Ajay Kumar Singh",
+   "Dr. Mayur Arun Dongre",
+   "Dr. Rajesh Jeewon"
+  ],
+  "pdf_url": "https://www.mycoasia.org/pdf/mycoasia-2026-09.pdf",
+  "abstract": [
+   "FungusGuru (www.fungusguru.com) is a free web platform for mycology, launched on 28 November 2026 as a MycoAsia initiative. Its main tool, Ask me about fungi, answers questions on fungal taxonomy, nomenclature, DNA barcoding, phylogenetics, ecology, cultivation and medical mycology. Fungal names are first looked up in nine taxonomic, biodiversity and chemical databases, and the literature is searched in OpenAlex, PubMed, Europe PMC and Crossref. The retrieved records are shown to the user, and Claude (Anthropic), a large language model (LLM), then writes an answer that cites them by number; identifiers that do not match a retrieved record are flagged. DNA tools check Sanger chromatograms, place the internal transcribed spacer (ITS) sequence of a fungus among 15 reference sets derived from NCBI (about 1.48 million sequences, with overlap between sets), build maximum-likelihood and Bayesian trees from the user's own sequences, explain tree figures and analyse ITS amplicon reads. Other features include a fungal name check, species checklists for 249 countries and territories, photo comparison, pages on the 1,000 most observed fungi, 13 free courses with certificates, analysis reports, a news feed and a marketplace. All results are presented as closest matches, not identifications, and no advice is given on the safety of consuming fungi or on medical matters. This article describes the platform as implemented on 23 December 2026."
+  ],
+  "plain_summary": [
+   "FungusGuru (www.fungusguru.com) is a free website that helps students, researchers and growers find reliable information on fungi. When a question is asked, the site first looks up trusted databases and published papers, and an AI model then writes an answer that points to those records, so that readers can check them. Any database number or link in the answer that does not match a retrieved record is flagged. The site can also check DNA sequence files, compare a fungal DNA barcode (ITS) with reference sequences, build evolutionary trees and list the fungi in a DNA-based survey sample. It offers species lists for 249 countries and territories and 13 free courses with certificates. The results are closest matches, not confirmed identifications, and the site gives no advice on whether a mushroom is safe to eat or on medical matters. The tools have not yet been formally tested against expert identifications, and the platform does not replace experts."
+  ],
+  "citation_as_published": "Shenoy, B. D. (2026). FungusGuru: a database-grounded AI question-and-answer platform for mycology. MycoAsia 2026/09. https://doi.org/10.59265/mycoasia.2026-09"
+ },
+ {
   "id": "202608",
   "year": 2026,
   "number": 8,
