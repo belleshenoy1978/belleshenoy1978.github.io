@@ -534,6 +534,7 @@ def ref_html(r):
         u = m.group(0).rstrip(".,;)")
         tail = m.group(0)[len(u):]
         href = u if u.startswith("http") else "https://doi.org/" + re.sub(r"^(doi:\s*|DOI:\s*)", "", u)
+        href = re.sub(r"^https?://doi/(?=10\.)", "https://doi.org/", href)  # printed without ".org": the text stays as published
         return '<a href="%s" rel="noopener">%s</a>%s' % (href, u, tail)
     return re.sub(r"https?://[^\s<]+|(?:doi:\s*|DOI:\s*)?\b10\.\d{4,9}/[^\s<]+", link, t)
 
