@@ -1,4 +1,41 @@
 {
+ "202610": {
+  "keywords": [
+   "biodiversity data",
+   "DNA barcoding",
+   "GBIF",
+   "GenBank",
+   "sampling bias",
+   "type material"
+  ],
+  "affiliations": [
+   "CSIR-National Institute of Oceanography, Regional Centre, 177/1, Opposite Radisson Blu Resort, Sagar Nagar-Yendada, Visakhapatnam 530054, Andhra Pradesh, India"
+  ],
+  "author_affs": [
+   [
+    1
+   ]
+  ],
+  "orcids": [
+   "0000-0002-4146-5176"
+  ],
+  "references": [
+   "Abarenkov, K., Nilsson, R. H., Larsson, K.-H., Taylor, A. F. S., May, T. W., Frøslev, T. G., Pawlowska, J., Lindahl, B., Põldmaa, K., Truong, C., Vu, D., Hosoya, T., Niskanen, T., Piirmann, T., Ivanov, F., Zirk, A., Peterson, M., Cheeke, T. E., Ishigami, Y., … Kõljalg, U. (2024). The UNITE database for molecular identification and taxonomic communication of fungi and other eukaryotes: sequences, taxa and classifications reconsidered. <i>Nucleic Acids Research, 52</i>(D1), D791–D797. https://doi.org/10.1093/nar/gkad1039",
+   "Antonelli, A., Fry, C., Smith, R. J., Eden, J., Kersey, P. J., Larridon, I., Paton, A. J., Simmonds, M. S. J., Ainsworth, A. M., Bachman, S. P., Cheek, M., Davis, C. C., Forest, F., Lennon, S., Little, D. P., Nesbitt, M., Nic Lughadha, E., Smith, S. A., Wilkinson, T., … Zu, K. (2026). <i>State of the World’s Plants and Fungi 2026</i>. Royal Botanic Gardens, Kew. https://doi.org/10.34885/rdzs-ky83",
+   "FungusGuru. (2026). Resources: analysis reports. Retrieved December 29, 2026, from https://www.fungusguru.com/reports",
+   "GBIF. (2026). Global Biodiversity Information Facility. Retrieved December 29, 2026, from https://www.gbif.org",
+   "Hawksworth, D. L., & Lücking, R. (2017). Fungal diversity revisited: 2.2 to 3.8 million species. <i>Microbiology Spectrum, 5</i>(4), FUNK-0052-2016. https://doi.org/10.1128/microbiolspec.FUNK-0052-2016",
+   "Meyer, C., Weigelt, P., & Kreft, H. (2016). Multidimensional biases, gaps and uncertainties in global plant occurrence information. <i>Ecology Letters, 19</i>(8), 992–1006. https://doi.org/10.1111/ele.12624",
+   "Nilsson, R. H., Ryberg, M., Kristiansson, E., Abarenkov, K., Larsson, K. H., & Kõljalg, U. (2006). Taxonomic reliability of DNA sequences in public sequence databases: a fungal perspective. <i>PLoS ONE, 1</i>, e59. https://doi.org/10.1371/journal.pone.0000059",
+   "Põlme, S., Abarenkov, K., Nilsson, R. H., Lindahl, B. D., Clemmensen, K. E., Kauserud, H., Nguyen, N., Kjøller, R., Bates, S. T., Baldrian, P., Frøslev, T. G., Adojaan, K., Vizzini, A., Suija, A., Pfister, D., Baral, H.-O., Järv, H., Madrid, H., Nordén, J., … Tedersoo, L. (2020). FungalTraits: a user-friendly traits database of fungi and fungus-like stramenopiles. <i>Fungal Diversity, 105</i>, 1–16. https://doi.org/10.1007/s13225-020-00466-2",
+   "Priem, J., Piwowar, H., & Orr, R. (2022). OpenAlex: a fully-open index of scholarly works, authors, venues, institutions, and concepts. arXiv 2205.01833. https://doi.org/10.48550/arXiv.2205.01833",
+   "Sayers, E. W., Bolton, E. E., Brister, J. R., Canese, K., Chan, J., Comeau, D. C., Connor, R., Funk, K., Kelly, C., Kim, S., Madej, T., Marchler-Bauer, A., Lanczycki, C., Lathrop, S., Lu, Z., Thibaud-Nissen, F., Murphy, T., Phan, L., Skripchenko, Y., … Sherry, S. T. (2022). Database resources of the National Center for Biotechnology Information. <i>Nucleic Acids Research, 50</i>(D1), D20–D26. https://doi.org/10.1093/nar/gkab1112",
+   "Schoch, C. L., Seifert, K. A., Huhndorf, S., Robert, V., Spouge, J. L., Levesque, C. A., Chen, W., & Fungal Barcoding Consortium. (2012). Nuclear ribosomal internal transcribed spacer (ITS) region as a universal DNA barcode marker for Fungi. <i>Proceedings of the National Academy of Sciences USA, 109</i>, 6241–6246. https://doi.org/10.1073/pnas.1117018109",
+   "Schoch, C. L., Robbertse, B., Robert, V., Vu, D., Cardinali, G., Irinyi, L., Meyer, W., Nilsson, R. H., Hughes, K., Miller, A. N., Kirk, P. M., Abarenkov, K., Aime, M. C., Ariyawansa, H. A., Bidartondo, M., Boekhout, T., Buyck, B., Cai, Q., Chen, J., … Federhen, S. (2014). Finding needles in haystacks: linking scientific names, reference specimens and molecular data for Fungi. <i>Database, 2014</i>, bau061. https://doi.org/10.1093/database/bau061",
+   "Shenoy, B. D. (2026). FungusGuru: a database-grounded AI question-and-answer platform for mycology. <i>MycoAsia</i> 2026/09. https://doi.org/10.59265/mycoasia.2026-09",
+   "Větrovský, T., Morais, D., Kohout, P., Lepinay, C., Algora, C., Awokunle Hollá, S., Bahnmann, B. D., Bílohnědá, K., Brabcová, V., D’Alò, F., Human, Z. R., Jomura, M., Kolařík, M., Kvasničková, J., Lladó, S., López-Mondéjar, R., Martinović, T., Mašínová, T., Meszárošová, L., … Baldrian, P. (2020). GlobalFungi, a global database of fungal occurrences from high-throughput-sequencing metabarcoding studies. <i>Scientific Data, 7</i>, 228. https://doi.org/10.1038/s41597-020-0567-7"
+  ]
+ },
  "202609": {
   "keywords": [
    "DNA barcoding",
