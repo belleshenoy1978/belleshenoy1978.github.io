@@ -579,10 +579,10 @@ def build_article(a, prev, nxt, related):
     meta += ['<meta name="citation_reference" content="%s">' % esc(re.sub(r"</?i>", "", r)) for r in a["references"]]
     meta += ['<meta name="citation_publication_date" content="%s">' % pub.replace("-", "/"),
              '<meta name="citation_online_date" content="%s">' % pub.replace("-", "/"),
-             '<meta name="citation_journal_title" content="MycoAsia">',
+             '<meta name="citation_journal_title" content="MycoAsia – Journal of Modern Mycology">',
              '<meta name="citation_journal_abbrev" content="MycoAsia">',
              '<meta name="citation_issn" content="%s">' % ISSN,
-             '<meta name="citation_publisher" content="MycoAsia">',
+             '<meta name="citation_publisher" content="Managing Editor (Operations), MycoAsia – Journal of Modern Mycology">',
              '<meta name="citation_doi" content="%s">' % a["doi"],
              '<meta name="citation_firstpage" content="%s/%02d">' % (a["year"], a["number"]),
              '<meta name="citation_abstract_html_url" content="%s">' % url,
