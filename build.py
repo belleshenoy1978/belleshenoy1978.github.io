@@ -586,6 +586,7 @@ def build_article(a, prev, nxt, related):
              '<meta name="citation_doi" content="%s">' % a["doi"],
              '<meta name="citation_firstpage" content="%s/%02d">' % (a["year"], a["number"]),
              '<meta name="citation_abstract_html_url" content="%s">' % url,
+             '<meta name="citation_fulltext_html_url" content="%s">' % url,
              '<meta name="citation_pdf_url" content="%s">' % esc(pdf_href(a, absolute=True)),
              '<meta name="citation_language" content="en">',
              '<meta name="dc.identifier" content="doi:%s">' % a["doi"],
